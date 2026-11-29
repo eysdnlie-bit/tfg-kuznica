@@ -27,6 +27,7 @@ self.addEventListener('fetch',event=>{
     })());return;
   }
   if(url.href.startsWith(DATA_ROOT)){
+    if(url.href===DATA_ROOT+'forge-icons.json'&&request.cache==='reload')return;
     event.respondWith((async()=>{
       const cache=await caches.open(DATA);
       return (await cache.match(request,{ignoreSearch:true}))||fetch(request);

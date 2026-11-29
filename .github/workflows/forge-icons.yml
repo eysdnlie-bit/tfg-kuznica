@@ -2,8 +2,10 @@ name: Build forge icon index
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/forge-icons.yml'
+      - 'scripts/build-forge-icons.py'
 permissions:
   contents: write
 jobs:
@@ -15,53 +17,7 @@ jobs:
           ref: main
           fetch-depth: 1
       - name: Match forging recipes to real exported item IDs
-        run: |
-          python - <<'PY'
-          import json, pathlib, re
-          root = pathlib.Path('emi-data/0.13.18')
-          atlas = json.loads((root / 'icons/index.json').read_text())
-          atlas_items = atlas['items']
-          html = pathlib.Path('index.html').read_text()
-          db = json.loads(re.search(r'const DB=(.*?);\n', html).group(1))
-          exported = {}
-          for file in (root / 'shards').glob('*.json'):
-              for path, obj in json.loads(file.read_text()).items():
-                  if not path.startswith('recipes/') or not isinstance(obj, dict) or obj.get('category') != 'tfc:anvil':
-                      continue
-                  rid = obj.get('id', '')
-                  prefix = 'toomanyrecipeviewers:/'
-                  if rid.startswith(prefix):
-                      rid = rid[len(prefix):].replace('/', ':', 1)
-                  inputs = [w.get('interaction', {}) for w in obj.get('widgets', []) if w.get('role') == 'input']
-                  outputs = [w.get('interaction', {}) for w in obj.get('widgets', []) if w.get('role') == 'output']
-                  def icon_id(i):
-                      return i.get('id') or i.get('displayId')
-                  tools = [icon_id(i) for i in inputs if ':metal/anvil/' in (icon_id(i) or '')]
-                  blanks = [icon_id(i) for i in inputs if icon_id(i) and icon_id(i) not in tools]
-                  result = [icon_id(i) for i in outputs if icon_id(i)]
-                  if len(result) != 1 or len(blanks) != 1:
-                      continue
-                  output = result[0]
-                  if output not in atlas_items and output.split('@')[0] not in atlas_items:
-                      continue
-                  exported[rid] = {'output': output, 'input': blanks[0], 'anvil': tools[0] if tools else None, 'emi': obj.get('id')}
-          matched = {}
-          aliases = 0
-          for r in db:
-              rid = r[0]
-              entry = exported.get(rid)
-              if not entry:
-                  suffix = {'Стержень': '_from_rod', 'Слиток': '_from_ingot'}.get(r[5])
-                  if suffix and rid + suffix in exported:
-                      entry = exported[rid + suffix]
-                      aliases += 1
-              if entry:
-                  matched[rid] = entry
-          if not matched:
-              raise RuntimeError('No forge recipes matched')
-          (root / 'forge-icons.json').write_text(json.dumps({'version':'0.13.18','matched':len(matched),'total':len(db),'aliases':aliases,'recipes':matched}, ensure_ascii=False, separators=(',', ':')))
-          print(f'Matched {len(matched)}/{len(db)} forge recipes; {aliases} input-specific aliases')
-          PY
+        run: python3 scripts/build-forge-icons.py
       - name: Publish compact mapping
         run: |
           git config user.name "github-actions[bot]"
