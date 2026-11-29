@@ -49,7 +49,7 @@ jobs:
                   if not parts or '..' in parts or path.startswith('/'):
                       continue
                   keep_json = path.endswith('.json') and (path.startswith(('items/', 'recipes/', 'tags/', 'items-lang/', 'lang/', 'categories/', 'icons/')) or path == 'bundle.json')
-                  keep_atlas = path.startswith(('icons/', 'categories/icons/')) and path.endswith('.png')
+                  keep_atlas = path.startswith(('icons/', 'categories/icons/')) and path.lower().endswith(('.png', '.webp', '.avif', '.jpg', '.jpeg'))
                   if not (keep_json or keep_atlas):
                       continue
                   if member.size > 90 * 1024 * 1024:
@@ -72,6 +72,15 @@ jobs:
                       raise RuntimeError('Catalog exceeds 500 MiB source-data guard')
           if not labels or count < 1000:
               raise RuntimeError('Incomplete official export: no catalog published')
+          atlas_index = json.loads((root / 'icons/index.json').read_text())
+          pages = atlas_index.get('pages', [])
+          if not pages:
+              raise RuntimeError('No icon atlas pages listed')
+          for page in pages:
+              filename = page.get('file') or page.get('src')
+              if not filename or not (root / 'icons' / filename).is_file():
+                  raise RuntimeError('Missing atlas: ' + str(filename))
+          print('Validated original atlas pages:', len(pages), 'icons:', len(atlas_index.get('items', {})))
           (root / 'shards').mkdir()
           for key, rows in buckets.items():
               raw = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).encode()
