@@ -235,6 +235,10 @@ footer{padding:12px 24px;margin:0;border-top:1px solid #373c3b;background:#1d202
 
 .multi3dAssets{font-size:12px;color:var(--muted);margin:6px 0}
 .multi3dAssets a{margin-left:8px}
+.recipeAlternatives{margin:5px 0;padding:6px 8px;border:1px solid var(--line)}
+.recipeAlternatives .emiIngredient{display:flex;margin-top:5px;width:100%;text-align:left;overflow-wrap:anywhere}
+.recipeAlternatives summary{cursor:pointer;color:var(--accent2);overflow-wrap:anywhere}
+.recipeOperation{margin:0 18px 12px}
 </style>
 </head>
 <body><div class="container">
@@ -458,13 +462,166 @@ function emiItemPath(id){let i=id.indexOf(':');if(i<1)throw Error('Неизве�
 function emiCategory(id){let c=emiCategories.get(id);return id==='minecraft:crafting'?'Верстак':cleanMcLabel(emiLang[c?.nameKey]||c?.name||id)}
 function emiInteractionLabel(i){if(i.kind==='tag')return (i.displayId?emiName(i.displayId)+' (любой из группы)':'#'+String(i.tag||'').replace(/^#/,''))+(i.amount!=null?' ×'+i.amount:'');let amount=i.amountMb??i.amount;return emiName(i.id||i.displayId||'?')+(amount!=null?' ×'+amount+(i.amountMb!=null?' мБ':''):'')}
 function emiInteractionButton(i){let b=document.createElement('button');b.className='emiIngredient';b.append(emiIcon(i.id||i.displayId||''));let text=document.createElement('span');text.textContent=emiInteractionLabel(i);b.append(text);b.onclick=()=>emiFollow(i);return b}
-function emiFollow(i){if(i.kind==='tag'&&i.tag){emiOpen('#'+String(i.tag).replace(/^#/,''));return}if(i.id||i.displayId)emiOpen(i.id||i.displayId)}
+function emiFollow(i){if(i.kind==='tag'&&i.tag){emiOpen('#'+(['fluid','block'].includes(i.tagKind)?i.tagKind+':':'')+String(i.tag).replace(/^#/,''));return}if(i.id||i.displayId)emiOpen(i.id||i.displayId)}
 function emiTagPath(id){let p=id.replace(/^#/,'').split(':');if(p.length===2)return 'tags/'+p[0]+'/items/'+p[1]+'.json';let types={item:'items',block:'blocks',fluid:'fluids'};if(p.length===3&&types[p[0]])return 'tags/'+p[1]+'/'+types[p[0]]+'/'+p[2]+'.json';throw Error('Неизвестный тип тега')}
 
-function recipeSlot(w){let b=document.createElement('button');b.className='recipeSlot';if(!w){b.disabled=true;b.setAttribute('aria-label','Пустая ячейка');return b}let i=w.interaction;b.title=emiInteractionLabel(i);b.setAttribute('aria-label',b.title);b.append(emiIcon(i.id||i.displayId||'',64));let amount=i.amountMb??i.amount;if(amount!=null&&amount!==1){let n=document.createElement('span');n.className='emiAmount';n.textContent=amount+(i.amountMb!=null?' мБ':'');b.append(n)}b.onclick=()=>emiFollow(i);return b}
-function craftingCells(inputs){let slots=Array(9).fill(null);if(!inputs.length||inputs.length>9)return null;for(let w of inputs){let x=Number(w.x),y=Number(w.y);if(!Number.isFinite(x)||!Number.isFinite(y)||x%18||y%18||x<0||x>36||y<0||y>36)return null;let index=(y/18)*3+x/18;if(slots[index])return null;slots[index]=w}return slots}
-function emiVisualRecipe(meta){let widgets=Array.isArray(meta.widgets)?meta.widgets:[],usable=widgets.filter(w=>w.interaction&&['item','fluid','tag'].includes(w.interaction.kind)),inputs=usable.filter(w=>w.role==='input'),outputs=usable.filter(w=>w.role==='output');if(!inputs.length&&!outputs.length)return null;let board=document.createElement('div');board.className='recipeBoard';let category=meta.category||'',cells=category==='minecraft:crafting'?craftingCells(inputs):null;let left=document.createElement('div'),items=document.createElement('div');items.className=cells?'recipeGrid':'recipeMachineInputs';let tools=category==='tfc:anvil'||category==='tfc:welding'?inputs.filter(w=>String(w.interaction.id||'').includes(':metal/anvil/')):[];let ingredients=inputs.filter(w=>!tools.includes(w));for(let w of (cells||ingredients))items.append(recipeSlot(w));left.append(items);let caption=document.createElement('div');caption.className='recipeCaption';caption.textContent=cells?'Верстак 3 × 3':'Вход';left.append(caption);board.append(left);
-let arrow=document.createElement('span');arrow.className='recipeArrow';arrow.textContent='→';if(!cells&&category!=='minecraft:crafting'){let m=document.createElement('div');m.className='recipeMachine';if(tools.length)m.append(recipeSlot(tools[0]));else m.append(categoryIcon(category));let name=document.createElement('span');name.className='machineCategoryName';name.dataset.category=category;name.textContent=emiCategory(category);m.append(name);let first=arrow.cloneNode(true);board.append(first,m)}board.append(arrow);let right=document.createElement('div'),out=document.createElement('div');out.className='recipeOutput';for(let w of outputs)out.append(recipeSlot(w));right.append(out);let lab=document.createElement('div');lab.className='recipeCaption';lab.textContent='Результат';right.append(lab);board.append(right);return board}
+function recipeItem(i){
+  if(i?.kind==='tag'&&i.tag)return i;
+  if((i?.kind==='item'||i?.kind==='fluid')&&(i.id||i.displayId))return i;
+  return null;
+}
+function recipeChoices(i){
+  return i?.kind==='list'&&Array.isArray(i.entries)?i.entries.filter(recipeItem):[];
+}
+function recipeRepresentative(i){
+  if(i?.kind!=='list')return recipeItem(i);
+  return recipeItem(i.entries?.[i.featuredIndex])||recipeChoices(i)[0]||null;
+}
+function recipeWidgets(meta,role){
+  return Array.isArray(meta?.widgets)?meta.widgets.filter(w=>w?.role===role):[];
+}
+async function loadCatalogRecipe(id){
+  const meta=await emiJson(emiStem(id)+'.json');
+  const automaticId=id.match(/^toomanyrecipeviewers:\/([^/]+)\/(.+)$/);
+  if(meta.category!=='create:automatic_shaped'||!automaticId)return meta;
+
+  const inputs=recipeWidgets(meta,'input');
+  const knownInputs=inputs.filter(w=>recipeRepresentative(w.interaction)).length;
+  if(knownInputs===9)return meta;
+  try{
+    const craftingId=automaticId[1]+':'+automaticId[2];
+    const base=await emiJson(emiStem(craftingId)+'.json');
+    if(base.category!=='minecraft:crafting')return meta;
+    const outputs=recipeWidgets(meta,'output').map(w=>recipeItem(w.interaction)).filter(Boolean);
+    const baseOutputs=recipeWidgets(base,'output').map(w=>recipeItem(w.interaction)).filter(Boolean);
+    if(!outputs.some(output=>baseOutputs.some(other=>other.id===output.id&&other.id&&
+      (output.amount==null||other.amount==null||output.amount===other.amount))))return meta;
+
+    const baseInputs=recipeWidgets(base,'input');
+    if(baseInputs.filter(w=>recipeRepresentative(w.interaction)).length<=knownInputs)return meta;
+    return {...meta,widgets:[...meta.widgets.filter(w=>w.role!=='input'),...baseInputs],craftingLayout:true};
+  }catch{
+    // Keep the original record available when a corresponding crafting recipe cannot be loaded.
+    return meta;
+  }
+}
+function recipeSlot(w,openChoices){
+  const button=document.createElement('button');
+  button.className='recipeSlot';
+  const interaction=w?.interaction;
+  const item=recipeRepresentative(interaction);
+  if(!item){
+    button.disabled=true;
+    button.setAttribute('aria-label',w?'Предмет не указан в экспорте':'Пустая ячейка');
+    if(w){
+      button.title='Предмет не указан в экспорте';
+      button.textContent='?';
+    }
+    return button;
+  }
+  const choices=recipeChoices(interaction);
+  button.title=choices.length?emiInteractionLabel(item)+' · вариантов: '+choices.length:emiInteractionLabel(item);
+  button.setAttribute('aria-label',button.title);
+  button.append(emiIcon(item.id||item.displayId||'',64));
+  const amount=item.amountMb??item.amount;
+  if(choices.length||(amount!=null&&amount!==1)){
+    const badge=farmNode('span','emiAmount',choices.length?choices.length+' вар.':amount+(item.amountMb!=null?' мБ':''));
+    button.append(badge);
+  }
+  button.onclick=()=>choices.length?openChoices(interaction):emiFollow(item);
+  return button;
+}
+function craftingCells(inputs){
+  const slots=Array(9).fill(null);
+  if(!inputs.length||inputs.length>9)return null;
+  for(const w of inputs){
+    const x=Number(w.x),y=Number(w.y);
+    if(!Number.isFinite(x)||!Number.isFinite(y)||x%18||y%18||x<0||x>36||y<0||y>36)return null;
+    const index=(y/18)*3+x/18;
+    if(slots[index])return null;
+    slots[index]=w;
+  }
+  return slots;
+}
+function emiVisualRecipe(meta,inputs,outputs,openChoices){
+  if(!inputs.length&&!outputs.length)return null;
+  const board=farmNode('div','recipeBoard');
+  const category=meta.category||'';
+  const cells=category==='minecraft:crafting'||meta.craftingLayout?craftingCells(inputs):null;
+  const tools=['tfc:anvil','tfc:welding'].includes(category)
+    ? inputs.filter(w=>String(w.interaction?.id||'').includes(':metal/anvil/')) : [];
+  const ingredients=inputs.filter(w=>!tools.includes(w));
+  const left=farmNode('div');
+  const slots=farmNode('div',cells?'recipeGrid':'recipeMachineInputs');
+  for(const w of cells||ingredients)slots.append(recipeSlot(w,openChoices));
+  left.append(slots);
+  if(ingredients.length){
+    left.append(farmNode('div','recipeCaption',cells
+      ? (category==='minecraft:crafting'?'Верстак 3 × 3':'Раскладка 3 × 3') : 'Вход'));
+  }else{
+    left.append(farmNode('p','recipeCaption','Ингредиенты не указаны в экспорте'));
+  }
+  board.append(left);
+
+  const arrow=farmNode('span','recipeArrow','→');
+  if(category!=='minecraft:crafting'){
+    const machine=farmNode('div','recipeMachine');
+    machine.append(tools.length?recipeSlot(tools[0],openChoices):categoryIcon(category));
+    const name=farmNode('span','machineCategoryName',emiCategory(category));
+    name.dataset.category=category;
+    machine.append(name);
+    board.append(arrow.cloneNode(true),machine);
+  }
+  board.append(arrow);
+  const right=farmNode('div'),out=farmNode('div','recipeOutput');
+  for(const w of outputs)out.append(recipeSlot(w,openChoices));
+  right.append(out,farmNode('div','recipeCaption','Результат'));
+  board.append(right);
+  return board;
+}
+
+function appendRecipeInfo(info,widgets,label,alternatives){
+  if(!widgets.length)return;
+  const group=farmNode('div','recipeInfoGroup');
+  group.append(farmNode('div','recipeInfoTitle',label));
+  const grouped=new Map();
+  let missing=0;
+  for(const w of widgets){
+    const i=w.interaction,item=recipeRepresentative(i);
+    if(!item){missing++;continue}
+    const key=JSON.stringify(i.kind==='list'?i:[i.kind,i.id,i.tag,i.displayId,i.tagKind,i.amountMb!=null]);
+    const entry=grouped.get(key)||{i,item,amount:0,slots:[]};
+    entry.amount+=Number(item.amountMb??item.amount??1);
+    entry.slots.push(i);
+    grouped.set(key,entry);
+  }
+  for(const {i,item,amount,slots} of grouped.values()){
+    const options=recipeChoices(i);
+    if(options.length){
+      const details=farmNode('details','collapsible recipeAlternatives');
+      const summary=farmNode('summary','',emiName(item.id||item.displayId||item.tag)+' · вариантов: '+options.length+
+        (slots.length>1?' · ячеек: '+slots.length:''));
+      details.append(summary);
+      for(const option of options)details.append(emiInteractionButton(option));
+      group.append(details);
+      for(const slot of slots)alternatives.set(slot,details);
+      continue;
+    }
+    const button=farmNode('button','recipeInfoRow');
+    const name=farmNode('span','recipeInfoName',item.kind==='tag'
+      ? (item.displayId?emiName(item.displayId):'#'+String(item.tag).replace(/^#/,'')) : emiName(item.id||item.displayId));
+    if(item.kind==='tag'){
+      name.append(farmNode('small','','Любой из группы · нажми для выбора'));
+      button.title='#'+String(item.tag).replace(/^#/,'');
+    }
+    const qty=farmNode('span','recipeInfoQty','×'+amount+(item.amountMb!=null?' мБ':''));
+    button.append(emiIcon(item.id||item.displayId||'',32),name,qty);
+    button.onclick=()=>emiFollow(item);
+    group.append(button);
+  }
+  if(missing)group.append(farmNode('p','small','В экспорте не указано предметов: '+missing+'.'));
+  info.append(group);
+}
 
 function planKey(i){if(!i)return '';if(i.kind==='tag'&&i.tag)return '#'+String(i.tag).replace(/^#/,'');if(i.kind==='item'&&i.id)return 'item|'+i.id;if(i.kind==='fluid'&&i.id)return 'fluid|'+i.id;return ''}
 function planId(key){return key.startsWith('#')?key:key.slice(key.indexOf('|')+1)}
@@ -492,18 +649,34 @@ function openProductionPlanner(card,meta,outKey){let old=card.querySelector('.pl
 function icon(key){return emiIcon(planId(key).replace(/^#/,''))}
 function drawNode(n,root=false){let el=document.createElement('div');el.className='planNode';let line=document.createElement('div');line.className='planNodeLine';let name=document.createElement('span');name.className='planNodeName';name.textContent=planLabel(n.key);let amount=document.createElement('span');amount.className='planNodeAmount';amount.textContent='×'+n.qty+planUnit(n.key);line.append(icon(n.key),name,amount);el.append(line);let info=document.createElement('div');info.className='planNodeInfo';info.textContent=[n.used?'Со склада: '+n.used:'',n.fromSurplus?'Из остатка: '+n.fromSurplus:'',n.recipe?emiCategory(n.category)+' · '+n.batches+' операций':n.reason||''].filter(Boolean).join(' · ');if(info.textContent)el.append(info);if(!root&&n.options.length){let sel=document.createElement('select');sel.className='select';sel.setAttribute('aria-label','Способ изготовления '+planLabel(n.key));sel.append(new Option('Выбрать способ…',''),new Option('Взять готовым / собрать','raw'));for(let o of n.options)sel.append(new Option(emiCategory(o.cat)+' · '+o.id,o.id));sel.value=choices[n.key]||n.recipe||'';sel.onchange=()=>{choices[n.key]=sel.value;calculate()};el.append(sel)}if(n.children.length){let d=document.createElement('details');d.open=root||n.children.length<=3;let sum=document.createElement('summary');sum.textContent='Компоненты ('+n.children.length+')';d.append(sum);for(let c of n.children)d.append(drawNode(c));el.append(d)}return el}
 function draw(result){last=result;body.replaceChildren();let total=document.createElement('div');total.className='planTotals';let title=document.createElement('h3');title.textContent='Что нужно добыть или приготовить';total.append(title);let legend=document.createElement('div');legend.className='planTotalRow';legend.innerHTML='<span></span><span class="small">Материал</span><span class="planStock">Есть</span><span class="planStock">Не хватает</span>';total.append(legend);let keys=new Set([...result.leaves.keys(),...result.used.keys(),...Object.keys(stock).filter(k=>stock[k]>0)]);for(let k of [...keys].sort((a,b)=>planLabel(a).localeCompare(planLabel(b),'ru'))){let row=document.createElement('div');row.className='planTotalRow';let name=document.createElement('span');name.className='planResourceTitle';name.textContent=planLabel(k);let field=document.createElement('input');field.type='number';field.min='0';field.max='1000000000';field.step='1';field.className='control';field.value=stock[k]||0;field.setAttribute('aria-label','Есть '+planLabel(k));field.oninput=()=>{let n=Number(field.value);stock[k]=Number.isSafeInteger(n)&&n>=0?n:0};let val=document.createElement('strong');val.textContent=(result.leaves.get(k)||0)+planUnit(k);row.append(icon(k),name,field,val);total.append(row)}if(!keys.size){let p=document.createElement('p');p.className='small';p.textContent='Дополнительные ресурсы не требуются.';total.append(p)}body.append(total);if(result.equipment.size){let p=document.createElement('p');p.className='small';p.textContent='Оборудование (не расходуется): '+[...result.equipment].map(planLabel).join(', ');body.append(p)}if(result.warnings.size){let p=document.createElement('p');p.className='planWarning';p.textContent=[...result.warnings].join(' ');body.append(p)}let tree=document.createElement('details');tree.className='collapsible';tree.open=true;let sum=document.createElement('summary');sum.textContent='Дерево производства';tree.append(sum,drawNode(result.tree,true));body.append(tree);let foot=document.createElement('div');foot.className='planFooter';let copy=document.createElement('button');copy.className='btn btnGhost';copy.textContent='Копировать список';copy.onclick=async()=>{let t=planLabel(outKey)+' ×'+result.tree.qty+'\n'+[...result.leaves].map(([k,n])=>planLabel(k)+' ×'+n+planUnit(k)).join('\n');try{await navigator.clipboard.writeText(t);copy.textContent='Скопировано'}catch{prompt('Скопируй список:',t)}};foot.append(copy);body.append(foot)}
-async function calculate(){let qty=Number(input.value);if(!Number.isSafeInteger(qty)||qty<1||qty>100000){status.textContent='Введи целое число от 1 до 100 000.';return}let token=++generation,active=()=>token===generation&&sourceGeneration===emiSourceGeneration&&panel.isConnected;status.textContent='Рассчитываю цепочку…';run.disabled=true;try{let res=await buildProductionPlan({key:outKey,quantity:qty,rootMeta:meta,choices:{...choices},stock:{...stock},loadItem:id=>emiJson(emiItemPath(id)),loadRecipe:id=>emiJson(emiStem(id)+'.json'),active});if(!active())return;draw(res);status.textContent='План рассчитан · '+res.count+' проверенных узлов. После изменения запасов нажми «Рассчитать».'}catch(e){if(active())status.textContent='Не удалось рассчитать: '+e.message}finally{if(active())run.disabled=false}}run.onclick=calculate;calculate()}
+async function calculate(){let qty=Number(input.value);if(!Number.isSafeInteger(qty)||qty<1||qty>100000){status.textContent='Введи целое число от 1 до 100 000.';return}let token=++generation,active=()=>token===generation&&sourceGeneration===emiSourceGeneration&&panel.isConnected;status.textContent='Рассчитываю цепочку…';run.disabled=true;try{let res=await buildProductionPlan({key:outKey,quantity:qty,rootMeta:meta,choices:{...choices},stock:{...stock},loadItem:id=>emiJson(emiItemPath(id)),loadRecipe:loadCatalogRecipe,active});if(!active())return;draw(res);status.textContent='План рассчитан · '+res.count+' проверенных узлов. После изменения запасов нажми «Рассчитать».'}catch(e){if(active())status.textContent='Не удалось рассчитать: '+e.message}finally{if(active())run.disabled=false}}run.onclick=calculate;calculate()}
 function addProductionButton(card,meta){let outs=(meta.widgets||[]).filter(w=>w.role==='output'&&['item','fluid'].includes(w.interaction?.kind));let chosen=outs.find(w=>w.interaction.id===emiSelected)||outs[0];if(!chosen)return;let k=planKey(chosen.interaction);if(!k||!planParts(meta,k))return;let b=document.createElement('button');b.className='btn btnGhost planOpen';b.textContent='Рассчитать ресурсы';b.onclick=()=>openProductionPlanner(card.closest('.emiRecipe')||card,meta,k);card.append(b)}
 
 
-function emiRecipeCard(id,meta){let box=document.createElement('article');box.className='emiRecipe';let title=document.createElement('h3');title.textContent=emiCategory(meta.category||'Рецепт');title.className='recipeTitle';title.dataset.category=meta.category||'Рецепт';box.append(title);let widgets=Array.isArray(meta.widgets)?meta.widgets:[],visual=emiVisualRecipe(meta),layout=document.createElement('div');layout.className='recipeLayout';if(visual)layout.append(visual);else{let p=document.createElement('p');p.className='small';p.textContent='Для этого рецепта в экспорте нет схемы ингредиентов.';layout.append(p)}
-let usable=widgets.filter(w=>w.interaction&&['item','fluid','tag'].includes(w.interaction.kind)),inputs=usable.filter(w=>w.role==='input'),outputs=usable.filter(w=>w.role==='output'),info=document.createElement('div');info.className='recipeInfo';
-function names(ws,label){if(!ws.length)return;let group=document.createElement('div');group.className='recipeInfoGroup';let lead=document.createElement('div');lead.className='recipeInfoTitle';lead.textContent=label;group.append(lead);let grouped=new Map();for(let w of ws){let i=w.interaction,k=JSON.stringify([i.kind,i.id,i.tag,i.amountMb!=null]);let old=grouped.get(k);let amount=Number(i.amountMb??i.amount??1);if(old)old.amount+=amount;else grouped.set(k,{i,amount})}for(let {i,amount} of grouped.values()){let btn=document.createElement('button');btn.className='recipeInfoRow';let name=document.createElement('span');name.className='recipeInfoName';name.textContent=i.kind==='tag'?(i.displayId?emiName(i.displayId):'#'+String(i.tag||'').replace(/^#/,'')):emiName(i.id||i.displayId||'?');if(i.kind==='tag'){let hint=document.createElement('small');hint.textContent='Любой из группы · нажми для выбора';name.append(hint);btn.title='#'+String(i.tag||'').replace(/^#/,'')}let qty=document.createElement('span');qty.className='recipeInfoQty';qty.textContent='×'+amount+(i.amountMb!=null?' мБ':'');btn.append(emiIcon(i.id||i.displayId||'',32),name,qty);btn.onclick=()=>emiFollow(i);group.append(btn)}info.append(group)}names(inputs,'Необходимые компоненты');names(outputs,'Результат');layout.append(info);box.append(layout);
-let actions=document.createElement('div');actions.className='recipeActions';box.append(actions);addProductionButton(actions,meta);let forgeId=id.startsWith('toomanyrecipeviewers:/')?id.slice('toomanyrecipeviewers:/'.length).replace('/',':'):id;if(meta.category==='tfc:anvil'&&DB.some(r=>r[0]===forgeId)){let btn=document.createElement('button');btn.className='btn btnPrimary';btn.textContent='Рассчитать ковку';btn.onclick=()=>{forgeTab(true);chooseRecipe(forgeId,true)};actions.append(btn)}if(!actions.children.length)actions.remove();let detail=document.createElement('details');detail.className='collapsible';let summary=document.createElement('summary');summary.textContent='ID рецепта';let note=document.createElement('p');note.className='small';note.textContent=id;detail.append(summary,note);box.append(detail);return box}
+function emiRecipeCard(id,meta){let box=document.createElement('article');box.className='emiRecipe';let title=document.createElement('h3');title.textContent=emiCategory(meta.category||'Рецепт');title.className='recipeTitle';title.dataset.category=meta.category||'Рецепт';box.append(title);const inputs=recipeWidgets(meta,'input'),outputs=recipeWidgets(meta,'output'),catalysts=recipeWidgets(meta,'catalyst');
+const alternatives=new Map();
+function openChoices(interaction){
+  const details=alternatives.get(interaction);
+  if(!details)return;
+  details.open=true;
+  details.querySelector('summary').focus();
+}
+const visual=emiVisualRecipe(meta,inputs,outputs,openChoices);
+const layout=farmNode('div','recipeLayout');
+layout.append(visual||farmNode('p','small','Для этого рецепта в экспорте нет схемы ингредиентов.'));
+const info=farmNode('div','recipeInfo');
+appendRecipeInfo(info,inputs,'Необходимые компоненты',alternatives);
+appendRecipeInfo(info,catalysts,'Инструменты и условия',alternatives);
+appendRecipeInfo(info,outputs,'Результат',alternatives);
+layout.append(info);
+box.append(layout);
+const clearsCrucible=id==='tfg:empty_crucible'||id==='toomanyrecipeviewers:/tfg/empty_crucible';
+if(clearsCrucible)box.append(farmNode('p','small recipeOperation','Очистка тигля: в результате получишь тигель без содержимого.'));
+let actions=document.createElement('div');actions.className='recipeActions';box.append(actions);if(!clearsCrucible)addProductionButton(actions,meta);let forgeId=id.startsWith('toomanyrecipeviewers:/')?id.slice('toomanyrecipeviewers:/'.length).replace('/',':'):id;if(meta.category==='tfc:anvil'&&DB.some(r=>r[0]===forgeId)){let btn=document.createElement('button');btn.className='btn btnPrimary';btn.textContent='Рассчитать ковку';btn.onclick=()=>{forgeTab(true);chooseRecipe(forgeId,true)};actions.append(btn)}if(!actions.children.length)actions.remove();let detail=document.createElement('details');detail.className='collapsible';let summary=document.createElement('summary');summary.textContent='ID рецепта';let note=document.createElement('p');note.className='small';note.textContent=id;detail.append(summary,note);box.append(detail);return box}
 async function renderRecipesProgressively(box,ids,active,loadRecipe,renderCard){let done=0,progress=document.createElement('p');progress.className='recipeLoadStatus';progress.setAttribute('role','status');progress.textContent='Загрузка рецептов: 0 / '+ids.length;box.append(progress);let slots=ids.map(()=>{let el=document.createElement('div');el.className='recipePending';el.textContent='Загрузка рецепта…';box.append(el);return el});let update=()=>{if(!active())return;progress.textContent='Обработано рецептов: '+done+' / '+ids.length;if(done===ids.length)progress.remove()};
 await Promise.allSettled(ids.map(async(id,i)=>{let slot=slots[i];async function fetchOne(){try{let meta=await loadRecipe(id);if(!active())return;slot.className='recipeLoaded';slot.replaceChildren(renderCard(id,meta))}catch(e){if(!active())return;slot.className='recipePending recipeFailed';slot.textContent='Рецепт не загрузился. ';let retry=document.createElement('button');retry.className='btn btnGhost';retry.textContent='Повторить';retry.onclick=()=>{slot.className='recipePending';slot.textContent='Повторная загрузка…';fetchOne()};slot.append(retry)}}await fetchOne();done++;update()}))}
 async function emiOpen(id,push=true){if(!id)return;if(push&&emiSelected!==id&&emiSelected)emiHistory.push(emiSelected);if(emiSelected!==id){emiRecipePage=0;emiMode='outputs';rememberCatalog(id)}emiSelected=id;let run=++emiGeneration;emiRenderList();$('emiBack').disabled=!emiHistory.length;$('emiTrail').textContent=id;let box=$('emiContent');box.replaceChildren();let head=document.createElement('div');head.className='craftDetailHead';let title=document.createElement('h2');title.textContent=emiName(id);head.append(emiIcon(id,true),title);catalogDetailStar=null;if(!id.startsWith('#')){let star=document.createElement('button');star.className='btn btnGhost detailFav';syncCatalogStar(star,id,true);star.onclick=()=>toggleCatalogFavorite(id);head.append(star);catalogDetailStar=star}box.append(head);let loading=document.createElement('p');loading.className='small';loading.textContent='Загружаю рецепты…';box.append(loading);try{if(id.startsWith('#')){let tag=await emiJson(emiTagPath(id));if(run!==emiGeneration)return;loading.textContent='Взаимозаменяемые предметы';for(let v of (tag.values||[]).slice(0,200)){let item=typeof v==='string'?v:v?.id;if(item)box.append(emiInteractionButton({kind:'item',id:item}))}return}
-let data=await emiJson(emiItemPath(id));if(run!==emiGeneration)return;loading.remove();let tabs=document.createElement('div');tabs.className='tabs';for(let [mode,label] of [['outputs','Как получить'],['inputs','Где используется']]){let b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(emiMode===mode));b.onclick=()=>{emiMode=mode;emiRecipePage=0;emiOpen(id,false)};tabs.append(b)}box.append(tabs);let groups=data[emiMode]||{},ids=[...new Set(Object.values(groups).flat().filter(x=>typeof x==='string'))];if(!ids.length){let p=document.createElement('p');p.className='small';p.textContent='В этой категории нет рецептов в экспортированных данных.';box.append(p);return}let total=Math.ceil(ids.length/8);emiRecipePage=Math.min(emiRecipePage,total-1);let pages=document.createElement('div');pages.className='emiPage';let prev=document.createElement('button'),next=document.createElement('button'),count=document.createElement('span');prev.className=next.className='btn btnGhost';prev.textContent='←';next.textContent='→';prev.disabled=emiRecipePage===0;next.disabled=emiRecipePage>=total-1;count.className='small';count.textContent=ids.length+' рецептов · '+(emiRecipePage+1)+' / '+total;prev.onclick=()=>{emiRecipePage--;emiOpen(id,false)};next.onclick=()=>{emiRecipePage++;emiOpen(id,false)};pages.append(prev,count,next);box.append(pages);let selected=ids.slice(emiRecipePage*8,emiRecipePage*8+8);await renderRecipesProgressively(box,selected,()=>run===emiGeneration,recipeId=>emiJson(emiStem(recipeId)+'.json'),emiRecipeCard)}catch(e){if(run===emiGeneration){loading.textContent='Не удалось получить рецепты: '+e.message;if(!loading.isConnected)box.append(loading);let retry=document.createElement('button');retry.className='btn btnGhost';retry.textContent='Повторить';retry.onclick=()=>emiOpen(id,false);box.append(retry)}}}
+let data=await emiJson(emiItemPath(id));if(run!==emiGeneration)return;loading.remove();let tabs=document.createElement('div');tabs.className='tabs';for(let [mode,label] of [['outputs','Как получить'],['inputs','Где используется']]){let b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(emiMode===mode));b.onclick=()=>{emiMode=mode;emiRecipePage=0;emiOpen(id,false)};tabs.append(b)}box.append(tabs);let groups=data[emiMode]||{},ids=[...new Set(Object.values(groups).flat().filter(x=>typeof x==='string'))];if(!ids.length){let p=document.createElement('p');p.className='small';p.textContent='В этой категории нет рецептов в экспортированных данных.';box.append(p);return}let total=Math.ceil(ids.length/8);emiRecipePage=Math.min(emiRecipePage,total-1);let pages=document.createElement('div');pages.className='emiPage';let prev=document.createElement('button'),next=document.createElement('button'),count=document.createElement('span');prev.className=next.className='btn btnGhost';prev.textContent='←';next.textContent='→';prev.disabled=emiRecipePage===0;next.disabled=emiRecipePage>=total-1;count.className='small';count.textContent=ids.length+' рецептов · '+(emiRecipePage+1)+' / '+total;prev.onclick=()=>{emiRecipePage--;emiOpen(id,false)};next.onclick=()=>{emiRecipePage++;emiOpen(id,false)};pages.append(prev,count,next);box.append(pages);let selected=ids.slice(emiRecipePage*8,emiRecipePage*8+8);await renderRecipesProgressively(box,selected,()=>run===emiGeneration,loadCatalogRecipe,emiRecipeCard)}catch(e){if(run===emiGeneration){loading.textContent='Не удалось получить рецепты: '+e.message;if(!loading.isConnected)box.append(loading);let retry=document.createElement('button');retry.className='btn btnGhost';retry.textContent='Повторить';retry.onclick=()=>emiOpen(id,false);box.append(retry)}}}
 
 const FARM_CROPS=[["barley","Ячмень",-8,26,18,75,"N","Зерновые",""],["oat","Овёс",3,40,35,100,"P","Зерновые",""],["rye","Рожь",-11,30,25,85,"P","Зерновые",""],["maize","Кукуруза",13,40,75,100,"P","Зерновые","Два блока в высоту"],["wheat","Пшеница",-4,35,25,100,"P","Зерновые",""],["rice","Рис",15,30,25,100,"P","Зерновые","Пашня под слоем пресной воды"],["beet","Свёкла",-5,20,18,85,"K","Овощи",""],["cabbage","Капуста",-10,27,15,65,"N","Овощи",""],["carrot","Морковь",3,30,25,100,"K","Овощи",""],["garlic","Чеснок",-20,18,15,75,"N","Овощи",""],["green_bean","Стручковая фасоль",2,35,38,100,"N","Овощи","Нужна опора из палки"],["potato","Картофель",-1,37,50,100,"K","Овощи",""],["pumpkin","Тыква",0,30,30,80,"P","Овощи","Оставь место для плодов рядом"],["melon","Арбуз",5,37,75,100,"P","Овощи","Оставь место для плодов рядом"],["red_bell_pepper","Красный перец",16,30,25,60,"K","Овощи","Возможен сбор зелёного перца ПКМ"],["yellow_bell_pepper","Жёлтый перец",16,30,25,60,"K","Овощи","Возможен сбор зелёного перца ПКМ"],["onion","Лук",0,30,25,90,"N","Овощи",""],["soybean","Соя",8,30,40,100,"N","Овощи",""],["squash","Кабачок",5,33,23,95,"K","Овощи",""],["sugarcane","Сахарный тростник",12,38,40,100,"K","Технические","Два блока в высоту"],["tomato","Помидор",0,36,30,95,"K","Овощи","Нужна опора из палки"],["jute","Джут",5,37,25,100,"K","Технические","Два блока в высоту"],["papyrus","Папирус",19,37,70,100,"K","Технические","Два блока в высоту"]],FARM_GUIDES=[{"key":"start","title":"Первая ферма","sub":"Каменный век","intro":"Начни с небольшого огорода возле источника пресной воды. Не трать все семена на одну грядку.","steps":[["Найди семена","Собирай дикорастущие культуры во время путешествий. Сохрани несколько семян каждого вида."],["Подготовь пашню","Сделай мотыгу и обработай землю правой кнопкой мыши. Выбирай место с подходящими условиями."],["Проверь климат","Сравни температуру и влажность с подсказкой семян. Подбирай культуры по климату, а не только по наличию воды."],["Посади и наблюдай","Оставь место для высоких и ползучих культур. Следи за ростом и собирай урожай после созревания."]],"items":[["tfc:seeds/wheat","Семена пшеницы"],["tfc:seeds/potato","Семена картофеля"],["tfc:seeds/rye","Семена ржи"]],"tip":"Для устойчивой фермы выращивай несколько разных культур и оставляй запас семян на следующий сезон.","source":"https://terrafirmacraft.github.io/Field-Guide/20/en_us/mechanics/crops.html"},{"key":"climate","title":"Климат и сезоны","sub":"Планирование посевов","intro":"В TFC урожай зависит от температуры, влажности и продолжительности подходящего периода. Универсального месяца посадки нет.","steps":[["Весна","Оцени местный климат и начинай посевы, когда выбранная культура выдерживает температуру."],["Лето","Следи за влажностью и не забывай о верхнем пределе температуры. Жара может повредить даже хорошо политые растения."],["Осень","Планируй сбор до похолодания. Оставляй зрелые растения на семена, если это нужно."],["Зима","Подготовь запасы продовольствия, семян и удобрений. Для круглогодичного выращивания развивай теплицы."]],"items":[],"tip":"Названия сезонов — ориентир для местного климата, а не универсальный календарь. Проверяй игровую температуру и условия семян.","source":"https://wiki.terrafirmagreg.team/modern/field-guide/en_us/agriculture/growing_crops.html"},{"key":"water","title":"Полив и акведуки","sub":"Водоснабжение","intro":"Осадки и расстояние до пресной воды влияют на влажность обычной пашни. Избыток воды тоже может не подходить некоторым культурам.","steps":[["Оцени место","Посмотри влажность в игре и сравни с требованиями культуры."],["Подведи воду","Если рядом нет подходящего источника, проложи горизонтальный канал из акведуков."],["Соедини канал","Один конец должен контактировать с источником или падающей водой. Дождись, пока вода пройдёт по каналу."],["Проверь грядки","Проверь реальные показатели влажности после строительства. Для риса используй затопленную пашню с пресной водой."]],"items":[["tfc:rock/aqueduct/granite","Гранитный акведук"],["firmalife:watering_can","Лейка"],["firmalife:sprinkler","Разбрызгиватель"]],"tip":"Акведук не превращает временную воду в постоянный источник. При разборке канала вода исчезает.","source":"https://wiki.terrafirmagreg.team/modern/field-guide/sv_se/mechanics/aqueducts.html"},{"key":"fertilizer","title":"Удобрения и севооборот","sub":"Азот, фосфор, калий","intro":"Каждая культура предпочитает один из трёх питательных элементов. Подкормка улучшает рост и урожай, но не заменяет воду и подходящую температуру.","steps":[["Определи потребность","Узнай предпочитаемый элемент по подсказке культуры или таблице."],["Приготовь компост","Используй компостер и сочетай подходящие зелёные и коричневые материалы."],["Удобри грядку","Применяй удобрение ПКМ и ориентируйся на фактическое состояние почвы."],["Чередуй культуры","После сбора меняй группы N, P и K, чтобы не расходовать один и тот же элемент постоянно."]],"items":[["tfc:compost","Компост"],["tfc:composter","Компостер"],["minecraft:bone_meal","Костная мука"],["gtceu:saltpeter_dust","Порошок селитры"]],"tip":"Пример ротации: ячмень (N) → пшеница (P) → картофель (K), если климат подходит всем трём.","source":"https://wiki.terrafirmagreg.team/modern/field-guide/en_us/agriculture/fertilizers.html"},{"key":"greenhouse","title":"Теплица Firmalife","sub":"Круглогодичный урожай","intro":"Теплица позволяет стабилизировать условия выращивания. Строительство требует подходящих стен, замкнутого объёма и климатической станции.","steps":[["Построй корпус","Используй совместимые тепличные блоки одного уровня, закрой стены и крышу."],["Активируй конструкцию","Поставь климатическую станцию и проверь, что она распознаёт теплицу."],["Выбери лотки","Большие — для крупных культур и зерна; четверные — для мелких овощей; подвесные — для части плодов. Гидропоника подходит затопляемым культурам."],["Организуй полив","Поливай лейкой или подключи разбрызгиватели к подаче воды. Следи за освещением и питательными веществами."]],"items":[["firmalife:climate_station","Климатическая станция"],["firmalife:large_planter","Большой лоток"],["firmalife:quad_planter","Четверной лоток"],["firmalife:hydroponic_planter","Гидропонный лоток"],["firmalife:sprinkler","Разбрызгиватель"]],"tip":"Перед массовым строительством проверь небольшую теплицу и совместимость выбранной культуры с конкретным лотком.","source":"https://wiki.terrafirmagreg.team/modern/field-guide/en_us/agriculture/greenhouse.html"},{"key":"animals","title":"Животноводство","sub":"Молоко, яйца и шерсть","intro":"Скот нужно постепенно приучать к игроку. Пол, возраст, корм и знакомство влияют на получение продукции и размножение.","steps":[["Подготовь загон","Раздели виды животных, оставь место и обеспечь запас подходящего корма."],["Приучи животных","Корми подходящей едой через Shift + ПКМ. Следи за сердцем знакомости и повторяй кормление."],["Разводи стадо","Подбирай взрослых разнополых животных с достаточным знакомством и кормлением. Не рассчитывай на мгновенное появление потомства."],["Собирай продукцию","Используй подходящее оборудование: ведро для молока, ножницы для шерсти, гнездовые ящики для птиц."]],"items":[["tfc:nest_box","Гнездовой ящик"]],"tip":"Сохраняй молодых животных для обновления стада: старые животные со временем теряют способность размножаться и давать продукцию.","source":"https://wiki.terrafirmagreg.team/modern/field-guide/en_us/agriculture/animal_husbandry.html"},{"key":"bees","title":"Пчеловодство","sub":"Мёд и воск","intro":"Firmalife позволяет использовать ульи для получения мёда и воска.","steps":[["Подготовь улей","Изготовь улей и рамки. Проверь требования к заселению и окружающему климату в игровом справочнике."],["Обеспечь условия","Расположи ульи рядом с подходящими цветами и следи за состоянием пчёл."],["Собирай продукцию","Когда улей содержит мёд, используй пустую банку для сбора."],["Развивай пасеку","Проверь возможности размещения в теплице и сезонную активность."]],"items":[["firmalife:beehive","Улей"],["firmalife:beehive_frame","Рамка улья"]],"tip":"Не расходуй все рамки и материалы на большую пасеку до проверки первого рабочего улья.","source":"https://wiki.terrafirmagreg.team/modern/field-guide/es_es/firmalife/beekeeping.html"},{"key":"automation","title":"Автоматизация","sub":"Create и GregTech","intro":"Автоматизируй уже работающую ферму по частям: воду, посадку, сбор и транспортировку.","steps":[["Полив","Подключи разбрызгиватели к устойчивой подаче воды."],["Посадка","Проверь совместимость лотков с механической рукой Create."],["Сбор","Для разных лотков могут требоваться разные устройства Firmalife: подборщик или подметальщик."],["Логистика","Собирай выпавшие предметы и отводи урожай на хранение. Электрические теплицы и доступность рецептов сверяй с EMI и книгой заданий."]],"items":[["firmalife:picker","Подборщик"],["firmalife:sweeper","Подметальщик"],["create:mechanical_arm","Механическая рука"],["firmalife:sprinkler","Разбрызгиватель"]],"tip":"Сначала протестируй один лоток и полный цикл сбора, затем масштабируй конструкцию.","source":"https://wiki.terrafirmagreg.team/modern/field-guide/en_us/agriculture/greenhouse.html"}];
 const FARM_NUTRIENTS={N:'Азот',P:'Фосфор',K:'Калий'};
