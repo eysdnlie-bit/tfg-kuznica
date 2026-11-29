@@ -15,6 +15,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Download exact official release
         run: |
           curl --fail --location --retry 3 --max-time 1200 'https://github.com/TerraFirmaGreg-Team/RecipeBook-Modern/releases/download/site-tfg-0.13.18-03b0535/recipe-book-site.tar.gz' -o /tmp/tfg-site.tar.gz
@@ -88,4 +91,5 @@ jobs:
           git add emi-data/0.13.18
           git diff --cached --quiet && exit 0
           git commit -m "Import compact official TFG 0.13.18 catalog"
+          git pull --rebase origin main
           git push origin HEAD:main
