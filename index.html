@@ -222,6 +222,22 @@ footer{padding:12px 24px;margin:0;border-top:1px solid #373c3b;background:#1d202
 .questNextStatus{margin:0 0 10px;color:var(--muted);font-size:13px}
 .questNextList{display:grid;gap:8px}
 .questNextMore{margin-top:10px}
+.multi3d{margin:14px 0 18px;padding:12px;border:1px solid var(--work-border);background:var(--surface-deep);min-width:0}
+.multi3d h3{margin:0 0 9px;font-size:17px}
+.multi3dTools,.multi3dCut,.multi3dSlice{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.multi3dTools .btn{min-height:36px;padding:6px 10px}
+.multi3dCut{margin:10px 0;color:var(--muted);font-size:13px}
+.multi3dSlice{cursor:pointer}
+.multi3dCut input[type="range"]{max-width:40%;accent-color:var(--accent)}
+.multi3dLayer{font-variant-numeric:tabular-nums}
+.multi3dCanvas{display:block;width:100%;height:clamp(265px,40vw,475px);touch-action:none;cursor:grab;outline-offset:-2px;background:radial-gradient(ellipse at center,#2b3235,#151819);border:1px solid var(--work-border);border-radius:3px}
+.multi3dCanvas.dragging{cursor:grabbing}
+.multi3dCanvas:focus-visible{outline:2px solid var(--accent)}
+.multi3dPick{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:8px;min-height:1.5em}.multi3d .multi3dSelection{margin:0;color:var(--accent2)}
+.multi3dPick .btn{padding:4px 8px}
+.multi3d p:last-child{margin:5px 0 0}
+.multi3d:fullscreen{box-sizing:border-box;display:flex;flex-direction:column;margin:0;padding:16px}
+.multi3d:fullscreen .multi3dCanvas{height:0;flex:1;min-height:0}
 </style>
 </head>
 <body><div class="container">
@@ -689,12 +705,323 @@ const multiRoles={IMPORT_ITEMS:'Ввод предметов',EXPORT_ITEMS:'Вы�
 function multiInfo(m,s){let rule=m.rules[s]||'',id='',label='',kind='fixed';if(s===' '||/^(?:Predicates\.)?any\(\)/.test(rule))return {label:'Любой блок / свободное место',kind:'any',rule};if(/^(?:Predicates\.)?air\(\)/.test(rule)){return {label:rule.includes('.or(')?'Воздух или допустимая замена':'Воздух — оставить пустым',kind:'air',rule}}if(s===m.controller){let candidates=['gtceu:'+m.id,'tfg:'+m.id];id=candidates.find(x=>emiLabels.has(x))||'';return {label:'Контроллер · '+m.name,kind:'controller',id,rule}}if(/heatingCoils\(/.test(rule))return {label:'Нагревательная катушка (один допустимый тип)',kind:'coil',rule};let item=rule.match(/blocks\(\s*['"]([^'"]+)['"]/);let constant=rule.match(/blocks\(\s*(?:GTBlocks\.)?([A-Z][A-Z0-9_]+)\.get\(/);if(item){id=item[1];label=emiLabels.has(id)?emiName(id):id}else if(constant){let info=multiNames[constant[1]];label=info?.[0]||constant[1];id=info?.[1]||''}else if(/frameGt/.test(rule)){let mat=rule.match(/GTMaterials\.([A-Za-z]+)/)?.[1];label='Рама · '+(mat||'материал по схеме');if(mat){let key=mat.replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase();id='gtceu:'+key+'_frame'}}else if(/blockTag\(/.test(rule)){label='Блок из группы '+(rule.match(/['"]([^'"]+)['"]/)?.[1]||'по исходнику')}let roles=[...rule.matchAll(/PartAbility\.([A-Z0-9_]+)/g)].map(x=>multiRoles[x[1]]||x[1]);if(/\.or\(|autoAbilities/.test(rule)){kind='flex';label=(label||'Допустимый корпус')+' / варианты'}else if(roles.length&&!label){kind='ability';label=roles.join(', ')}return {label:label||'Допустимый блок по исходнику',id,kind,roles,rule}}
 function multiColor(m,s){if(s===m.controller)return '#bd8344';return multiPalette[Object.keys(m.rules).indexOf(s)%multiPalette.length]||'#59626e'}
 function multiCounts(m){let counts={};for(let a of m.aisles)for(let row of a)for(let s of row)counts[s]=(counts[s]||0)+1;return counts}
-function multiRenderNav(){let nav=$('multiNav'),query=$('multiSearch').value.trim().toLowerCase(),cat=$('multiCategory').value;nav.replaceChildren();let matches=MULTI_RECORDS.filter(m=>(!cat||m.category===cat)&&(!query||(m.name+' '+m.id+' '+m.category).toLowerCase().includes(query)));for(let m of matches){let b=farmNode('button','farmNavButton');b.type='button';b.setAttribute('aria-pressed',String(m.id===multiId));let label=farmNode('span');label.append(farmNode('strong','',m.name),farmNode('small','',m.category+' · '+(m.origin==='tfg'?'TFG':'GTCEu, сверить')));b.append(label);b.onclick=()=>{multiId=m.id;multiLayer=0;multiSymbol=m.controller;store('tfg-multi-id',m.id);multiRender()};nav.append(b)}if(!matches.length)nav.append(farmNode('p','small','Нет подходящих конструкций.'))}
-function multiRender(){multiRenderNav();let m=MULTI_RECORDS.find(x=>x.id===multiId)||MULTI_RECORDS[0],box=$('multiArticle');multiId=m.id;let depth=m.aisles.length,height=m.aisles[0].length,width=m.aisles[0][0].length;multiLayer=Math.min(height-1,Math.max(0,multiLayer));if(!m.rules[multiSymbol])multiSymbol=m.controller;let counts=multiCounts(m);box.replaceChildren();box.append(farmNode('h2','',m.name),farmNode('p','farmLead',m.priority+' — рекомендация, не обязательное условие квеста.'));let status=farmNode('div','multiNotice',m.origin==='tfg'?'Схема из KubeJS официального тега TFG 0.13.18. Перед строительством проверь требования и варианты в EMI.':'Базовая схема GTCEu 7.5.3 (версия из модлиста TFG 0.13.18). Изменения и доступность в модпаке ещё не сверены; не считать подтверждённой схемой TFG.');box.append(status);let meta=farmNode('div','multiMeta');for(let val of [width+' × '+height+' × '+depth+' (Ш × В × Г)',Object.entries(counts).filter(([k])=>![' ','#','&'].includes(k)).reduce((n,[,v])=>n+v,0)+' позиций блоков','Слой '+(multiLayer+1)+' / '+height])meta.append(farmNode('span','',val));box.append(meta);let layout=farmNode('div','multiLayout'),left=farmNode('div'),right=farmNode('div');layout.append(left,right);box.append(layout);let controls=farmNode('div','multiControls'),prev=farmNode('button','btn btnGhost','← Ниже'),next=farmNode('button','btn btnGhost','Выше →'),range=document.createElement('input');range.type='range';range.min='0';range.max=String(height-1);range.value=String(multiLayer);range.setAttribute('aria-label','Высота слоя');let level=farmNode('strong','','Слой '+(multiLayer+1));controls.append(prev,range,level,next);left.append(controls);let view=farmNode('div','multiCanvas'),grid=farmNode('div','multiGrid'),description=farmNode('p','small','Вид сверху в координатах шаблона: столбцы LEFT, строки FRONT, высота UP. Контроллер отмечен золотым цветом.');view.append(grid);left.append(view,description);let selected=farmNode('div','multiDetails');right.append(farmNode('h3','','Обозначения'),selected);let legend=farmNode('div','multiLegend');right.append(legend);let buttons=[];function setSymbol(s){multiSymbol=s;let info=multiInfo(m,s);let body=[s===' '?'Пробел':s,info.label,'Позиций во всей схеме: '+counts[s],info.kind==='flex'?'Заменяемые позиции, не количество обязательных корпусов.':'',info.roles?.length?'Допустимые возможности: '+info.roles.join(', '):'',info.rule].filter(Boolean).join('\n');selected.textContent=body;for(let b of grid.children)b.classList.toggle('selected',b.dataset.symbol===s);for(let b of buttons)b.setAttribute('aria-pressed',String(b.dataset.symbol===s))}
-function drawLayer(){grid.replaceChildren();grid.style.gridTemplateColumns='repeat('+width+', var(--cell))';grid.style.setProperty('--cell',width>22?'18px':width>12?'25px':'34px');for(let z=0;z<depth;z++)for(let x=0;x<width;x++){let s=m.aisles[z][multiLayer][x],info=multiInfo(m,s),b=farmNode('button','multiCell '+info.kind);b.type='button';b.dataset.symbol=s;b.title=info.label+' · '+(x+1)+', '+(z+1);b.setAttribute('aria-label',b.title);if(!['air','any'].includes(info.kind))b.style.background=multiColor(m,s);if(info.id&&emiLabels.has(info.id))b.append(emiIcon(info.id,22));b.append(farmNode('span','',s===' '?'·':s));b.onclick=()=>setSymbol(s);grid.append(b)}range.value=String(multiLayer);level.textContent='Слой '+(multiLayer+1);meta.lastChild.textContent=level.textContent+' / '+height;prev.disabled=multiLayer===0;next.disabled=multiLayer===height-1;setSymbol(multiSymbol)}
-prev.onclick=()=>{multiLayer--;drawLayer()};next.onclick=()=>{multiLayer++;drawLayer()};range.oninput=()=>{multiLayer=Number(range.value);drawLayer()};for(let s of Object.keys(counts).sort((a,b)=>Number(b===m.controller)-Number(a===m.controller)||a.localeCompare(b))){let info=multiInfo(m,s),b=farmNode('button','btn btnGhost multiRow');b.type='button';b.dataset.symbol=s;let sw=farmNode('span','multiSwatch',s===' '?'·':s);sw.style.background=multiColor(m,s);b.append(sw,farmNode('span','',info.label+' · '+counts[s]));b.onclick=()=>setSymbol(s);buttons.push(b);legend.append(b)}drawLayer();
+const multiFaces=[
+  {normal:[1,0,0],corners:[[1,0,0],[1,0,1],[1,1,1],[1,1,0]],light:.84},
+  {normal:[-1,0,0],corners:[[0,0,1],[0,0,0],[0,1,0],[0,1,1]],light:.76},
+  {normal:[0,1,0],corners:[[0,1,0],[1,1,0],[1,1,1],[0,1,1]],light:1.22},
+  {normal:[0,-1,0],corners:[[0,0,1],[1,0,1],[1,0,0],[0,0,0]],light:.65},
+  {normal:[0,0,1],corners:[[1,0,1],[0,0,1],[0,1,1],[1,1,1]],light:1.03},
+  {normal:[0,0,-1],corners:[[0,0,0],[1,0,0],[1,1,0],[0,1,0]],light:.92}
+];
+const multiCameraHome={yaw:.63,pitch:.50,zoom:1,panX:0,panY:0};
+let multiCamera={...multiCameraHome},multiSliced=false,multiPicked=null,multiViewer=null;
+
+function multiModel(machine){
+  const blocks=[];
+  const materials=new Map();
+  for(const symbol of Object.keys(machine.rules)){
+    const info=multiInfo(machine,symbol);
+    if(info.kind==='air'||info.kind==='any')continue;
+    const hex=multiColor(machine,symbol);
+    const rgb=hex.slice(1).match(/../g).map(channel=>parseInt(channel,16));
+    const colors=multiFaces.map(face=>'rgb('+rgb.map(channel=>Math.min(255,Math.round(channel*face.light))).join(',')+')');
+    materials.set(symbol,{label:info.label,colors});
+  }
+  for(const [z,rows] of machine.aisles.entries()){
+    for(const [y,row] of rows.entries()){
+      for(const [x,symbol] of [...row].entries()){
+        const material=materials.get(symbol);
+        if(material)blocks.push({x,y,z,symbol,...material});
+      }
+    }
+  }
+  return blocks;
+}
+
+function makeMultiViewer(machine,onPick,onLayer){
+  const section=farmNode('section','multi3d');
+  const title=farmNode('h3','','3D-модель');
+  title.id='multi3dTitle';
+  section.setAttribute('aria-labelledby',title.id);
+  const toolbar=farmNode('div','multi3dTools');
+  const layerControl=farmNode('label','multi3dSlice');
+  const slice=farmNode('input'),cut=farmNode('input');
+  const height=machine.aisles[0].length,depth=machine.aisles.length,width=machine.aisles[0][0].length;
+  slice.type='checkbox';
+  slice.checked=multiSliced;
+  cut.type='range';
+  cut.min='0';
+  cut.max=String(height-1);
+  cut.setAttribute('aria-label','Высота среза');
+  layerControl.append(slice,document.createTextNode('Срез до слоя'));
+  const cutLabel=farmNode('output','multi3dLayer');
+  const cutTools=farmNode('div','multi3dCut');
+  cutTools.append(layerControl,cut,cutLabel);
+  const canvas=farmNode('canvas','multi3dCanvas');
+  canvas.tabIndex=0;
+  canvas.setAttribute('aria-label','3D-модель: '+machine.name);
+  canvas.setAttribute('aria-describedby','multi3dHelp');
+  canvas.textContent='Для 3D-модели нужен браузер с поддержкой Canvas.';
+  const help=farmNode('p','small','Цвета соответствуют обозначениям схемы. Перетащи модель для вращения. Колесо или щипок меняют масштаб, Shift + перетаскивание сдвигает модель. Стрелки вращают, + и − меняют масштаб.');
+  help.id='multi3dHelp';
+  const status=farmNode('p','small multi3dSelection');
+  status.setAttribute('role','status');
+  const selection=farmNode('div','multi3dPick');
+  const jump=farmNode('button','btn btnGhost','К схеме слоя');
+  jump.type='button';
+  jump.onclick=()=>{
+    const cell=$('multiArticle').querySelector('.multiCell.selected');
+    if(cell)cell.focus();
+  };
+  selection.append(status,jump);
+  section.append(title,toolbar,cutTools,canvas,selection,help);
+
+  const ctx=canvas.getContext('2d');
+  if(!ctx){
+    section.replaceChildren(title,farmNode('p','small','3D-режим недоступен в этом браузере. Ниже есть послойная схема.'));
+    return {section,update(){},dispose(){}};
+  }
+
+  const blocks=multiModel(machine);
+  const blockKey=(x,y,z)=>(z*height+y)*width+x;
+  const occupied=new Set(blocks.map(b=>blockKey(b.x,b.y,b.z)));
+  const camera=multiCamera;
+  const pointers=new Map();
+  let hitFaces=[],frame=0,dragged=false;
+  const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+  function invalidate(){
+    if(!frame)frame=requestAnimationFrame(draw);
+  }
+  function zoom(factor){
+    camera.zoom=clamp(camera.zoom*factor,.55,5);
+    invalidate();
+  }
+  function reset(yaw=multiCameraHome.yaw,pitch=multiCameraHome.pitch){
+    Object.assign(camera,multiCameraHome,{yaw,pitch});
+    invalidate();
+  }
+  function control(label,action){
+    const button=farmNode('button','btn btnGhost',label);
+    button.type='button';
+    button.onclick=action;
+    toolbar.append(button);
+    return button;
+  }
+  control('−',()=>zoom(1/1.2)).setAttribute('aria-label','Уменьшить модель');
+  control('+',()=>zoom(1.2)).setAttribute('aria-label','Увеличить модель');
+  control('Спереди',()=>reset(0,0));
+  control('Сверху',()=>reset(0,Math.PI/2));
+  control('Сбросить вид',()=>reset());
+  if(section.requestFullscreen&&document.fullscreenEnabled){
+    const full=control('На весь экран',async()=>{
+      try{
+        if(document.fullscreenElement===section)await document.exitFullscreen();
+        else await section.requestFullscreen();
+      }catch{
+        status.textContent='Браузер не смог открыть полноэкранный режим.';
+      }
+    });
+    section.addEventListener('fullscreenchange',()=>{
+      full.textContent=document.fullscreenElement===section?'Выйти из полноэкранного режима':'На весь экран';
+      invalidate();
+    });
+  }
+
+  function draw(){
+    frame=0;
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    const density=Math.min(devicePixelRatio||1,2);
+    const pixelsW=Math.round(w*density),pixelsH=Math.round(h*density);
+    if(canvas.width!==pixelsW||canvas.height!==pixelsH){
+      canvas.width=pixelsW;
+      canvas.height=pixelsH;
+    }
+    ctx.setTransform(density,0,0,density,0,0);
+    ctx.clearRect(0,0,w,h);
+
+    const sinYaw=Math.sin(camera.yaw),cosYaw=Math.cos(camera.yaw);
+    const sinPitch=Math.sin(camera.pitch),cosPitch=Math.cos(camera.pitch);
+    const facing=[sinYaw*cosPitch,sinPitch,cosYaw*cosPitch];
+    const sizeX=width*Math.abs(cosYaw)+depth*Math.abs(sinYaw);
+    const sizeY=height*Math.abs(cosPitch)+Math.abs(sinPitch)*(width*Math.abs(sinYaw)+depth*Math.abs(cosYaw));
+    const scale=Math.min(w/sizeX,h/sizeY)*.82*camera.zoom;
+    const originX=w/2+camera.panX,originY=h/2+camera.panY;
+    function project(x,y,z){
+      const dx=x-width/2,dy=y-height/2,dz=z-depth/2;
+      const forward=sinYaw*dx+cosYaw*dz;
+      return [originX+(cosYaw*dx-sinYaw*dz)*scale,originY-(dy*cosPitch-forward*sinPitch)*scale];
+    }
+    function path(points){
+      ctx.beginPath();
+      ctx.moveTo(...points[0]);
+      for(const p of points.slice(1))ctx.lineTo(...p);
+    }
+
+    if(sinPitch>.02){
+      ctx.strokeStyle='#303939';
+      ctx.lineWidth=1;
+      const step=Math.max(1,Math.ceil(Math.max(width,depth)/20));
+      for(let x=0;x<=width;x+=step){
+        path([project(x,-.07,0),project(x,-.07,depth)]);
+        ctx.stroke();
+      }
+      for(let z=0;z<=depth;z+=step){
+        path([project(0,-.07,z),project(width,-.07,z)]);
+        ctx.stroke();
+      }
+    }
+
+    const ceiling=multiSliced?multiLayer:height-1;
+    const visibleFaces=multiFaces.map((face,index)=>({...face,index})).filter(({normal:[x,y,z]})=>facing[0]*x+facing[1]*y+facing[2]*z>1e-7);
+    const order=blocks.filter(b=>b.y<=ceiling).map(b=>({b,depth:facing[0]*b.x+facing[1]*b.y+facing[2]*b.z}));
+    order.sort((a,b)=>a.depth-b.depth);
+    hitFaces=[];
+    for(const {b:block} of order){
+      const {x,y,z}=block;
+      for(const {normal:[nx,ny,nz],corners,index} of visibleFaces){
+        const ox=x+nx,oy=y+ny,oz=z+nz;
+        if(ox>=0&&ox<width&&oy>=0&&oy<=ceiling&&oz>=0&&oz<depth&&occupied.has(blockKey(ox,oy,oz)))continue;
+        const points=corners.map(([dx,dy,dz])=>project(x+dx,y+dy,z+dz));
+        path(points);
+        ctx.closePath();
+        ctx.fillStyle=block.colors[index];
+        ctx.fill();
+        const active=block.symbol===multiSymbol&&(!multiPicked||(x===multiPicked.x&&y===multiPicked.y&&z===multiPicked.z));
+        ctx.strokeStyle=active?'#ffe1a0':'#15191b';
+        ctx.lineWidth=active?1.6:.75;
+        ctx.stroke();
+        if(active){
+          ctx.fillStyle='#ffdf8c22';
+          ctx.fill();
+        }
+        hitFaces.push({block,points});
+      }
+    }
+  }
+
+  function pick(event){
+    const rect=canvas.getBoundingClientRect();
+    const point=[event.clientX-rect.left,event.clientY-rect.top];
+    for(let i=hitFaces.length-1;i>=0;i--){
+      const {block,points}=hitFaces[i];
+      const sides=points.map(([x,y],i)=>{
+        const [nx,ny]=points[(i+1)%points.length];
+        return (nx-x)*(point[1]-y)-(ny-y)*(point[0]-x);
+      });
+      if(sides.every(s=>s>=0)||sides.every(s=>s<=0)){
+        onPick(block);
+        break;
+      }
+    }
+  }
+
+  function update(){
+    cut.value=String(multiLayer);
+    cut.disabled=!multiSliced;
+    cutLabel.textContent=(multiLayer+1)+' / '+height;
+    status.textContent=multiPicked
+      ? multiPicked.label+' · Слой '+(multiPicked.y+1)+' · столбец '+(multiPicked.x+1)+', ряд '+(multiPicked.z+1)
+      : 'Нажми на блок, чтобы найти его на схеме слоя.';
+    jump.hidden=!multiPicked;
+    invalidate();
+  }
+  slice.onchange=()=>{multiSliced=slice.checked;update()};
+  cut.oninput=()=>onLayer(Number(cut.value));
+
+  canvas.onpointerdown=event=>{
+    if(event.button!==0&&event.button!==1&&event.button!==2)return;
+    if(!pointers.size)dragged=event.button!==0;
+    else dragged=true;
+    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    canvas.setPointerCapture(event.pointerId);
+    canvas.focus({preventScroll:true});
+    canvas.classList.add('dragging');
+  };
+  canvas.onpointermove=event=>{
+    const previous=pointers.get(event.pointerId);
+    if(!previous)return;
+    const x=event.clientX,y=event.clientY,dx=x-previous.x,dy=y-previous.y;
+    if(!dragged&&Math.hypot(dx,dy)<4)return;
+    dragged=true;
+    const other=[...pointers].find(([id])=>id!==event.pointerId)?.[1];
+    if(other){
+      camera.panX+=dx/2;
+      camera.panY+=dy/2;
+      zoom(Math.max(1,Math.hypot(x-other.x,y-other.y))/Math.max(1,Math.hypot(previous.x-other.x,previous.y-other.y)));
+    }else if(event.shiftKey||(event.buttons&6)){
+      camera.panX+=dx;
+      camera.panY+=dy;
+    }else{
+      camera.yaw-=dx*.012;
+      camera.pitch=clamp(camera.pitch+dy*.012,-Math.PI/2,Math.PI/2);
+    }
+    pointers.set(event.pointerId,{x,y});
+    invalidate();
+  };
+  function release(event){
+    if(pointers.delete(event.pointerId)&&!dragged&&event.type==='pointerup')pick(event);
+    if(!pointers.size)canvas.classList.remove('dragging');
+  }
+  canvas.onpointerup=release;
+  canvas.onpointercancel=release;
+  canvas.onlostpointercapture=release;
+  canvas.oncontextmenu=event=>event.preventDefault();
+  canvas.addEventListener('wheel',event=>{
+    event.preventDefault();
+    const unit=event.deltaMode===1?16:event.deltaMode===2?canvas.clientHeight:1;
+    zoom(Math.exp(clamp(-event.deltaY*unit*.0015,-.4,.4)));
+  },{passive:false});
+  canvas.onkeydown=event=>{
+    const moves={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+    const move=moves[event.key];
+    if(move){
+      if(event.shiftKey){
+        camera.panX+=move[0]*24;
+        camera.panY+=move[1]*24;
+      }else{
+        camera.yaw+=move[0]*.13;
+        camera.pitch=clamp(camera.pitch-move[1]*.13,-Math.PI/2,Math.PI/2);
+      }
+      invalidate();
+    }else if(event.key==='+'||event.key==='=')zoom(1.2);
+    else if(event.key==='-')zoom(1/1.2);
+    else if(event.key==='Home')reset();
+    else return;
+    event.preventDefault();
+  };
+
+  const observer=new ResizeObserver(invalidate);
+  observer.observe(canvas);
+  update();
+  return {section,update,dispose(){
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+  }};
+}
+
+function multiRenderNav(){let nav=$('multiNav'),query=$('multiSearch').value.trim().toLowerCase(),cat=$('multiCategory').value;nav.replaceChildren();let matches=MULTI_RECORDS.filter(m=>(!cat||m.category===cat)&&(!query||(m.name+' '+m.id+' '+m.category).toLowerCase().includes(query)));for(let m of matches){let b=farmNode('button','farmNavButton');b.type='button';b.setAttribute('aria-pressed',String(m.id===multiId));let label=farmNode('span');label.append(farmNode('strong','',m.name),farmNode('small','',m.category+' · '+(m.origin==='tfg'?'TFG':'GTCEu, сверить')));b.append(label);b.onclick=()=>{if(m.id!==multiId)multiCamera={...multiCameraHome};multiPicked=null;multiId=m.id;multiLayer=0;multiSymbol=m.controller;store('tfg-multi-id',m.id);multiRender()};nav.append(b)}if(!matches.length)nav.append(farmNode('p','small','Нет подходящих конструкций.'))}
+function multiRender(){multiRenderNav();let m=MULTI_RECORDS.find(x=>x.id===multiId)||MULTI_RECORDS[0],box=$('multiArticle');multiId=m.id;let depth=m.aisles.length,height=m.aisles[0].length,width=m.aisles[0][0].length;multiLayer=Math.min(height-1,Math.max(0,multiLayer));if(!m.rules[multiSymbol])multiSymbol=m.controller;let counts=multiCounts(m);multiViewer?.dispose();multiViewer=null;box.replaceChildren();box.append(farmNode('h2','',m.name),farmNode('p','farmLead',m.priority+' — рекомендация, не обязательное условие квеста.'));let status=farmNode('div','multiNotice',m.origin==='tfg'?'Схема из KubeJS официального тега TFG 0.13.18. Перед строительством проверь требования и варианты в EMI.':'Базовая схема GTCEu 7.5.3 (версия из модлиста TFG 0.13.18). Изменения и доступность в модпаке ещё не сверены; не считать подтверждённой схемой TFG.');box.append(status);let meta=farmNode('div','multiMeta');for(let val of [width+' × '+height+' × '+depth+' (Ш × В × Г)',Object.entries(counts).filter(([k])=>![' ','#','&'].includes(k)).reduce((n,[,v])=>n+v,0)+' позиций блоков','Слой '+(multiLayer+1)+' / '+height])meta.append(farmNode('span','',val));box.append(meta);
+multiViewer=makeMultiViewer(m,block=>{
+  multiPicked=block;
+  multiLayer=block.y;
+  multiSymbol=block.symbol;
+  drawLayer();
+},layer=>{
+  multiLayer=layer;
+  multiPicked=null;
+  drawLayer();
+});
+box.append(multiViewer.section);
+let layout=farmNode('div','multiLayout'),left=farmNode('div'),right=farmNode('div');layout.append(left,right);box.append(layout);let controls=farmNode('div','multiControls'),prev=farmNode('button','btn btnGhost','← Ниже'),next=farmNode('button','btn btnGhost','Выше →'),range=document.createElement('input');range.type='range';range.min='0';range.max=String(height-1);range.value=String(multiLayer);range.setAttribute('aria-label','Высота слоя');let level=farmNode('strong','','Слой '+(multiLayer+1));controls.append(prev,range,level,next);left.append(controls);let view=farmNode('div','multiCanvas'),grid=farmNode('div','multiGrid'),description=farmNode('p','small','Вид сверху в координатах шаблона: столбцы LEFT, строки FRONT, высота UP. Контроллер отмечен золотым цветом.');view.append(grid);left.append(view,description);let selected=farmNode('div','multiDetails');right.append(farmNode('h3','','Обозначения'),selected);let legend=farmNode('div','multiLegend');right.append(legend);let buttons=[];function setSymbol(s){multiSymbol=s;let info=multiInfo(m,s);let body=[s===' '?'Пробел':s,info.label,'Позиций во всей схеме: '+counts[s],info.kind==='flex'?'Заменяемые позиции, не количество обязательных корпусов.':'',info.roles?.length?'Допустимые возможности: '+info.roles.join(', '):'',info.rule].filter(Boolean).join('\n');selected.textContent=body;for(const [i,b] of [...grid.children].entries()){
+  const selectedCell=b.dataset.symbol===s&&(!multiPicked||i===multiPicked.z*width+multiPicked.x);
+  b.classList.toggle('selected',selectedCell);
+  b.setAttribute('aria-pressed',String(selectedCell));
+}for(let b of buttons)b.setAttribute('aria-pressed',String(b.dataset.symbol===s));multiViewer.update()}
+function drawLayer(){grid.replaceChildren();grid.style.gridTemplateColumns='repeat('+width+', var(--cell))';grid.style.setProperty('--cell',width>22?'18px':width>12?'25px':'34px');for(let z=0;z<depth;z++)for(let x=0;x<width;x++){let s=m.aisles[z][multiLayer][x],info=multiInfo(m,s),b=farmNode('button','multiCell '+info.kind);b.type='button';b.dataset.symbol=s;b.title=info.label+' · '+(x+1)+', '+(z+1);b.setAttribute('aria-label',b.title);if(!['air','any'].includes(info.kind))b.style.background=multiColor(m,s);if(info.id&&emiLabels.has(info.id))b.append(emiIcon(info.id,22));b.append(farmNode('span','',s===' '?'·':s));b.onclick=()=>{multiPicked=['air','any'].includes(info.kind)?null:{x,y:multiLayer,z,symbol:s,label:info.label};setSymbol(s)};grid.append(b)}range.value=String(multiLayer);level.textContent='Слой '+(multiLayer+1);meta.lastChild.textContent=level.textContent+' / '+height;prev.disabled=multiLayer===0;next.disabled=multiLayer===height-1;setSymbol(multiSymbol)}
+prev.onclick=()=>{multiPicked=null;multiLayer--;drawLayer()};next.onclick=()=>{multiPicked=null;multiLayer++;drawLayer()};range.oninput=()=>{multiPicked=null;multiLayer=Number(range.value);drawLayer()};for(let s of Object.keys(counts).sort((a,b)=>Number(b===m.controller)-Number(a===m.controller)||a.localeCompare(b))){let info=multiInfo(m,s),b=farmNode('button','btn btnGhost multiRow');b.type='button';b.dataset.symbol=s;let sw=farmNode('span','multiSwatch',s===' '?'·':s);sw.style.background=multiColor(m,s);b.append(sw,farmNode('span','',info.label+' · '+counts[s]));b.onclick=()=>{multiPicked=null;setSymbol(s)};buttons.push(b);legend.append(b)}drawLayer();
 box.append(farmNode('h3','','Ведомость позиций и ограничения'));let list=farmNode('div','multiList');let lines=[];for(let [s,n] of Object.entries(counts)){let info=multiInfo(m,s);if(['any','air'].includes(info.kind))continue;let row=farmNode('div','multiCount');if(info.id&&emiLabels.has(info.id))row.append(emiIcon(info.id,28));let text=farmNode('div');text.append(farmNode('div','',info.label),farmNode('div','multiSub',info.kind==='flex'?'Заменяемые позиции':info.kind==='coil'?'Выбрать совместимые катушки':info.kind==='ability'?'Специальная деталь':'Фиксированная позиция'));row.append(text,farmNode('strong','',String(n)));if(info.id&&emiLabels.has(info.id)){let b=farmNode('button','btn btnGhost','Крафт ›');b.onclick=()=>farmRecipe(info.id);row.append(b)}list.append(row);lines.push(info.label+' — '+n+' позиций'+(info.kind==='flex'?' (включая возможные замены)':''));let limits=[...info.rule.matchAll(/(?:PartAbility\.([A-Z0-9_]+)[\s\S]*?)?\.(setMinGlobalLimited|setMaxGlobalLimited|setExactLimit|setPreviewCount)\((\d+)\)/g)];if(limits.length){let sub=farmNode('p','small','Ограничения и предварительные значения см. в исходном правиле символа '+s+' (PreviewCount — не обязательное количество).');list.append(sub)}}box.append(list,farmNode('p','small','Количество позиций — не готовая минимальная комплектация: люки и шины могут заменять корпуса. Сверяй минимумы, максимумы и обязательные способности в исходнике и EMI.'));let copy=farmNode('button','btn btnGhost','Копировать ведомость');copy.onclick=async()=>{try{await navigator.clipboard.writeText(m.name+'\n'+lines.join('\n')+'\nПозиции, не минимальная комплектация.');copy.textContent='Скопировано'}catch{copy.textContent='Не удалось скопировать'}};box.append(copy);farmSource(box,m.source,m.origin==='tfg'?'KubeJS · тег 0.13.18':'GregTech · v7.5.3')}
-function hideMulti(){$('multiWorkspace').hidden=true;$('navMulti').setAttribute('aria-pressed','false')}
+function hideMulti(){multiViewer?.dispose();multiViewer=null;$('multiWorkspace').hidden=true;$('navMulti').setAttribute('aria-pressed','false')}
 function showMulti(){hideFarm();hideGeo();hideProgress();for(let id of ['forgeIntro','forgeWorkspace','settings','emiWorkspace'])$(id).hidden=true;$('multiWorkspace').hidden=false;for(let id of ['navFull','navForge','navFarm','navGeo','navProgress','navMulti'])$(id).setAttribute('aria-pressed',String(id==='navMulti'));store('tfg-section','multi');multiRender();if(!emiLoaded&&!emiLoading){emiLoad().then(()=>{if(!$('multiWorkspace').hidden)multiRender()})}}
 for(let c of [...new Set(MULTI_RECORDS.map(m=>m.category))])$('multiCategory').append(new Option(c,c));
 $('multiSearch').oninput=multiRenderNav;$('multiCategory').onchange=multiRenderNav;$('navMulti').onclick=showMulti;
