@@ -1,0 +1,91 @@
+name: Import TFG 0.13.18 catalog
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-tfg.yml'
+permissions:
+  contents: write
+concurrency:
+  group: tfg-catalog-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact official release
+        run: |
+          curl --fail --location --retry 3 --max-time 1200 'https://github.com/TerraFirmaGreg-Team/RecipeBook-Modern/releases/download/site-tfg-0.13.18-03b0535/recipe-book-site.tar.gz' -o /tmp/tfg-site.tar.gz
+      - name: Extract compact catalog
+        shell: bash
+        run: |
+          python - <<'PY'
+          import tarfile, json, pathlib, shutil
+          root = pathlib.Path('emi-data/0.13.18')
+          if root.exists():
+              shutil.rmtree(root)
+          root.mkdir(parents=True)
+          prefix = 'bundles/tfg-0.13.18/'
+          buckets = {}
+          labels = []
+          total = 0
+          count = 0
+          def bucket(path):
+              h = 2166136261
+              for b in path.encode('utf-8'):
+                  h = ((h ^ b) * 16777619) & 0xffffffff
+              return format(h & 1023, '03x')
+          with tarfile.open('/tmp/tfg-site.tar.gz', 'r|gz') as archive:
+              for member in archive:
+                  if not member.isfile() or prefix not in member.name:
+                      continue
+                  path = member.name.split(prefix, 1)[1]
+                  parts = pathlib.PurePosixPath(path).parts
+                  if not parts or '..' in parts or path.startswith('/'):
+                      continue
+                  keep_json = path.endswith('.json') and (path.startswith(('items/', 'recipes/', 'tags/', 'items-lang/', 'lang/', 'categories/', 'icons/')) or path == 'bundle.json')
+                  keep_atlas = path.startswith(('icons/', 'categories/icons/')) and path.endswith('.png')
+                  if not (keep_json or keep_atlas):
+                      continue
+                  if member.size > 90 * 1024 * 1024:
+                      raise RuntimeError('Individual file exceeds size guard: ' + path)
+                  data = archive.extractfile(member).read()
+                  if keep_json and path.startswith(('items/', 'recipes/', 'tags/')) and not path.endswith('/index.json'):
+                      obj = json.loads(data)
+                      key = bucket(path)
+                      buckets.setdefault(key, {})[path] = obj
+                      count += 1
+                      total += len(data)
+                  elif keep_json or keep_atlas:
+                      dest = root / path
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      dest.write_bytes(data)
+                      total += len(data)
+                      if path in ('items-lang/ru_ru.json', 'items-lang/en_us.json'):
+                          labels.append(path)
+                  if total > 500 * 1024 * 1024:
+                      raise RuntimeError('Catalog exceeds 500 MiB source-data guard')
+          if not labels or count < 1000:
+              raise RuntimeError('Incomplete official export: no catalog published')
+          (root / 'shards').mkdir()
+          for key, rows in buckets.items():
+              raw = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).encode()
+              if len(raw) > 90 * 1024 * 1024:
+                  raise RuntimeError('Shard exceeds GitHub file limit')
+              (root / 'shards' / (key + '.json')).write_bytes(raw)
+          size = sum(p.stat().st_size for p in root.rglob('*') if p.is_file())
+          if size > 400 * 1024 * 1024:
+              raise RuntimeError('Compact catalog exceeds 400 MiB publication guard')
+          (root / 'mirror.json').write_text(json.dumps({'version':'0.13.18','shards':1024,'entries':count,'bytes':size,'source':'site-tfg-0.13.18-03b0535'}))
+          print('Validated:', count, 'entries,', size, 'bytes')
+          PY
+      - name: Commit validated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add emi-data/0.13.18
+          git diff --cached --quiet && exit 0
+          git commit -m "Import compact official TFG 0.13.18 catalog"
+          git push origin HEAD:main
