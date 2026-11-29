@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TFG • Кузница 4.0</title>
+<title>Кузница TFG · 5.0</title>
 <style>
 :root{
   --bg:#0d1117;--bg2:#151b23;--panel:#171f2a;--panel2:#1c2633;--card:#202c3a;--line:#304156;
@@ -71,148 +71,58 @@ button,input,select{font:inherit}
 .collapsible{padding:14px;border-radius:16px;background:#0f1620;border:1px solid rgba(255,255,255,.06)}.collapsible summary{cursor:pointer;font-weight:700}.notice{padding:12px 14px;border-radius:16px;background:rgba(124,201,255,.08);border:1px solid rgba(124,201,255,.18);color:#cceaff}
 @media (max-width:1180px){.grid{grid-template-columns:1fr}.sidebarSticky,.rightSticky{position:static}.hero{grid-template-columns:1fr}.cards{max-height:none}}
 @media (max-width:720px){.container{padding:16px}.hero h1{font-size:34px}.selectedCard{grid-template-columns:1fr}.selectedCard .bigIcon{width:100px;height:100px}.step{grid-template-columns:auto auto 1fr auto}.row,.row3,.rulesGrid,.pad{grid-template-columns:1fr}}
+
+:root{--bg:#121513;--panel:#1b211e;--text:#f1ede4;--muted:#a1aaa0;--accent:#e1a76c;--accent2:#f1c18b;--good:#8bc4a0;--bad:#e99a91;--line:#343e36}
+body{height:auto;background:radial-gradient(ellipse at 50% 0,#29271f 0,transparent 460px),#121513;font:15px/1.5 system-ui,sans-serif;color:var(--text)}
+.container{max-width:1180px;padding:24px 24px 40px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.brandmark{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:#3b3024;color:var(--accent2);font-size:26px}
+.brand h1{font-size:23px;margin:0;letter-spacing:-.04em}.brand p{margin:0;font-size:12px;color:var(--muted)}
+.topnav{display:flex;gap:8px;flex-wrap:wrap}.topnav button{padding:9px 13px}
+.intro{padding:28px 0 20px}.intro h2{font-size:27px;letter-spacing:-.035em;margin:0 0 4px}.intro p{margin:0;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(300px, .95fr) minmax(0,1.25fr);gap:20px;align-items:start}
+.panel{background:#1b211e;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px #0002;padding:20px;min-width:0}
+.panel h2{font-size:19px;letter-spacing:-.02em}.panel h3{font-size:16px}.btn{box-shadow:none;border-radius:10px;padding:10px 14px}
+.btnPrimary{background:var(--accent);color:#21180f}.btnGhost{background:#262e28;border:1px solid #3b463d;color:var(--text)}.btnDanger{background:#382723;color:#f2b5ac}
+.control,.select,.search{background:#141a16;border:1px solid #3b463d;border-radius:10px;padding:11px 12px;color:var(--text);min-width:0}.searchWrap input{padding-left:37px}
+.searchWrap span{left:12px;top:11px}.label{color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:6px;margin:14px 0 10px;padding:4px;background:#141a16;border-radius:11px}.tabs button{flex:1;background:none;border:0;padding:9px;color:var(--muted);border-radius:8px;cursor:pointer;font-weight:650}.tabs button[aria-pressed=true]{background:#303a31;color:#f5eee2}
+.cards{display:flex;flex-direction:column;gap:5px;max-height:540px;overflow:auto;padding:3px 5px 3px 0;scrollbar-color:#4a554b transparent}
+.itemCard{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:11px;align-items:center;padding:8px 10px;border-radius:11px;background:transparent;border:1px solid transparent;min-height:68px}
+.itemCard:hover{transform:none;background:#262e28;border-color:#3a453c}.itemCard.selected{background:#302c23;border-color:#a57b4e;box-shadow:none}.itemCard .icon{width:48px;height:48px;border-radius:10px;box-shadow:none}.itemCard h4{font-size:14px;margin:0 0 3px}.meta{display:none}.favBadge{position:static;text-shadow:none}.itemStar{border:0;background:none;color:#c2a17d;font-size:22px;padding:5px;cursor:pointer}.itemStar[aria-pressed=true]{color:#f4bb78}
+.selectedCard{padding:0;background:none;border:0;border-radius:0;grid-template-columns:84px minmax(0,1fr);gap:14px}.selectedCard .bigIcon{width:84px;height:84px;border-radius:14px;box-shadow:none}.selectedTitle h2{font-size:22px;overflow-wrap:anywhere}.selectedTitle .small{display:none}.selectedCard p{font-size:13px;color:var(--muted);margin:8px 0 0}.kpis{display:none}
+.sep{margin:18px 0;background:var(--line)}.bar{background:#111713}.scaleFill{background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),#4b534a 10%)}
+.collapsible{background:none;border:0;border-top:1px solid var(--line);padding:14px 0 0;border-radius:0;margin-top:16px}.collapsible summary{color:#c8cec3;font-size:14px}.collapsible summary:hover{color:var(--accent2)}
+.summaryBox{background:#242a23;border:1px solid #3b4637;border-radius:12px;padding:12px 14px;align-items:center}.summaryNum{font-size:36px;color:var(--accent2)}
+.step{background:transparent;border:0;border-bottom:1px solid #333c34;border-radius:0;padding:10px 3px;grid-template-columns:auto 22px minmax(0,1fr) 40px 47px}.step input{accent-color:var(--accent)}.step strong{font-size:14px}.stepsWrap{gap:0}.step.done strong{text-decoration:line-through}
+.tools{margin-top:20px}.toolsgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.toolsgrid .collapsible{margin-top:10px}.settingsline{display:flex;align-items:center;justify-content:space-between;gap:10px}.empty{padding:16px 4px}.favList{display:none}footer{max-width:1180px;padding:0 24px;font-size:12px}.mini{color:var(--muted)}
+#quickChips,#toggleFavOnlyTop,#statRecipes,#statMetals,#statFavs,#statSaved{display:none}.itemCard:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}.resultHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}.resultHeading h3{margin:0}.resultHeading button{padding:7px 10px;font-size:12px}
+@media(max-width:800px){.container{padding:16px}.workspace,.toolsgrid{grid-template-columns:minmax(0,1fr)}.topbar{flex-wrap:wrap;padding-bottom:16px}.intro{padding:20px 0 16px}.intro h2{font-size:24px}.cards{max-height:340px}.panel{padding:16px}.selectedCard{grid-template-columns:68px minmax(0,1fr)}.selectedCard .bigIcon{width:68px;height:68px}.row,.row3,.rulesGrid,.pad{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:repeat(3,minmax(0,1fr))}.step{grid-template-columns:auto 18px minmax(0,1fr) 35px 42px}.topnav{width:100%}.topnav button{flex:1}.selectedTitle h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-<body>
-<div class="container">
-  <section class="hero">
-    <div class="heroCard">
-      <div class="badge">⚒ TerraFirmaGreg • Кузница 4.0</div>
-      <h1>Красивый калькулятор ковки<br>для тебя и твоих друзей</h1>
-      <p class="lead">Ищи нужный предмет, смотри требования рецепта, рассчитывай кратчайшую последовательность ударов и сохраняй избранное. Сайт работает прямо в браузере и не требует регистрации.</p>
-      <div class="heroActions">
-        <button class="btn btnPrimary" id="scrollToSelected">Перейти к выбранному рецепту</button>
-        <button class="btn btnGhost" id="toggleFavOnlyTop">Показывать только избранное</button>
-      </div>
-    </div>
-    <div class="statsCard">
-      <div>
-        <div class="badge">Обзор базы</div>
-        <div class="statsGrid">
-          <div class="stat"><div class="statNum" id="statRecipes">0</div><div class="statLabel">рецептов</div></div>
-          <div class="stat"><div class="statNum" id="statMetals">0</div><div class="statLabel">металлов</div></div>
-          <div class="stat"><div class="statNum" id="statFavs">0</div><div class="statLabel">в избранном</div></div>
-          <div class="stat"><div class="statNum" id="statSaved">0</div><div class="statLabel">сохранённых планов</div></div>
-        </div>
-      </div>
-      <div class="notice">Сид мира хранится локально в браузере. Он не отправляется на GitHub и не нужен твоим друзьям, если они хотят пользоваться ручным режимом.</div>
-    </div>
-  </section>
-
-  <section class="grid">
-    <aside class="sidebarSticky">
-      <div class="panel">
-        <h2>Поиск и фильтры</h2>
-        <label class="label">Поиск по предмету / металлу / ID</label>
-        <div class="searchWrap"><span>🔎</span><input id="search" class="search" placeholder="Например: кирка, steel, bolt"></div>
-        <div class="row">
-          <div><label class="label">Металл</label><select id="metal" class="select"></select></div>
-          <div><label class="label">Категория</label><select id="category" class="select"></select></div>
-        </div>
-        <div class="row" style="margin-top:12px">
-          <button class="btn btnGhost" id="favOnly">★ Только избранное</button>
-          <button class="btn btnGhost" id="showAll">Сбросить фильтры</button>
-        </div>
-        <div class="sep"></div>
-        <h3>Избранные предметы</h3>
-        <div id="favList" class="favList"></div>
-      </div>
-    </aside>
-
-    <main>
-      <div class="panel">
-        <div class="resultsToolbar">
-          <div>
-            <h2 style="margin:0">Каталог рецептов</h2>
-            <div class="resultsMeta" id="count">Найдено: 0</div>
-          </div>
-          <div class="chips" id="quickChips"></div>
-        </div>
-        <div id="cards" class="cards"></div>
-      </div>
-    </main>
-
-    <aside class="rightSticky" id="selectedTop">
-      <div class="panel">
-        <h2>Выбранный предмет</h2>
-        <div id="selectedCard" class="selectedCard"></div>
-        <div class="sep"></div>
-        <label class="label">Сид мира</label>
-        <input id="seed" class="control" placeholder="Например: -1234567890123456789">
-        <div id="seedStatus" class="small">Без сида цель вводится вручную.</div>
-        <div class="row">
-          <div><label class="label">Зелёная стрелка</label><input id="start" type="number" min="0" max="149" value="0" class="control"></div>
-          <div><label class="label">Красная стрелка</label><input id="target" type="number" min="0" max="149" value="83" class="control"></div>
-        </div>
-        <div style="margin-top:12px" class="bar"><div class="scaleFill"></div><i class="mark red" id="red"></i><i class="mark green" id="green"></i></div>
-        <div class="scaleLabels"><span>0</span><span>149</span></div>
-        <div class="sep"></div>
-        <h3>Требования рецепта</h3>
-        <div id="rules" class="rulesGrid"></div>
-        <label class="label">Последние действия, если ковка уже начата</label>
-        <div id="history" class="row3"></div>
-        <div class="row" style="margin-top:12px">
-          <button class="btn btnPrimary" id="calc">Рассчитать</button>
-          <button class="btn btnGhost" id="savePlan">Сохранить план</button>
-        </div>
-      </div>
-    </aside>
-  </section>
-
-  <section class="grid" style="grid-template-columns:340px 1fr 410px;margin-top:18px">
-    <aside class="sidebarSticky" style="top:22px">
-      <div class="panel">
-        <h2>Панель действий</h2>
-        <p class="small">Нажимай действия, чтобы вручную моделировать ковку прямо на сайте.</p>
-        <div id="actionPad" class="pad"></div>
-        <div class="row" style="margin-top:12px">
-          <button class="btn btnGhost" id="resetWork">Сбросить ковку</button>
-          <button class="btn btnGhost" id="copyPlan">Копировать шаги</button>
-        </div>
-      </div>
-      <div class="panel" style="margin-top:18px">
-        <h2>Мои сохранённые планы</h2>
-        <div id="savedList" class="savedList"></div>
-        <button class="btn btnGhost" id="clearSaved" style="width:100%;margin-top:10px">Очистить список</button>
-      </div>
-    </aside>
-
-    <main>
-      <div class="panel">
-        <h2>План ковки</h2>
-        <div id="result"></div>
-      </div>
-    </main>
-
-    <aside class="rightSticky" style="top:22px">
-      <div class="panel">
-        <h2>Дополнительно</h2>
-        <details class="collapsible" open>
-          <summary>Калькулятор сплавов</summary>
-          <label class="label">Сплав</label>
-          <select id="alloy" class="select"></select>
-          <div class="row">
-            <div><label class="label">Количество слитков</label><input id="ingots" type="number" min="1" value="1" class="control"></div>
-            <div><label class="label">Объём слитка, мБ</label><input id="volume" type="number" min="1" value="144" class="control"></div>
-          </div>
-          <div id="mix" style="margin-top:10px"></div>
-        </details>
-        <div class="sep"></div>
-        <details class="collapsible">
-          <summary>Импорт рецептов из JSON</summary>
-          <p class="small">Можно загрузить распакованные JSON-рецепты. Они добавятся в локальную базу этого браузера.</p>
-          <label class="label">Папка</label><input id="folder" type="file" webkitdirectory multiple class="control">
-          <label class="label">Отдельные JSON</label><input id="files" type="file" accept=".json" multiple class="control">
-          <div id="importStatus" class="small" style="margin-top:10px"></div>
-          <button class="btn btnGhost" id="exportDB" style="width:100%;margin-top:10px">Экспортировать каталог JSON</button>
-        </details>
-      </div>
-    </aside>
-  </section>
-</div>
-<footer>
-  <p class="mini">Важно: в этой версии я сделал красивое визуальное оформление и добавил изображения-карточки предметов, но это не настоящие игровые текстуры из модпака. Причина в том, что у меня нет файлов твоей сборки и ассетов модов. Когда ты дашь папки <code>mods</code>, <code>kubejs</code> или экспорт текстур, можно будет заменить карточки на реальные иконки предметов.</p>
-</footer>
+<body><div class="container">
+<header class="topbar"><div class="brand"><div class="brandmark" aria-hidden="true">⚒</div><div><h1>Кузница TFG</h1><p>TerraFirmaGreg · 5.0</p></div></div><nav class="topnav"><button class="btn btnGhost" id="manualMode">Ручной режим</button><button class="btn btnGhost" id="openSettings">⚙ Настройки</button></nav></header>
+<div class="intro"><h2>Что будем ковать?</h2><p>Выбери предмет, укажи цель и повтори действия в игре.</p></div>
+<main class="workspace">
+<section class="panel" aria-label="Каталог"><h2>1. Найди предмет</h2><div class="searchWrap"><span aria-hidden="true">⌕</span><input id="search" class="search" aria-label="Поиск предмета" placeholder="Кирка, медь, bolt…"></div>
+<div class="tabs"><button id="allTab" aria-pressed="true">Все предметы</button><button id="favOnly" aria-pressed="false">☆ Избранное</button></div>
+<details class="collapsible" style="margin:8px 0 12px;padding-top:9px"><summary>Фильтры по металлу и категории</summary><div class="row"><div><label class="label" for="metal">Металл</label><select id="metal" class="select"></select></div><div><label class="label" for="category">Категория</label><select id="category" class="select"></select></div></div><button class="btn btnGhost" id="showAll" style="margin-top:10px">Сбросить фильтры</button></details>
+<div class="small" id="count" aria-live="polite"></div><div class="cards" id="cards"></div><div id="quickChips" hidden></div><div id="favList" hidden></div></section>
+<section class="panel" id="selectedTop"><h2>2. План ковки</h2><div id="selectedCard" class="selectedCard"></div><div class="sep"></div>
+<div class="settingsline"><div class="small" id="seedStatus"></div><button class="btn btnGhost" id="seedLink" style="font-size:12px;white-space:nowrap">Изменить сид</button></div>
+<div class="row"><div><label class="label" for="start">Текущая позиция · зелёная</label><input id="start" type="number" min="0" max="149" value="0" class="control"></div><div><label class="label" for="target">Цель · красная</label><input id="target" type="number" min="0" max="149" value="" placeholder="0–149" class="control"></div></div><div style="margin-top:14px" class="bar"><div class="scaleFill"></div><i class="mark red" id="red"></i><i class="mark green" id="green"></i></div><div class="scaleLabels"><span>0</span><span>149</span></div>
+<button id="calc" class="btn btnPrimary" style="width:100%;margin-top:14px">Рассчитать ковку</button>
+<div class="sep"></div><div class="resultHeading"><h3>Последовательность действий</h3><button class="btn btnGhost" id="copyPlan">Копировать</button></div><div id="result" aria-live="polite" style="margin-top:10px"></div><button class="btn btnGhost" id="savePlan" style="margin-top:12px">Сохранить план</button>
+<details class="collapsible" id="advanced"><summary>Расширенные настройки ковки</summary><label class="label">Обязательные действия рецепта</label><div class="rulesGrid" id="rules"></div><label class="label">Последние действия (если ковка начата)</label><div class="row3" id="history"></div><label class="label">Симуляция действий</label><div class="pad" id="actionPad"></div><button class="btn btnGhost" id="resetWork" style="margin-top:10px">Сбросить ковку</button></details></section>
+</main>
+<details class="panel tools" id="settings"><summary style="font-weight:750;cursor:pointer">Настройки и дополнительные инструменты</summary><div class="toolsgrid">
+<div><label class="label" for="seed">Сид мира (команда /seed)</label><input id="seed" class="control" placeholder="Введите числовой сид"><p class="small">Сохраняется только в твоём браузере. Без сида укажи цель вручную. Сверяй автоматическую цель с игрой.</p>
+<details class="collapsible"><summary>Сохранённые планы</summary><div id="savedList" class="savedList" style="margin-top:12px"></div><button class="btn btnGhost" id="clearSaved" style="margin-top:10px">Очистить список</button></details></div>
+<div><details class="collapsible"><summary>Калькулятор сплавов</summary><label class="label" for="alloy">Сплав</label><select id="alloy" class="select"></select><div class="row"><div><label class="label" for="ingots">Количество слитков</label><input id="ingots" type="number" min="1" value="1" class="control"></div><div><label class="label" for="volume">Объём слитка, мБ</label><input id="volume" type="number" min="1" value="144" class="control"></div></div><div id="mix"></div></details>
+<details class="collapsible"><summary>Импорт и экспорт рецептов</summary><label class="label" for="folder">Папка JSON</label><input id="folder" type="file" webkitdirectory multiple class="control"><label class="label" for="files">Отдельные JSON</label><input id="files" type="file" accept=".json" multiple class="control"><p id="importStatus" class="small"></p><button id="exportDB" class="btn btnGhost">Экспорт каталога</button></details></div></div></details>
+<div hidden><span id="statRecipes"></span><span id="statMetals"></span><span id="statFavs"></span><span id="statSaved"></span><button id="toggleFavOnlyTop"></button><button id="scrollToSelected"></button></div>
+</div><footer><p class="mini">TFG 1.20.1 · Иконки условные. Каталог и автоматическую цель сверяй с JEI и своей версией сборки. <a href="https://github.com/Korben-Coffman/seed-to-steel-TerraFirmaGreg-/">Источник каталога</a>.</p></footer>
 <script>
 const A=[['Лёгкий удар',-3,'hit'],['Средний удар',-6,'hit'],['Сильный удар',-9,'hit'],['Вытяжка',-15,'draw'],['Пробивка',2,'punch'],['Изгиб',7,'bend'],['Осадка',13,'upset'],['Сжатие',16,'shrink']];
 const types=[['','Нет'],['hit','Удар (любой)'],['draw','Вытяжка'],['punch','Пробивка'],['bend','Изгиб'],['upset','Осадка'],['shrink','Сжатие']];
@@ -243,30 +153,33 @@ fillFilter('metal',2,'Все металлы'); fillFilter('category',4,'Все �
 function renderChips(){const cats=['Инструменты','Оружие','Броня','Детали','GregTech','Бытовое']; $('quickChips').innerHTML=''; cats.forEach(cat=>{const b=document.createElement('button');b.className='chip'+($('category').value===cat?' active':'');b.textContent=cat;b.onclick=()=>{$('category').value=$('category').value===cat?'':cat; filterAndRender();};$('quickChips').append(b);});}
 function scoreForSort(r){return favorites.has(r[0])?1:0}
 function filterRows(){ let q=$('search').value.toLowerCase().replaceAll('ё','е').trim().split(/\s+/).filter(Boolean); return DB.filter(r=>(!favOnly||favorites.has(r[0]))&&(!$('metal').value||r[2]===$('metal').value)&&(!$('category').value||r[4]===$('category').value)&&q.every(w=>(r[0]+' '+r[1]+' '+r[2]+' '+r[4]+' '+r[5]).toLowerCase().replaceAll('ё','е').includes(w))).sort((a,b)=>scoreForSort(b)-scoreForSort(a)||(a[1]+a[2]).localeCompare(b[1]+b[2],'ru')); }
-function renderCards(){const wrap=$('cards'); wrap.innerHTML=''; filtered.forEach(r=>{const el=document.createElement('article'); el.className='itemCard'+(selectedId===r[0]?' selected':''); el.onclick=()=>{selectedId=r[0]; store('tfg-selected',selectedId); renderAll(true)}; el.innerHTML=`<img class="icon" src="${iconFor(r)}" alt="${esc(r[1])}"><div><h4>${esc(r[1])}</h4><div class="small">${esc(r[2])}</div><div class="meta"><span>${esc(r[4])}</span><span>Наковальня ${r[3]}</span></div></div>${favorites.has(r[0])?'<div class="favBadge">★</div>':''}`; wrap.append(el); }); if(!filtered.length) wrap.innerHTML='<div class="empty">Ничего не найдено. Попробуй изменить поиск или сбросить фильтры.</div>'; $('count').textContent=`Найдено: ${filtered.length} из ${DB.length}`; }
+function chooseRecipe(id,scroll=false){if(selectedId!==id){selectedId=id;$('start').value=0;$('target').value='';for(let i=0;i<3;i++)$('h'+i).value='';applyRecipeRules();if(id==='manual'){for(let i=0;i<3;i++){$('t'+i).value='';$('o'+i).value='last'}$('advanced').open=true}}store('tfg-selected',selectedId);renderAll(scroll);updateTarget();calc()}
+function toggleFavorite(id){favorites.has(id)?favorites.delete(id):favorites.add(id);store('tfg-favorites',[...favorites]);filtered=filterRows();renderAll()}
+function renderCards(){const wrap=$('cards'),offset=wrap.scrollTop;wrap.replaceChildren();for(const r of filtered){const el=document.createElement('article');el.className='itemCard'+(selectedId===r[0]?' selected':'');el.tabIndex=0;el.setAttribute('aria-label',r[1]+' — '+r[2]);el.onclick=()=>chooseRecipe(r[0],window.innerWidth<=800);el.onkeydown=e=>{if(e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click()}};el.innerHTML=`<img loading="lazy" class="icon" src="${iconFor(r)}" alt=""><div><h4>${esc(r[1])}</h4><div class="small">${esc(r[2])} · Наковальня ${r[3]}</div></div>`;const star=document.createElement('button');star.className='itemStar';star.textContent=favorites.has(r[0])?'★':'☆';star.setAttribute('aria-pressed',String(favorites.has(r[0])));star.setAttribute('aria-label', (favorites.has(r[0])?'Убрать из избранного: ':'В избранное: ')+r[1]+' — '+r[2]);star.onclick=e=>{e.stopPropagation();toggleFavorite(r[0])};el.append(star);wrap.append(el)}if(!filtered.length)wrap.textContent=favOnly?'Нет подходящих избранных предметов.':'Ничего не найдено. Измени запрос или фильтры.';$('count').textContent=filtered.length+' из '+DB.length+' рецептов';wrap.scrollTop=offset}
 function renderFavList(){const list=$('favList'); list.innerHTML=''; const favRows=DB.filter(r=>favorites.has(r[0])).sort((a,b)=>(a[1]+a[2]).localeCompare(b[1]+b[2],'ru')); if(!favRows.length){list.innerHTML='<div class="favEmpty">Пока пусто. Добавляй любимые рецепты через кнопку ★.</div>'; return;} favRows.forEach(r=>{const row=document.createElement('div'); row.className='favItem'; row.innerHTML=`<img src="${iconFor(r)}" alt=""><div class="grow"><div class="title">${esc(r[1])}</div><div class="sub">${esc(r[2])} · ${esc(r[4])}</div></div>`; const open=document.createElement('button'); open.className='btn btnGhost'; open.textContent='Открыть'; open.onclick=()=>{selectedId=r[0]; store('tfg-selected',selectedId); renderAll(true)}; const rem=document.createElement('button'); rem.className='btn btnDanger'; rem.style.padding='10px 12px'; rem.textContent='✕'; rem.onclick=()=>{favorites.delete(r[0]); store('tfg-favorites',[...favorites]); renderAll()}; row.append(open,rem); list.append(row); }); }
-function renderSelected(){const box=$('selectedCard'); const r=currentRecipe(); if(!r){box.innerHTML=`<img class="bigIcon" src="${iconFor(['manual','Ручной режим','TFG',0,'Прочее','Любая заготовка',[]])}" alt=""><div><div class="selectedTitle"><h2>Ручной режим</h2></div><p class="small">Выбери предмет слева или задай ковку вручную.</p></div>`; return;} box.innerHTML=`<img class="bigIcon" src="${iconFor(r)}" alt="${esc(r[1])}"><div><div class="selectedTitle"><div><h2>${esc(r[1])}</h2><div class="small">${esc(r[0])}</div></div><button class="btn ${favorites.has(r[0])?'btnPrimary':'btnGhost'}" id="favToggle">${favorites.has(r[0])?'★ В избранном':'☆ В избранное'}</button></div><p>${esc(r[2])} · ${esc(r[4])} · Заготовка: ${esc(r[5])}</p><div class="kpis"><div class="kpi"><span class="n">${r[3]}</span><span class="t">уровень наковальни</span></div><div class="kpi"><span class="n">${(r[6]||[]).length}</span><span class="t">условий</span></div><div class="kpi"><span class="n">${favorites.has(r[0])?'★':'—'}</span><span class="t">избранное</span></div></div></div>`; const btn=$('favToggle'); if(btn) btn.onclick=()=>{favorites.has(r[0])?favorites.delete(r[0]):favorites.add(r[0]); store('tfg-favorites',[...favorites]); renderAll()}; }
+function renderSelected(){const box=$('selectedCard'); const r=currentRecipe(); if(!r){box.innerHTML=`<img class="bigIcon" src="${iconFor(['manual','Ручной режим','TFG',0,'Прочее','Любая заготовка',[]])}" alt=""><div><div class="selectedTitle"><h2>Ручной режим</h2></div><p class="small">Выбери предмет слева или задай ковку вручную.</p></div>`; return;} box.innerHTML=`<img class="bigIcon" src="${iconFor(r)}" alt="${esc(r[1])}"><div><div class="selectedTitle"><div><h2>${esc(r[1])}</h2><div class="small">${esc(r[0])}</div></div><button class="btn ${favorites.has(r[0])?'btnPrimary':'btnGhost'}" id="favToggle">${favorites.has(r[0])?'★ В избранном':'☆ В избранное'}</button></div><p>${esc(r[2])} · ${esc(r[4])} · Заготовка: ${esc(r[5])}</p><div class="kpis"><div class="kpi"><span class="n">${r[3]}</span><span class="t">уровень наковальни</span></div><div class="kpi"><span class="n">${(r[6]||[]).length}</span><span class="t">условий</span></div><div class="kpi"><span class="n">${favorites.has(r[0])?'★':'—'}</span><span class="t">избранное</span></div></div></div>`; const btn=$('favToggle'); if(btn) btn.onclick=()=>{toggleFavorite(r[0])}; }
 function applyRecipeRules(){const r=currentRecipe(); if(r){for(let i=0;i<3;i++){ $('t'+i).value=r[6][i]?.[0]||''; $('o'+i).value=r[6][i]?.[1]||'last'; }}}
 function rules(){return [0,1,2].map(i=>[$('t'+i).value,$('o'+i).value]).filter(r=>r[0])}
 function valid(h,r){function match(i,used){if(i===r.length)return true;let [t,o]=r[i],positions=o==='any'?[0,1,2]:o==='not'?[0,1]:[{last:2,second:1,third:0}[o]];return positions.some(j=>h[j]===t&&!(used&(1<<j))&&match(i+1,used|(1<<j)))}return match(0,0)}
 function solve(s,t,r,h){let q=[{v:s,h,p:[]}],seen=new Set([s+'|'+h.join(',')]);for(let i=0;i<q.length;i++){let x=q[i];if(x.v===t&&valid(x.h,r))return x.p;for(let j=0;j<A.length;j++){let v=x.v+A[j][1];if(v<0||v>=150)continue;let h=[...x.h.slice(1),A[j][2]],k=v+'|'+h.join(',');if(!seen.has(k)){seen.add(k);q.push({v,h,p:[...x.p,j]})}}}return null}
 function sequence(c){return c.p.map((j,i)=>`${i+1}. ${A[j][0]}`).join('\n')}
 function renderResult(){ if(!current){$('result').innerHTML='<div class="empty">Нажми «Рассчитать», чтобы получить пошаговый план ковки.</div>';return;} let v=current.s; let steps=current.p.map((j,i)=>{let [n,d]=A[j]; v+=d; return `<label class="step"><input type="checkbox" data-step="${i}"><span>${i+1}</span><strong>${n}</strong><span class="delta ${d>0?'pos':'neg'}">${d>0?'+':''}${d}</span><span>→ ${v}</span></label>`; }).join(''); $('result').innerHTML=`<div class="summaryBox"><div class="summaryNum">${current.p.length}</div><div><div style="font-size:18px;font-weight:800">Минимум дополнительных действий</div><div class="small">Кратчайшая найденная последовательность для выбранных условий ковки.</div></div></div><div class="stepsWrap">${steps || '<div class="empty">Цель уже достигнута.</div>'}</div>`; [...$('result').querySelectorAll('input[type="checkbox"]')].forEach(ch=>ch.onchange=e=>e.target.closest('.step').classList.toggle('done',e.target.checked)); }
-function calc(){const s=+$('start').value,t=+$('target').value,r=rules(); let h=[0,1,2].map(i=>$('h'+i).value).filter(Boolean); while(h.length<3)h.unshift(''); if(!$('start').value||!$('target').value||![s,t].every(v=>Number.isInteger(v)&&v>=0&&v<150)){$('result').innerHTML='<div class="empty">Введите целые значения от 0 до 149.</div>';current=null;return} $('red').style.left=t/149*100+'%'; $('green').style.left=s/149*100+'%'; let p=solve(s,t,r,h); if(!p){$('result').innerHTML='<div class="empty">Нет решения. Проверь требования рецепта, сид или историю действий.</div>'; current=null; return;} current={s,t,r,h,p}; renderResult(); }
+function calc(){const s=+$('start').value,t=+$('target').value,r=rules(); let h=[0,1,2].map(i=>$('h'+i).value).filter(Boolean); while(h.length<3)h.unshift(''); if(!$('target').value){$('result').innerHTML='<div class="empty">Укажи красную стрелку вручную или введи сид мира в настройках.</div>';$('red').style.visibility='hidden';current=null;return} $('red').style.visibility='visible';if(!$('start').value||![s,t].every(v=>Number.isInteger(v)&&v>=0&&v<150)){$('result').innerHTML='<div class="empty">Введите целые значения от 0 до 149.</div>';current=null;return} $('red').style.left=t/149*100+'%'; $('green').style.left=s/149*100+'%'; let p=solve(s,t,r,h); if(!p){$('result').innerHTML='<div class="empty">Нет решения. Проверь требования рецепта, сид или историю действий.</div>'; current=null; return;} current={s,t,r,h,p}; renderResult(); }
 function digest(text){const b=new TextEncoder().encode(text),n=Math.ceil((b.length+9)/64)*64,u=new Uint8Array(n),v=new DataView(u.buffer);u.set(b);u[b.length]=128;v.setBigUint64(n-8,BigInt(b.length)*8n,true);let h=[0x67452301,0xefcdab89,0x98badcfe,0x10325476];const shifts=[[7,12,17,22],[5,9,14,20],[4,11,16,23],[6,10,15,21]];for(let off=0;off<n;off+=64){let [a,b,c,d]=h;for(let i=0;i<64;i++){let k=i>>4,g=[i,(5*i+1)%16,(3*i+5)%16,(7*i)%16][k],f=[(b&c)|(~b&d),(d&b)|(~d&c),b^c^d,c^(b|~d)][k],x=(a+f+Math.floor(Math.abs(Math.sin(i+1))*4294967296)+v.getUint32(off+4*g,true))|0,r=shifts[k][i%4];[a,b,c,d]=[d,(b+((x<<r)|(x>>>(32-r))))|0,b,c]}h=h.map((x,i)=>(x+[a,b,c,d][i])|0)}let out=new DataView(new ArrayBuffer(16));h.forEach((x,i)=>out.setUint32(i*4,x,true));return [out.getBigUint64(0),out.getBigUint64(8)]}
 const mask=x=>BigInt.asUintN(64,x),rot=(x,n)=>mask((x<<n)|(x>>(64n-n))); function mix64(x){x=mask((x^(x>>30n))*0xbf58476d1ce4e5b9n);x=mask((x^(x>>27n))*0x94d049bb133111ebn);return x^(x>>31n)} function random128(a,b){if(!(a|b)){a=0x9e3779b97f4a7c15n;b=0x6a09e667f3bcc909n}return ()=>{let result=mask(rot(mask(a+b),17n)+a),x=a^b;a=mask(rot(a,49n)^x^(x<<21n));b=rot(x,28n);return result}} function seedTarget(seed,id){let x=mask(BigInt(seed)^0x6a09e667f3bcc909n),r=random128(mix64(x),mix64(mask(x+0x9e3779b97f4a7c15n))),[a,b]=digest(id),f=random128(a^r(),b^r());let p;do{p=(f()&0xffffffffn)*74n}while((p&0xffffffffn)<(4294967296n%74n));return 40+Number(p>>32n)}
-function updateTarget(){let seed=$('seed').value.trim(),id=selectedId;let good=/^-?\d+$/.test(seed)&&BigInt(seed)>=-(1n<<63n)&&BigInt(seed)<(1n<<63n)&&!!getRecipeById(id); $('target').readOnly=good; if(good){$('target').value=seedTarget(seed,id); $('seedStatus').textContent='Цель рассчитана автоматически по сиду и ID рецепта.';} else $('seedStatus').textContent=seed?'Нужен числовой 64-битный сид и выбранный рецепт из каталога.':'Без сида цель вводится вручную.'; }
+function updateTarget(){let seed=$('seed').value.trim(),id=selectedId;let good=/^-?\d+$/.test(seed)&&BigInt(seed)>=-(1n<<63n)&&BigInt(seed)<(1n<<63n)&&!!getRecipeById(id); $('target').readOnly=good; if(good){$('target').value=seedTarget(seed,id); $('seedStatus').textContent='Цель по сиду мира';} else $('seedStatus').textContent=seed?'Автоцель недоступна — укажи вручную.':'Без сида: введи цель вручную.'; }
 function alloyCalc(){ let total=Number($('ingots').value)*Number($('volume').value); $('mix').innerHTML=''; if(!Number.isFinite(total)||total<=0) return; const recipe=alloys[+$('alloy').value] || alloys[0]; recipe[1].forEach(([name,percent])=>{ const div=document.createElement('div'); div.className='savedItem'; div.innerHTML=`<div class="grow"><div class="title">${name}</div><div class="sub">${percent}% · ${+(total*percent/100).toFixed(3)} мБ</div></div>`; $('mix').append(div); }); }
-function renderSaved(){const list=$('savedList'); list.innerHTML=''; if(!saved.length){list.innerHTML='<div class="favEmpty">Пока нет сохранённых планов.</div>';return;} saved.forEach((c,i)=>{ const r=getRecipeById(c.recipeId)||null; const item=document.createElement('div'); item.className='savedItem'; item.innerHTML=`<img src="${iconFor(r||['manual',c.name||'План','TFG',0,'Прочее','',[]])}" alt=""><div class="grow"><div class="title">${esc(c.name||'План')}</div><div class="sub">${c.p.length} действий${r?' · '+esc(r[1]):''}</div></div>`; const open=document.createElement('button'); open.className='btn btnGhost'; open.textContent='Загрузить'; open.onclick=()=>{ selectedId=c.recipeId||selectedId; store('tfg-selected',selectedId); $('start').value=c.s; $('target').value=c.t; for(let k=0;k<3;k++){ $('t'+k).value=c.r[k]?.[0]||''; $('o'+k).value=c.r[k]?.[1]||'last'; $('h'+k).value=c.h[k]||''; } current={s:c.s,t:c.t,r:c.r,h:c.h,p:c.p}; renderAll(true); renderResult(); }; const del=document.createElement('button'); del.className='btn btnDanger'; del.style.padding='10px 12px'; del.textContent='✕'; del.onclick=()=>{saved.splice(i,1); store('tfg-forge-ru',saved); renderAll();}; item.append(open,del); list.append(item); }); }
+function renderSaved(){const list=$('savedList'); list.innerHTML=''; if(!saved.length){list.innerHTML='<div class="favEmpty">Пока нет сохранённых планов.</div>';return;} saved.forEach((c,i)=>{ const r=getRecipeById(c.recipeId)||null; const item=document.createElement('div'); item.className='savedItem'; item.innerHTML=`<img src="${iconFor(r||['manual',c.name||'План','TFG',0,'Прочее','',[]])}" alt=""><div class="grow"><div class="title">${esc(c.name||'План')}</div><div class="sub">${c.p.length} действий${r?' · '+esc(r[1]):''}</div></div>`; const open=document.createElement('button'); open.className='btn btnGhost'; open.textContent='Загрузить'; open.onclick=()=>{ selectedId=c.recipeId||'manual'; store('tfg-selected',selectedId); $('start').value=c.s; $('target').value=c.t; for(let k=0;k<3;k++){ $('t'+k).value=c.r[k]?.[0]||''; $('o'+k).value=c.r[k]?.[1]||'last'; $('h'+k).value=c.h[k]||''; } current={s:c.s,t:c.t,r:c.r,h:c.h,p:c.p}; $('target').readOnly=false;$('seedStatus').textContent='Сохранённая цель плана';$('red').style.visibility='visible';$('red').style.left=c.t/149*100+'%';$('green').style.left=c.s/149*100+'%';renderAll(true); renderResult(); }; const del=document.createElement('button'); del.className='btn btnDanger'; del.style.padding='10px 12px'; del.textContent='✕'; del.onclick=()=>{saved.splice(i,1); store('tfg-forge-ru',saved); renderAll();}; item.append(open,del); list.append(item); }); }
 function renderActionPad(){const pad=$('actionPad'); pad.innerHTML=''; const actionIcons=['⚒','⚒','⚒','↙','⊙','↪','↑','⇥']; A.forEach(([n,d,t],i)=>{ const b=document.createElement('button'); b.className='actionBtn '+(d<0?'minus':'plus'); b.innerHTML=`<strong>${actionIcons[i]} ${n}</strong><div class="small">${d>0?'+':''}${d}</div>`; b.onclick=()=>{ let v=Number($('start').value)+d; if(v<0||v>=150){ alert('За пределами шкалы: значение должно оставаться от 0 до 149.'); return; } let h=[0,1,2].map(k=>$('h'+k).value).filter(Boolean); h.push(t); h=h.slice(-3); while(h.length<3)h.unshift(''); h.forEach((x,k)=>$('h'+k).value=x); $('start').value=v; calc(); }; pad.append(b); }); }
 function isRow(r){return Array.isArray(r)&&r.length===7&&typeof r[0]==='string'&&typeof r[1]==='string'&&typeof r[2]==='string'&&Number.isInteger(r[3])&&typeof r[4]==='string'&&typeof r[5]==='string'&&Array.isArray(r[6])&&r[6].length<=3&&r[6].every(x=>Array.isArray(x)&&types.some(t=>t[0]===x[0]&&x[0])&&orders.some(t=>t[0]===x[1]))}
 async function importFiles(files){let rows=[],skipped=0; for(const file of files){ if(!file.name.endsWith('.json')) continue; try{ let j=JSON.parse(await file.text()); if(Array.isArray(j)){ rows.push(...j.filter(isRow)); continue; } if(j.type!=='tfc:anvil'){ skipped++; continue; } let path=file.webkitRelativePath||'',m=path.match(/(?:^|\/)data\/([^/]+)\/recipes\/(.+)\.json$/),id=m?m[1]+':'+m[2]:prompt('Введите полный ID рецепта для '+file.name,'tfc:anvil/'+file.name.replace(/\.json$/,'')); if(!id)continue; let item=j.result?.item||j.result?.stack?.item||id, rr=[id,String(item),'Импорт',j.tier??-1,'Импорт',JSON.stringify(j.input),j.rules.map(x=>{let [a,...b]=x.toLowerCase().split('_');return [a,({not_last:'not',second_last:'second',third_last:'third'})[b.join('_')]||b.join('_')]})]; if(isRow(rr))rows.push(rr); else skipped++; } catch{ skipped++; } } merge(rows); let map=new Map([...imported,...rows].map(r=>[r[0],r])); imported=[...map.values()]; store('tfg-imported',imported); fillFilter('metal',2,'Все металлы'); fillFilter('category',4,'Все категории'); filterAndRender(); $('importStatus').textContent=`Импортировано: ${rows.length}; пропущено: ${skipped}. Всего в каталоге: ${DB.length}.`; }
-function filterAndRender(){ filtered=filterRows(); if(!filtered.some(r=>r[0]===selectedId)) selectedId=filtered[0]?.[0] || DB[0]?.[0] || 'manual'; renderAll(); }
-function renderAll(scroll=false){store('tfg-selected',selectedId); updateStats(); renderChips(); renderFavList(); renderCards(); renderSelected(); applyRecipeRules(); updateTarget(); calc(); renderSaved(); $('favOnly').textContent=favOnly?'★ Только избранное: ВКЛ':'★ Только избранное'; $('toggleFavOnlyTop').textContent=favOnly?'Показаны только избранные':'Показывать только избранное'; if(scroll) $('selectedTop').scrollIntoView({behavior:'smooth',block:'start'}); }
-$('scrollToSelected').onclick=()=>$('selectedTop').scrollIntoView({behavior:'smooth',block:'start'});
-$('toggleFavOnlyTop').onclick=()=>{$('favOnly').click()};
-$('favOnly').onclick=()=>{favOnly=!favOnly; store('tfg-fav-only',favOnly); filterAndRender();};
-$('showAll').onclick=()=>{$('search').value=''; $('metal').value=''; $('category').value=''; favOnly=false; store('tfg-fav-only',favOnly); filterAndRender();};
+function filterAndRender(){filtered=filterRows();renderAll()}
+function renderAll(scroll=false){updateStats();renderCards();renderSelected();renderSaved();$('allTab').setAttribute('aria-pressed',String(!favOnly));$('favOnly').setAttribute('aria-pressed',String(favOnly));$('favOnly').textContent='★ Избранное ('+favorites.size+')';if(scroll)$('selectedTop').scrollIntoView({behavior:'smooth',block:'start'})}
+function setFavMode(v){favOnly=v;store('tfg-fav-only',v);filterAndRender();$('cards').scrollTop=0}
+$('favOnly').onclick=()=>setFavMode(true);$('allTab').onclick=()=>setFavMode(false);
+$('showAll').onclick=()=>{$('search').value='';$('metal').value='';$('category').value='';setFavMode(false)};
+function openSettings(){ $('settings').open=true;$('settings').scrollIntoView({behavior:'smooth',block:'start'}); }
+$('openSettings').onclick=openSettings;$('seedLink').onclick=()=>{openSettings();$('seed').focus({preventScroll:true})};$('manualMode').onclick=()=>chooseRecipe('manual',true);
 $('search').addEventListener('input',filterAndRender); $('metal').addEventListener('change',filterAndRender); $('category').addEventListener('change',filterAndRender);
 $('seed').value=load('tfg-seed',''); $('seed').addEventListener('change',()=>{store('tfg-seed',$('seed').value); updateTarget(); calc();});
 $('start').addEventListener('input',calc); $('target').addEventListener('input',calc); for(let i=0;i<3;i++){ $('t'+i).addEventListener('change',calc); $('o'+i).addEventListener('change',calc); $('h'+i).addEventListener('change',calc); }
@@ -277,7 +190,7 @@ $('clearSaved').onclick=()=>{ if(confirm('Удалить все сохранён
 $('resetWork').onclick=()=>{ $('start').value=0; for(let i=0;i<3;i++) $('h'+i).value=''; calc(); };
 alloys.forEach((a,i)=>$('alloy').add(new Option(a[0],i))); ['alloy','ingots','volume'].forEach(id=>$(id).addEventListener('input',alloyCalc)); alloyCalc();
 $('folder').onchange=e=>importFiles(e.target.files); $('files').onchange=e=>importFiles(e.target.files); $('exportDB').onclick=()=>{ let u=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'})),a=document.createElement('a'); a.href=u; a.download='tfg-recipes.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1000); };
-renderActionPad(); filterAndRender();
+renderActionPad(); if(!getRecipeById(selectedId))selectedId='manual'; applyRecipeRules(); updateTarget(); filterAndRender(); calc();
 </script>
 </body>
 </html>
