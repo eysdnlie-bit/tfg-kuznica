@@ -1,0 +1,79 @@
+.forge-tool-nav { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.forge-tool-nav [aria-pressed=true], #alloyWorkspace [aria-pressed=true] {
+  border-color:#98774e; color:#f3d1a0; background:#3c3328;
+}
+#alloyWorkspace {
+  max-width:1440px; margin:0 auto 24px;
+  --alloy-bg:#181c1c; --alloy-panel:#222727; --alloy-inset:#2e3432;
+  --alloy-edge:#454d49; --alloy-gold:#d5b385; --alloy-muted:#b6c0b8;
+}
+.alloy-intro { display:flex; gap:12px; justify-content:space-between; align-items:flex-end; margin:2px 0 14px; flex-wrap:wrap; }
+.alloy-intro h2 { margin:0; font-size:clamp(1.5rem,3vw,2.15rem); line-height:1.1; }
+.alloy-intro p { margin:5px 0 0; color:var(--alloy-muted); }
+.alloy-intro > span { color:var(--alloy-muted); font: .8125rem ui-monospace,monospace; }
+.alloy-layout { display:grid; grid-template-columns:minmax(230px,310px) minmax(0,1fr); gap:clamp(10px,1.65vw,24px); align-items:start; }
+.alloy-body, #alloyForm { display:grid; min-width:0; gap:10px; }
+.alloy-panel { background:var(--alloy-panel); padding:clamp(12px,1.45vw,18px); border:1px solid var(--alloy-edge); border-radius:8px; min-width:0; }
+.alloy-panel h3 { margin:0 0 10px; font-size:1.0625rem; }
+.alloy-panel summary { cursor:pointer; font-weight:650; }
+.alloy-panel summary span { color:var(--alloy-gold); margin-left:6px; font-size:.8125rem; }
+.alloy-catalog .search { width:100%; min-height:42px; font-size:1rem; }
+#alloyCatalog { display:grid; gap:4px; margin-top:8px; max-height:calc(100dvh - 200px); overflow:auto; scrollbar-color:#626e65 transparent; padding:2px; }
+.alloy-catalog-item { display:flex; align-items:center; gap:8px; width:100%; text-align:left; overflow-wrap:anywhere; }
+.alloy-icon {
+  display:inline-block; width:32px; height:32px; flex:none; vertical-align:middle;
+  background:url("./icons.png") no-repeat;
+  background-position:calc(-32px * var(--alloy-icon)) 0;
+  image-rendering:pixelated;
+}
+.alloy-selected { display:flex; gap:13px; align-items:center; margin-bottom:12px; }
+#alloySelectedIcon { display:grid; place-items:center; border-radius:7px; width:53px; height:53px; flex:none; background:var(--alloy-bg); }
+#alloySelectedIcon .alloy-icon { transform:scale(1.4); }
+.alloy-selected h3 { margin:0; font-size:clamp(1.2rem,2vw,1.6rem); overflow-wrap:anywhere; }
+.alloy-ratios { display:flex; flex-wrap:wrap; gap:4px 7px; margin-top:5px; }
+.alloy-ratios span { padding:2px 6px; border-radius:4px; background:var(--alloy-inset); color:var(--alloy-gold); font-size:.8125rem; }
+.alloy-switch, .alloy-options, .alloy-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; }
+#alloyWorkspace .btn { min-height:40px; border-radius:6px; }
+#alloyWorkspace :is(button,input,select,summary):focus-visible { outline:2px solid var(--alloy-gold); outline-offset:2px; }
+.alloy-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); gap:8px; }
+.alloy-stock-fields { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); margin-bottom:8px; }
+.alloy-fields label,.alloy-picker label { display:grid; align-content:start; gap:4px; min-width:0; color:var(--alloy-muted); font-size:.8125rem; }
+.alloy-fields :is(.control,.select),.alloy-picker .select { width:100%; min-width:0; min-height:41px; font-size:.875rem; border-radius:6px; text-overflow:ellipsis; }
+.alloy-hint,.alloy-note { color:var(--alloy-muted); margin:7px 0 0; font-size:.8125rem; line-height:1.45; }
+.alloy-picker { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:end; }
+.alloy-mixture-body { display:grid; gap:8px; margin-top:10px; }
+.alloy-rows { display:grid; gap:4px; margin-top:8px; }
+.alloy-rows:empty { display:none; }
+.alloy-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(70px,100px) auto; gap:8px; align-items:center; padding:5px 7px; border-radius:5px; background:var(--alloy-inset); }
+.alloy-row strong { display:block; font-size:.875rem; overflow-wrap:anywhere; }
+.alloy-row small { display:block; color:var(--alloy-muted); font-size:.75rem; overflow-wrap:anywhere; }
+.alloy-row input { width:100%; min-width:0; min-height:36px; padding:3px 5px; font-variant-numeric:tabular-nums; }
+.alloy-row .btn { min-width:34px; padding-inline:6px; }
+.alloy-row[data-blocked=true] small { color:#eab1a5; }
+.alloy-legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:4px 8px; font-size:.8125rem; }
+.alloy-legend span { display:flex; align-items:center; gap:5px; overflow-wrap:anywhere; }
+.alloy-legend i { display:inline-block; flex:none; width:10px; height:10px; border-radius:3px; background:var(--metal-color); }
+.alloy-bar { margin:10px 0 6px; height:16px; display:flex; border-radius:4px; overflow:hidden; background:#141717; }
+.alloy-bar span { background:var(--metal-color); width:var(--metal-share); }
+.alloy-volume { margin:8px 0 0; font-size:1.35rem; color:var(--alloy-gold); font-variant-numeric:tabular-nums; font-weight:750; }
+.alloy-options { margin:8px 0; }
+.alloy-list { display:grid; gap:3px; margin:8px 0 10px; font-size:.875rem; }
+.alloy-result-row { display:flex; justify-content:space-between; align-items:baseline; gap:6px; padding:5px 7px; border-radius:4px; background:var(--alloy-inset); }
+.alloy-result-row strong { flex:none; font-variant-numeric:tabular-nums; color:var(--alloy-gold); }
+.alloy-subtitle { margin:12px 0 4px; font-size:.9375rem; }
+#alloyStatus,#alloyFeedback { color:var(--alloy-muted); font-size:.8125rem; }
+.alloy-saved .alloy-result-row { margin-top:7px; align-items:center; }
+.alloy-saved .alloy-result-row span { min-width:0; overflow-wrap:anywhere; }
+.alloy-saved .alloy-actions { flex:none; }
+@media(max-width:800px) {
+  .alloy-layout { grid-template-columns:minmax(0,1fr); }
+  #alloyCatalog { max-height:190px; grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); }
+  .alloy-fields :is(.control,.select),.alloy-picker .select,.alloy-row input { font-size:1rem; }
+}
+@media(max-width:450px) {
+  .alloy-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .alloy-picker { grid-template-columns:minmax(0,1fr); }
+  .alloy-picker .btn { justify-self:start; }
+  .alloy-row { gap:4px; padding-inline:5px; }
+  .alloy-stock-fields { grid-template-columns:minmax(0,1fr); }
+}
