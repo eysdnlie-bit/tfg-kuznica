@@ -799,6 +799,21 @@ button.recipeSlot:hover { outline: 2px solid var(--catalog-accent); }
 @media (prefers-reduced-motion: reduce) {
   .forgeGroup summary::after { transition: none; }
 }
+.forgeTypeIcon { position: relative; }
+.forgeTypeIcon .forgeSprite { filter: grayscale(1); }
+.forgeTypeIcon::after {
+  content: '≈';
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: #141717;
+  color: #e4ca9e;
+  font: 700 11px/13px system-ui, sans-serif;
+}
+.forgeMaterialIcon > img.forgeComponentSprite { width: 52px; height: 52px; }
+.forgeMaterialIcon:has(.forgeTypeIcon) .forgeYield { bottom: 14px; }
 </style>
 </head>
 <body><div class="container">
@@ -923,20 +938,31 @@ function itemGlyph(r){let n=(r?.[1]||'').toLowerCase(), c=(r?.[4]||'').toLowerCa
 function escXml(s){return String(s).replace(/[<>&'\"]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[m]))}
 const TFC_TEXTURES={"tfc:anvil/copper_axe_head":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsAAAA7AAWrWiQkAAACGSURBVDhPYxgFNAZGXMz/QRjKJQ2ANH46shOM8RnCBKVRAEjDgV3bGDZN6mS4feYEVBQ7wDAAWTMIXD92EEzjAhgG3Pz2F0xrWtmD6XvvvzIU+dgzcDMwEB8WIMUwvCTM6X+4tACYxmYI1jD4ysDACMPpq/YxaGupg11CNoC5BsodXoCBAQD12Dd5B+rJ3AAAAABJRU5ErkJggg==","tfc:anvil/copper_hammer_head":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsAAAA7AAWrWiQkAAADbSURBVDhPYxgFuIERF/N/EIZySQMgjUvCnMCYkCGMUBoOQBoCrE0YvL29oCIMDKlVTQznvv3FUAsCTFAaDLgZGMCaQWDr1m1gGgSKfOzBBkO5KIAZSoMBGwNDg+DPrwzHbj1g+PvlM8OHD+8Z/r55xqBpZc+gysnAsPPq/YbfDAyNUOVggOEskCt8pAUYbr//zKAqyAsW87U2AtP33n9l6Nx9kuErFn0oAGQIyMkgGsZucjWHi0GV4QfohoRLC2DVjNcpIA3qXJBguvntL2GnYwMwF0C5gw4wMAAAxPpMNfskaNUAAAAASUVORK5CYII=","tfc:anvil/copper_pickaxe_head":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsEAAA7BAbiRa+0AAAB8SURBVDhPYxgFDIxQGgyMuJj/Q5lwcO7bXxQ16AAuCdI8u62O4fqxgwz33n8FiykJcjP0bTlI0BA4ABnCzcAAx02u5v+XhDn9x+YyogDIEJABIAxiQ4VJA8guodgQbAYwQWmyAdEGgGIEGyDaAE0reyiLTEB2ANIYMDAAAHVcLawALEmhAAAAAElFTkSuQmCC","tfc:anvil/copper_knife_blade":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsAAAA7AAWrWiQkAAAC1SURBVDhPYxhcwIiL+T8IQ7lEASYoDQez2+rABkG5BAGGAaomFiQZgmEACFw/dpBoQ7AaoGllDzakyMeeoCEoBpz79pdR0sYd7A2QIffefyVoCIYLvjIwwA1REuSGG8LNwIDVEEYojQFAGp4f2cmwaVIn2BCQYemr9oEtgCohDECGnJ3QCE4bIHaTqzmYhkoTB5A1kG0IMgBpBrkICBhAmHj/IAGQRhjAmg6IBYyMZNmPDBgYAL3QSJmFw0IwAAAAAElFTkSuQmCC","tfc:anvil/copper_shovel_head":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsEAAA7BAbiRa+0AAAB2SURBVDhPYxgFlANGKI0TGHEx/wfRN7/9ZfiKRT1eA0CaZ7fVgdnXjx1kSF+1D8MQJiiNAWCaQRq3bt3GoGllD5VBBVgNQNZ87/1XBiVBbqgMCQCo5X+4tMD/JWFO/89OaPwP4kOliAcgTWRrhgGKNI8IwMAAAH7DK+dBL3utAAAAAElFTkSuQmCC","tfc:anvil/copper_sheet":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsEAAA7BAbiRa+0AAAEYSURBVDhPY/z//z8DJYAJSmMFETKC/425WcAYxIYKowAUF4AU3X7/GcqDAFVBXgZtLXWG2l0nGKFCKABuAExzgLUJg5IgN8O991/B4iD25qPnGFY8eY/VALgXQJpnt9VhaNa0sgezcQG4ATe//WW4fuwgVs2+1kZgGhtACUSYBpBmGIAZiisQMWIBphlkGEgzDIBcgc0QuAHqXMwMdgX1cFfANINsR3ZRs5sFiiFwA85+/QMO5a7ufrghyJphYXP12k0wDQMoXvjy/z/jlqcfwGx0zTCN6OkEIwxAAOQKbJpBCQodYBiA7gpkzejOBwNQSkTHQLv/N7ma/w+XFgDTRlzM/0FiIIyuFoUDwyCN+DQhYwqzMwMDAPZtzlV32SS0AAAAAElFTkSuQmCC","tfc:anvil/wrought_iron_pickaxe_head":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMS42/U4J6AAAAFRJREFUOE9jGAWowMXF5T86hkoRBiDF169f/z9v3rz/nZ2dYAxik2yInJwcHJNlCDIAGQIyAIRBbKgwaQDZJRQbMrAGUOwFUBSTbQAIUKSZhoCBAQAUulBH2Wl7CgAAAABJRU5ErkJggg==","tfc:anvil/steel_pickaxe_head":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMS42/U4J6AAAAFNJREFUOE9jGAWoQEbf+D86hkoRBiDFTZOm/Y/OK/rvEh4NxiA2yYbwiIjBMVmGIAOQISADQBjEhgqTBpBdQrEhA2sAxV4ARTHZBoAARZppCBgYAC6/QVxxkIANAAAAAElFTkSuQmCC","tfc:anvil/bronze_pickaxe_head":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsEAAA7BAbiRa+0AAACZSURBVDhPYxgFDIxQGgw8TMT/Q5lwsOPMSxQ16IAZSoM1N+VlMaiJsTIw//jBIM3PzeBjZ8Dw8cv7hjvPvjZCleEHIEMk+RnguC5I5//6xsD/2FxGFAAZAjJg/oIqsIFQYdIAzCW4DGGC0jjB848MjLP3XmE4duY5VAQVEDSAECDaACsTSSgLFRBtgDYTO5RFJiA7FmgMGBgA2bsyo5HtjdQAAAAASUVORK5CYII="};
 let forgeAtlas,forgeAtlasMap,forgeAtlasLoading;
+let forgeItemIcons={},forgeTypeIcons={},forgeIndexSchema,forgeRefreshOnReady=false;
 let forgeLabels=new Map();
 const forgeMaterialsCache=new Map();
-function forgeIconMarkup(recipe,klass){
-  const id=forgeAtlasMap?.[recipe?.[0]]?.output||(klass==='bigIcon'?forgeMaterialsCache.get(recipe?.[0])?.output:null);
-  return id&&forgeSpriteMarkup(id,klass)||
-    '<img loading="lazy" class="'+klass+'" src="'+esc(iconFor(recipe))+'"'+(TFC_TEXTURES[recipe?.[0]]?'':' title="Условная иконка"')+' alt="">';
+function forgeIconMarkup(recipe,klass,size){
+  const recipeId=recipe?.[0];
+  const id=forgeAtlasMap?.[recipeId]?.output||forgeItemIcons[recipeId]||forgeMaterialsCache.get(recipeId)?.output;
+  const exact=id&&forgeSpriteMarkup(id,klass,size);
+  if(exact)return exact;
+  if(!TFC_TEXTURES[recipeId]){
+    const reference=forgeTypeIcons[recipeId];
+    const sprite=reference&&forgeSpriteMarkup(reference,klass,size,true);
+    if(sprite)return sprite;
+  }
+  return '<img loading="lazy" class="'+klass+'" src="'+esc(iconFor(recipe))+'"'+
+    (TFC_TEXTURES[recipeId]?'':' title="Условная иконка"')+' alt="">';
 }
-function forgeSpriteMarkup(id,klass='icon',size=klass==='bigIcon'?72:32){
+function forgeSpriteMarkup(id,klass='icon',size=klass==='bigIcon'?72:32,reference=false){
   const entry=forgeAtlas?.items?.[id]||forgeAtlas?.items?.[emiBaseId(id)];
   const page=entry&&forgeAtlas.pages?.[entry.page],file=page?.file||page?.src;
   if(!file)return '';
   const scale=size/(Number(forgeAtlas.cellSize)||32);
   const url=EMI_PAGES+'icons/'+encodeURIComponent(file);
-  return `<span class="forgeAtlasBox ${klass}" aria-hidden="true"><span class="forgeSprite" style="width:${size}px;height:${size}px;background-image:url(&quot;${esc(url)}&quot;);background-size:${Number(page.width)*scale}px ${Number(page.height)*scale}px;background-position:${-entry.x*scale}px ${-entry.y*scale}px"></span></span>`;
+  const referenceClass=reference?' forgeTypeIcon':'';
+  const hint=reference?' title="Игровая иконка типа предмета, без привязки к материалу"':'';
+  return `<span class="forgeAtlasBox ${klass}${referenceClass}"${hint} aria-hidden="true"><span class="forgeSprite" style="width:${size}px;height:${size}px;background-image:url(&quot;${esc(url)}&quot;);background-size:${Number(page.width)*scale}px ${Number(page.height)*scale}px;background-position:${-entry.x*scale}px ${-entry.y*scale}px"></span></span>`;
 }
 async function readForgeMaterials(recipeId,mapping){
   const ids=mapping?.emi?[mapping.emi]:['toomanyrecipeviewers:/'+recipeId.replace(':','/'),recipeId];
@@ -967,7 +993,7 @@ function renderForgeMaterials(){
     forgeMaterialsCache.set(id,readForgeMaterials(id,mapping).catch(()=>mapping).then(record=>{
       forgeMaterialsCache.set(id,record);
       if(currentRecipe()?.[0]!==id)return;
-      if(!mapping&&record?.output)renderSelected();
+      if(!mapping&&record?.output){renderSelected();renderForgeCatalog()}
       renderForgeMaterials();
     }));
   }
@@ -984,27 +1010,53 @@ function renderForgeMaterials(){
   const arrow='<span class="forgeMaterialArrow" aria-hidden="true">→</span>';
   materials.innerHTML=parts.map(([role,item,label,amount])=>{
     const icon=item?forgeSpriteMarkup(item,'forgeComponentSprite',52):'';
-    const fallback=item?smartIconUrl(item,label):role==='Результат'?iconFor(recipe):'';
-    const tooltip=!item&&role==='Результат'&&TFC_TEXTURES[id]?'':' title="Условная иконка"';
-    const display=icon||(fallback?`<img src="${esc(fallback)}"${tooltip} alt="">`:'');
+    const display=icon||(role==='Результат'?forgeIconMarkup(recipe,'forgeComponentSprite',52):
+      item?`<img src="${esc(smartIconUrl(item,label))}" title="Условная иконка" alt="">`:'');
     const quantity=amount==null?'':`<span class="forgeYield" title="Количество результата">×${esc(String(amount))}</span>`;
     return `<div class="forgeMaterial"><span class="forgeMaterialIcon">${display}${quantity}</span><span class="forgeMaterialRole">${role}</span><span class="forgeMaterialName">${esc(label||'Не указано')}</span></div>`;
   }).join(arrow);
+}
+async function loadForgeIndex(){
+  const path='forge-icons.json';
+  const cached=await emiMirrorFetch(EMI_PAGES,path);
+  if(cached.schema===2||!navigator.onLine)return cached;
+  try{
+    const key=emiDiskKey(path);
+    const response=await fetch(key,{cache:'reload'});
+    if(!response.ok)return cached;
+    const fresh=await response.clone().json();
+    if(fresh.schema!==2||fresh.version!=='0.13.18'||!fresh.recipes)return cached;
+    await Promise.allSettled([
+      emiDiskCache().then(cache=>cache?.put(key,response.clone())),
+      offlineCache().then(async cache=>{
+        if(await cache?.match(key))await cache.put(key,response.clone());
+      })
+    ]);
+    return fresh;
+  }catch{
+    return cached;
+  }
 }
 async function loadForgeAtlas(){
   if(forgeAtlasLoading)return;
   forgeAtlasLoading=true;
   try{
-    const [atlas,map]=await Promise.all([emiMirrorFetch(EMI_PAGES,'icons/index.json'),emiMirrorFetch(EMI_PAGES,'forge-icons.json')]);
+    const [atlas,map]=await Promise.all([emiMirrorFetch(EMI_PAGES,'icons/index.json'),loadForgeIndex()]);
     if(!atlas?.items||!map?.recipes)throw Error('Missing forge map');
-    forgeAtlas=atlas;forgeAtlasMap=map.recipes;
+    forgeAtlas=atlas;forgeAtlasMap=map.recipes;forgeItemIcons=map.itemIcons||{};forgeTypeIcons=map.typeIcons||{};forgeIndexSchema=map.schema;
     renderAll();
     const labels=await emiMirrorFetch(EMI_PAGES,'items-lang/ru_ru.json');
     forgeLabels=new Map(labels.items.map(({id,label})=>[id,cleanMcLabel(label)]));
     renderForgeMaterials();
   }catch(e){
     console.warn('Forge icons not available yet',e);
-  }finally{forgeAtlasLoading=false}
+  }finally{
+    forgeAtlasLoading=false;
+    if(forgeRefreshOnReady){
+      forgeRefreshOnReady=false;
+      if(forgeIndexSchema!==2)loadForgeAtlas();
+    }
+  }
 }
 function iconFor(r){if(TFC_TEXTURES[r?.[0]])return 'data:image/png;base64,'+TFC_TEXTURES[r[0]];return fallbackIcon(r)}function iconKind(id,label=''){let key=String(id||'').toLowerCase().split(':').pop().replace(/^anvil\//,'').replaceAll('/','_'),t=key+' '+String(label||'').toLowerCase();
 let kinds=[
@@ -2960,6 +3012,11 @@ if(!openSharedLink()){
   else showEmi();
 }
 window.addEventListener('hashchange',openSharedLink);
+navigator.serviceWorker?.addEventListener('controllerchange',()=>{
+  if(forgeIndexSchema===2)return;
+  if(forgeAtlasLoading)forgeRefreshOnReady=true;
+  else loadForgeAtlas();
+},{once:true});
 loadForgeAtlas();
 const retiredProgressionKey=emiDiskKey('progression.json');
 Promise.allSettled([offlineCache(),emiDiskCache()].map(async pending=>{
