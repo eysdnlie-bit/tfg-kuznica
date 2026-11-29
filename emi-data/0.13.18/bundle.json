@@ -1,0 +1,51 @@
+{
+  "schema": 2,
+  "imageScale": 2,
+  "recipeImageFormat": "png",
+  "recipeCount": 140269,
+  "languages": [
+    "zh_cn",
+    "ru_ru",
+    "pl_pl",
+    "tr_tr",
+    "fr_fr",
+    "de_de",
+    "hu_hu",
+    "ko_kr",
+    "es_es",
+    "pt_br",
+    "sv_se",
+    "ja_jp",
+    "zh_hk",
+    "zh_tw",
+    "en_us",
+    "uk_ua"
+  ],
+  "missingIconId": "minecraft_web_export:missing_icon",
+  "itemsLang": {
+    "dir": "items-lang",
+    "locales": [
+      "de_de",
+      "en_us",
+      "es_es",
+      "fr_fr",
+      "hu_hu",
+      "ja_jp",
+      "ko_kr",
+      "pl_pl",
+      "pt_br",
+      "ru_ru",
+      "sv_se",
+      "tr_tr",
+      "uk_ua",
+      "zh_cn",
+      "zh_hk",
+      "zh_tw"
+    ]
+  },
+  "profile": "optimized",
+  "optimizedBy": "emi-bundle-optimize@0.4.5",
+  "optimizedFrom": "/home/runner/work/RecipeBook-Modern/RecipeBook-Modern/export-raw/emi",
+  "optimizedAt": "2026-11-08T06:00:59.214Z",
+  "iconAtlases": "webp"
+}
