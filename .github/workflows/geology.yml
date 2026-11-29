@@ -1,0 +1,57 @@
+name: Import geology 0.13.18
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/geology.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: TerraFirmaGreg-Team/Modpack-Modern
+          ref: '0.13.18'
+          path: upstream-tfg
+          sparse-checkout: |
+            kubejs/data/tfg/worldgen/configured_feature
+            kubejs/data/tfg/worldgen/placed_feature
+      - name: Extract exact worldgen configuration
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess
+          upstream=pathlib.Path('upstream-tfg')
+          root=upstream/'kubejs/data/tfg/worldgen/configured_feature'
+          counts={'earth':76,'nether':29,'moon':27,'mars':28,'venus':2}
+          rows=[]
+          for dim, count in counts.items():
+              files=sorted((root/dim/'vein').glob('*.json'))
+              if len(files)!=count: raise ValueError(f'{dim}: {len(files)} != {count}')
+              for f in files:
+                  j=json.loads(f.read_text()); c=j['config']
+                  groups=[]
+                  for b in c.get('blocks',[]):
+                      groups.append({'rocks':b.get('replace',[]),'ores':b.get('with',[])})
+                  if not groups: raise ValueError(f'No block groups: {f}')
+                  placed=upstream/'kubejs/data/tfg/worldgen/placed_feature'/dim/'vein'/f.name
+                  placement=json.loads(placed.read_text()).get('placement',[]) if placed.exists() else None
+                  rows.append({'id':f.stem,'dimension':dim,'type':j['type'],'minY':c.get('min_y'),'maxY':c.get('max_y'),'size':c.get('size'),'height':c.get('height'),'rarity':c.get('rarity'),'density':c.get('density'),'project':c.get('project'),'projectOffset':c.get('project_offset'),'nearLava':c.get('near_lava'),'indicator':c.get('indicator'),'groups':groups,'placement':placement,'extra':{k:v for k,v in c.items() if k not in ['min_y','max_y','size','height','rarity','density','project','project_offset','near_lava','indicator','blocks','random_name']}})
+          target=pathlib.Path('emi-data/0.13.18/geology.json')
+          target.write_text(json.dumps({'version':'0.13.18','commit':subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True).strip(),'veins':rows},ensure_ascii=False,separators=(',',':')))
+          print(f'Validated {len(rows)} vein configurations; {target.stat().st_size} bytes')
+          PY
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add emi-data/0.13.18/geology.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Import pinned 0.13.18 geology data"
+          git pull --rebase origin main
+          git push origin HEAD:main
