@@ -1,0 +1,113 @@
+name: Import progression 0.13.18
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/progression.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: TerraFirmaGreg-Team/Modpack-Modern
+          ref: '0.13.18'
+          path: upstream-tfg
+          sparse-checkout: |
+            config/ftbquests/quests/chapters
+            kubejs/assets/tfg/lang/ru_ru/quests
+            kubejs/assets/tfg/lang/en_us/quests
+            kubejs/assets/tfg/lang/ru_ru/materials.json
+      - name: Extract quest graph
+        run: |
+          python - <<'PY'
+          import json, pathlib, re, subprocess
+          upstream=pathlib.Path('upstream-tfg')
+          root=upstream/'config/ftbquests/quests/chapters'
+          # FTB SNBT supports omitted commas between entries.
+          tokens=re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[{}\[\]:;,]|[^\s{}\[\]:;,]+')
+          def parse(src):
+              ts=tokens.findall(src); i=0
+              def atom(t):
+                  if t.startswith('"'):
+                      try: return json.loads(t)
+                      except ValueError: return t[1:-1]
+                  if t.startswith("'"): return t[1:-1]
+                  if t=='true': return True
+                  if t=='false': return False
+                  if re.fullmatch(r'[-+]?\d+[bBsSlL]?',t): return int(t.rstrip('bBsSlL'))
+                  if re.fullmatch(r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?[fFdD]?',t):
+                      return float(t.rstrip('fFdD'))
+                  return t
+              def val():
+                  nonlocal i
+                  t=ts[i]; i+=1
+                  if t=='{':
+                      d={}
+                      while ts[i]!='}':
+                          if ts[i]==',': i+=1; continue
+                          k=atom(ts[i]); i+=1
+                          if ts[i]!=':': raise ValueError(f'Expected colon at {i}: {ts[i-4:i+4]}')
+                          i+=1; d[str(k)]=val()
+                      i+=1; return d
+                  if t=='[':
+                      a=[]
+                      if i+1<len(ts) and ts[i] in ('B','I','L') and ts[i+1]==';': i+=2
+                      while ts[i]!=']':
+                          if ts[i]==',': i+=1; continue
+                          a.append(val())
+                      i+=1; return a
+                  return atom(t)
+              result=val()
+              if i!=len(ts): raise ValueError(f'Unparsed tokens {ts[i:i+6]}')
+              return result
+          def lang(locale):
+              result={}
+              for p in sorted((upstream/'kubejs/assets/tfg/lang'/locale/'quests').glob('*.json')):
+                  result.update(json.loads(p.read_text(encoding='utf-8-sig')))
+              return result
+          en=lang('en_us'); ru=lang('ru_ru')
+          def translate(v):
+              if isinstance(v,list): return ' '.join(translate(x) for x in v)
+              if not isinstance(v,str): return ''
+              return re.sub(r'\{([^{}]+)\}',lambda m:str(ru.get(m[1],en.get(m[1],m[0]))),v)
+          def item(v):
+              return v if isinstance(v,str) else v.get('id','') if isinstance(v,dict) else ''
+          chapters=[]; quests=[]
+          for p in sorted(root.glob('*.snbt')):
+              try: ch=parse(p.read_text(encoding='utf-8-sig'))
+              except Exception as e: raise ValueError(f'{p.name}: {e}')
+              chapters.append({'id':ch['id'],'file':p.stem,'title':translate(ch.get('title','')),'icon':item(ch.get('icon')),'order':ch.get('order_index',0),'group':ch.get('group',''),'links':[x.get('linked_quest') for x in ch.get('quest_links',[]) if x.get('linked_quest')]})
+              for q in ch.get('quests',[]):
+                  tasks=[]
+                  for t in q.get('tasks',[]):
+                      if not isinstance(t,dict): continue
+                      it=t.get('item'); iid=item(it)
+                      filt=it.get('tag',{}).get('ftbfiltersystem:filter','') if isinstance(it,dict) and isinstance(it.get('tag'),dict) else ''
+                      alternatives=re.findall(r'item\(([a-z0-9_.-]+:[a-z0-9_./-]+)\)',str(filt))
+                      tasks.append({'id':t.get('id',''),'type':t.get('type',''),'item':iid,'count':t.get('count',it.get('Count',1) if isinstance(it,dict) else 1),'optional':bool(t.get('optional_task',False)),'title':translate(t.get('title','')),'filter':filt,'alternatives':alternatives,'dimension':t.get('dimension','')})
+                  quests.append({'id':q['id'],'chapter':p.stem,'title':translate(q.get('title','')),'subtitle':translate(q.get('subtitle','')),'titleKey':q.get('title',''),'icon':item(q.get('icon')),'optional':bool(q.get('optional',False)),'shape':q.get('shape',''),'dependencies':q.get('dependencies',[]),'dependencyRequirement':q.get('dependency_requirement','all_completed'),'tasks':tasks,'taskRequirement':q.get('task_requirement','all_completed'),'x':q.get('x',0),'y':q.get('y',0)})
+          ids={q['id'] for q in quests}
+          if len(ids)!=len(quests) or len(chapters)!=17 or len(quests)<600: raise ValueError('Incomplete quest graph')
+          milestones=['48A8E3210B2BAE1C','3C173357029AB649','174DA15847665CF8','04DE7C58F20B535A','52DAF93E2F3D688A','3D8174C64DDC268B','71A3D034BBA13CF0','0DBC148D92A9F69F','3E25696C98A6F123','26394C1290D70AB6','4214D5C501C35876','6A451F43F3D7A671','7AC97F7850E31D95']
+          if not set(milestones)<=ids: raise ValueError('Milestones missing')
+          unknown=sorted({d for q in quests for d in q['dependencies'] if d not in ids})
+          target=pathlib.Path('emi-data/0.13.18/progression.json')
+          target.write_text(json.dumps({'version':'0.13.18','commit':subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True).strip(),'chapters':chapters,'quests':quests,'unknownDependencies':unknown},ensure_ascii=False,separators=(',',':')))
+          print(f'Imported {len(quests)} quests / {len(chapters)} chapters; unknown dependencies: {len(unknown)}')
+          PY
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add emi-data/0.13.18/progression.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Import pinned 0.13.18 quest graph"
+          git pull --rebase origin main
+          git push origin HEAD:main
