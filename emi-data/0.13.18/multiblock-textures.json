@@ -1,0 +1,1051 @@
+{
+  "version": "0.13.18",
+  "size": 16,
+  "cols": 8,
+  "rows": 7,
+  "sources": {
+    "gtceu": "https://github.com/GregTechCEu/GregTech-Modern/tree/v7.5.3/src/main/resources/assets/gtceu/textures/block",
+    "tfg": "https://github.com/TerraFirmaGreg-Team/Modpack-Modern/tree/0.13.18/kubejs/assets/tfg/textures/block",
+    "create": "https://modrinth.com/mod/create/version/8amzvn9x",
+    "ad_astra": "https://modrinth.com/mod/ad-astra/version/8EwzHQkx",
+    "ae2": "https://www.curseforge.com/minecraft/mc-mods/ae2-uelm/files/9481064"
+  },
+  "tiles": [
+    {
+      "base": "gtceu:casings/solid/machine_casing_heatproof"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_casing_frost_proof"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_casing_solid_steel"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_coke_bricks"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_primitive_bricks"
+    },
+    {
+      "base": "gtceu:casings/pipe/machine_casing_engine_intake"
+    },
+    {
+      "base": "gtceu:casings/firebox/machine_casing_firebox_titanium"
+    },
+    {
+      "base": "gtceu:casings/pipe/machine_casing_pipe_titanium"
+    },
+    {
+      "base": "gtceu:casings/gcym/atomic_casing"
+    },
+    {
+      "base": "gtceu:casings/gcym/high_temperature_smelting_casing"
+    },
+    {
+      "base": "gtceu:casings/gcym/secure_maceration_casing"
+    },
+    {
+      "base": "gtceu:casings/gcym/nonconducting_casing"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_casing_bronze_plated_bricks"
+    },
+    {
+      "base": "gtceu:casings/transparent/laminated_glass"
+    },
+    {
+      "base": "gtceu:casings/coils/machine_coil_cupronickel"
+    },
+    {
+      "base": "gtceu:stones/light_concrete/stone"
+    },
+    {
+      "base": "tfg:sand_spice"
+    },
+    {
+      "base": "tfg:reflector_day_1"
+    },
+    {
+      "base": "tfg:casings/machine_casing_iron_desh"
+    },
+    {
+      "base": "tfg:casings/machine_casing_vacuum_engine_intake"
+    },
+    {
+      "base": "tfg:casings/machine_casing_blue_solar_panel"
+    },
+    {
+      "base": "tfg:casings/machine_casing_green_solar_panel"
+    },
+    {
+      "base": "tfg:casings/machine_casing_red_solar_panel"
+    },
+    {
+      "base": "ad_astra:iron_plateblock"
+    },
+    {
+      "base": "ae2:glass/quartz_glass_frame1111"
+    },
+    {
+      "base": "create:girder_pole_side",
+      "uv": [
+        4,
+        0,
+        12,
+        16
+      ]
+    },
+    {
+      "base": "create:girder_pole",
+      "uv": [
+        8,
+        0,
+        16,
+        8
+      ]
+    },
+    {
+      "base": "gtceu:material_sets/dull/frame_gt",
+      "tint": "#ededfd"
+    },
+    {
+      "base": "gtceu:material_sets/dull/frame_gt",
+      "tint": "#a7a7a7"
+    },
+    {
+      "base": "gtceu:material_sets/dull/frame_gt",
+      "tint": "#7db9d8"
+    },
+    {
+      "base": "gtceu:material_sets/dull/frame_gt",
+      "tint": "#687ece"
+    },
+    {
+      "base": "gtceu:material_sets/dull/frame_gt",
+      "tint": "#d1d1d1"
+    },
+    {
+      "base": "gtceu:material_sets/dull/frame_gt",
+      "tint": "#ed8eea"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_casing_heatproof",
+      "overlay": "gtceu:overlay/machine/overlay_muffler"
+    },
+    {
+      "base": "gtceu:casings/gcym/high_temperature_smelting_casing",
+      "overlay": "gtceu:overlay/machine/overlay_maintenance"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_casing_heatproof",
+      "overlay": "gtceu:multiblock/electric_blast_furnace/overlay_front"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_coke_bricks",
+      "overlay": "gtceu:multiblock/coke_oven/overlay_front"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_primitive_bricks",
+      "overlay": "gtceu:multiblock/primitive_blast_furnace/overlay_front"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_casing_heatproof",
+      "overlay": "gtceu:multiblock/multi_furnace/overlay_front"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_casing_frost_proof",
+      "overlay": "gtceu:multiblock/vacuum_freezer/overlay_front"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_casing_solid_steel",
+      "overlay": "gtceu:multiblock/implosion_compressor/overlay_front"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_casing_solid_steel",
+      "overlay": "gtceu:multiblock/distillation_tower/overlay_front"
+    },
+    {
+      "base": "gtceu:casings/gcym/nonconducting_casing",
+      "overlay": "gtceu:multiblock/distillation_tower/overlay_front"
+    },
+    {
+      "base": "gtceu:casings/gcym/atomic_casing",
+      "overlay": "gtceu:machines/fermenter/overlay_side"
+    },
+    {
+      "base": "gtceu:casings/gcym/atomic_casing",
+      "overlay": "gtceu:machines/fermenter/overlay_top"
+    },
+    {
+      "base": "gtceu:casings/gcym/atomic_casing",
+      "overlay": "gtceu:machines/fermenter/overlay_front"
+    },
+    {
+      "base": "gtceu:casings/gcym/high_temperature_smelting_casing",
+      "overlay": "gtceu:machines/fluid_heater/overlay_side"
+    },
+    {
+      "base": "gtceu:casings/gcym/high_temperature_smelting_casing",
+      "overlay": "gtceu:machines/fluid_heater/overlay_top"
+    },
+    {
+      "base": "gtceu:casings/gcym/high_temperature_smelting_casing",
+      "overlay": "gtceu:machines/fluid_heater/overlay_front"
+    },
+    {
+      "base": "gtceu:casings/gcym/atomic_casing",
+      "overlay": "gtceu:machines/electromagnetic_separator/overlay_top"
+    },
+    {
+      "base": "gtceu:casings/gcym/atomic_casing",
+      "overlay": "gtceu:machines/electromagnetic_separator/overlay_front"
+    },
+    {
+      "base": "tfg:casings/machine_casing_iron_desh",
+      "overlay": "gtceu:multiblock/hpca/overlay_front"
+    },
+    {
+      "base": "gtceu:casings/solid/machine_casing_solid_steel",
+      "overlay": "gtceu:overlay/machine/overlay_muffler"
+    }
+  ],
+  "blocks": {
+    "gtceu:heatproof_machine_casing": {
+      "faces": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "gtceu:frostproof_machine_casing": {
+      "faces": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "gtceu:solid_machine_casing": {
+      "faces": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "gtceu:coke_oven_bricks": {
+      "faces": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "gtceu:firebricks": {
+      "faces": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "name": "Огнеупорные кирпичи GregTech"
+    },
+    "gtceu:engine_intake_casing": {
+      "faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "gtceu:titanium_firebox_casing": {
+      "faces": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "gtceu:titanium_pipe_casing": {
+      "faces": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "gtceu:atomic_casing": {
+      "faces": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "gtceu:high_temperature_smelting_casing": {
+      "faces": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    "gtceu:secure_maceration_casing": {
+      "faces": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "gtceu:nonconducting_casing": {
+      "faces": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ]
+    },
+    "gtceu:steam_machine_casing": {
+      "faces": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "gtceu:laminated_glass": {
+      "faces": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "seeThrough": true
+    },
+    "gtceu:cupronickel_coil_block": {
+      "faces": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ]
+    },
+    "gtceu:light_concrete": {
+      "faces": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ]
+    },
+    "tfg:spice": {
+      "faces": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    "tfg:reflector": {
+      "faces": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ]
+    },
+    "tfg:casings/machine_casing_iron_desh": {
+      "faces": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ]
+    },
+    "tfg:casings/machine_casing_vacuum_engine_intake": {
+      "faces": [
+        19,
+        19,
+        19,
+        19,
+        19,
+        19
+      ]
+    },
+    "tfg:casings/machine_casing_blue_solar_panel": {
+      "faces": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "tfg:casings/machine_casing_green_solar_panel": {
+      "faces": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+      ]
+    },
+    "tfg:casings/machine_casing_red_solar_panel": {
+      "faces": [
+        22,
+        22,
+        22,
+        22,
+        22,
+        22
+      ]
+    },
+    "ad_astra:iron_plateblock": {
+      "faces": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23
+      ]
+    },
+    "ae2:quartz_glass": {
+      "faces": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "seeThrough": true
+    },
+    "create:metal_girder": {
+      "faces": [
+        25,
+        25,
+        26,
+        26,
+        25,
+        25
+      ],
+      "inset": 0.25,
+      "seeThrough": true
+    },
+    "gtceu:stainless_steel_frame": {
+      "faces": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27
+      ],
+      "seeThrough": true
+    },
+    "gtceu:steel_frame": {
+      "faces": [
+        28,
+        28,
+        28,
+        28,
+        28,
+        28
+      ],
+      "seeThrough": true
+    },
+    "gtceu:aluminium_frame": {
+      "faces": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "seeThrough": true
+    },
+    "gtceu:tungsten_steel_frame": {
+      "faces": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "seeThrough": true
+    },
+    "gtceu:rhodium_plated_palladium_frame": {
+      "faces": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "seeThrough": true
+    },
+    "gtceu:titanium_frame": {
+      "faces": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "seeThrough": true
+    },
+    "gtceu:lv_muffler_hatch": {
+      "faces": [
+        0,
+        0,
+        33,
+        0,
+        0,
+        0
+      ]
+    },
+    "gtceu:maintenance_hatch": {
+      "faces": [
+        9,
+        9,
+        9,
+        9,
+        34,
+        9
+      ]
+    },
+    "gtceu:electric_blast_furnace": {
+      "faces": [
+        0,
+        0,
+        0,
+        0,
+        35,
+        0
+      ]
+    },
+    "gtceu:coke_oven": {
+      "faces": [
+        3,
+        3,
+        3,
+        3,
+        36,
+        3
+      ]
+    },
+    "gtceu:primitive_blast_furnace": {
+      "faces": [
+        4,
+        4,
+        4,
+        4,
+        37,
+        4
+      ]
+    },
+    "gtceu:multi_smelter": {
+      "faces": [
+        0,
+        0,
+        0,
+        0,
+        38,
+        0
+      ]
+    },
+    "gtceu:vacuum_freezer": {
+      "faces": [
+        1,
+        1,
+        1,
+        1,
+        39,
+        1
+      ]
+    },
+    "gtceu:implosion_compressor": {
+      "faces": [
+        2,
+        2,
+        2,
+        2,
+        40,
+        2
+      ]
+    },
+    "gtceu:coal_liquefaction_tower": {
+      "faces": [
+        2,
+        2,
+        2,
+        2,
+        41,
+        2
+      ]
+    },
+    "gtceu:moon_dust_harvester": {
+      "faces": [
+        11,
+        11,
+        11,
+        11,
+        42,
+        11
+      ]
+    },
+    "gtceu:ostrum_harvester": {
+      "faces": [
+        11,
+        11,
+        11,
+        11,
+        42,
+        11
+      ]
+    },
+    "gtceu:nuclear_fuel_factory": {
+      "faces": [
+        43,
+        43,
+        44,
+        8,
+        45,
+        8
+      ]
+    },
+    "gtceu:heat_exchanger": {
+      "faces": [
+        46,
+        46,
+        47,
+        9,
+        48,
+        9
+      ]
+    },
+    "gtceu:fission_reactor": {
+      "faces": [
+        8,
+        8,
+        49,
+        8,
+        50,
+        8
+      ]
+    },
+    "gtceu:large_solar_panel": {
+      "faces": [
+        18,
+        18,
+        18,
+        18,
+        51,
+        18
+      ]
+    },
+    "gtceu:large_solar_panel_tier2": {
+      "faces": [
+        18,
+        18,
+        18,
+        18,
+        51,
+        18
+      ]
+    },
+    "gtceu:large_solar_panel_tier3": {
+      "faces": [
+        18,
+        18,
+        18,
+        18,
+        51,
+        18
+      ]
+    }
+  },
+  "variants": {
+    "coal_liquefaction_tower": {
+      "gtceu:lv_muffler_hatch": [
+        2,
+        2,
+        52,
+        2,
+        2,
+        2
+      ]
+    },
+    "multi_smelter": {
+      "gtceu:lv_muffler_hatch": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        33
+      ]
+    }
+  },
+  "structures": {
+    "electric_blast_furnace": {
+      "S": {
+        "id": "gtceu:electric_blast_furnace"
+      },
+      "X": {
+        "id": "gtceu:heatproof_machine_casing"
+      },
+      "M": {
+        "id": "gtceu:lv_muffler_hatch",
+        "example": true
+      },
+      "C": {
+        "id": "gtceu:cupronickel_coil_block",
+        "example": true
+      }
+    },
+    "coke_oven": {
+      "X": {
+        "id": "gtceu:coke_oven_bricks"
+      },
+      "Y": {
+        "id": "gtceu:coke_oven"
+      }
+    },
+    "primitive_blast_furnace": {
+      "X": {
+        "id": "gtceu:firebricks"
+      },
+      "Y": {
+        "id": "gtceu:primitive_blast_furnace"
+      }
+    },
+    "multi_smelter": {
+      "S": {
+        "id": "gtceu:multi_smelter"
+      },
+      "X": {
+        "id": "gtceu:heatproof_machine_casing"
+      },
+      "M": {
+        "id": "gtceu:lv_muffler_hatch",
+        "example": true
+      },
+      "C": {
+        "id": "gtceu:cupronickel_coil_block",
+        "example": true
+      }
+    },
+    "vacuum_freezer": {
+      "S": {
+        "id": "gtceu:vacuum_freezer"
+      },
+      "X": {
+        "id": "gtceu:frostproof_machine_casing"
+      }
+    },
+    "implosion_compressor": {
+      "S": {
+        "id": "gtceu:implosion_compressor"
+      },
+      "X": {
+        "id": "gtceu:solid_machine_casing"
+      }
+    },
+    "coal_liquefaction_tower": {
+      "X": {
+        "id": "gtceu:coal_liquefaction_tower"
+      },
+      "B": {
+        "id": "gtceu:solid_machine_casing"
+      },
+      "C": {
+        "id": "gtceu:solid_machine_casing"
+      },
+      "D": {
+        "id": "create:metal_girder"
+      },
+      "E": {
+        "id": "gtceu:steam_machine_casing"
+      },
+      "Y": {
+        "id": "gtceu:cupronickel_coil_block",
+        "example": true
+      },
+      "M": {
+        "id": "gtceu:lv_muffler_hatch",
+        "example": true
+      }
+    },
+    "moon_dust_harvester": {
+      "X": {
+        "id": "gtceu:moon_dust_harvester"
+      },
+      "A": {
+        "id": "tfg:casings/machine_casing_iron_desh"
+      },
+      "B": {
+        "id": "gtceu:nonconducting_casing"
+      },
+      "C": {
+        "id": "gtceu:nonconducting_casing"
+      },
+      "D": {
+        "id": "tfg:casings/machine_casing_vacuum_engine_intake"
+      },
+      "F": {
+        "id": "gtceu:cupronickel_coil_block",
+        "example": true
+      }
+    },
+    "ostrum_harvester": {
+      "X": {
+        "id": "gtceu:ostrum_harvester"
+      },
+      "A": {
+        "id": "gtceu:secure_maceration_casing"
+      },
+      "B": {
+        "id": "gtceu:nonconducting_casing"
+      },
+      "C": {
+        "id": "gtceu:nonconducting_casing"
+      },
+      "D": {
+        "id": "tfg:casings/machine_casing_vacuum_engine_intake"
+      },
+      "F": {
+        "id": "gtceu:cupronickel_coil_block",
+        "example": true
+      },
+      "G": {
+        "id": "tfg:spice"
+      }
+    },
+    "nuclear_fuel_factory": {
+      "X": {
+        "id": "gtceu:nuclear_fuel_factory"
+      },
+      "R": {
+        "id": "gtceu:atomic_casing"
+      },
+      "I": {
+        "id": "gtceu:stainless_steel_frame"
+      },
+      "P": {
+        "id": "gtceu:laminated_glass"
+      },
+      "S": {
+        "id": "gtceu:engine_intake_casing"
+      },
+      "K": {
+        "id": "gtceu:high_temperature_smelting_casing"
+      },
+      "C": {
+        "id": "gtceu:cupronickel_coil_block",
+        "example": true
+      },
+      "L": {
+        "id": "gtceu:atomic_casing"
+      }
+    },
+    "heat_exchanger": {
+      "X": {
+        "id": "gtceu:heat_exchanger"
+      },
+      "A": {
+        "id": "gtceu:atomic_casing"
+      },
+      "B": {
+        "id": "gtceu:high_temperature_smelting_casing"
+      },
+      "C": {
+        "id": "gtceu:laminated_glass"
+      },
+      "D": {
+        "id": "gtceu:titanium_firebox_casing"
+      },
+      "E": {
+        "id": "gtceu:titanium_pipe_casing"
+      },
+      "F": {
+        "id": "gtceu:engine_intake_casing"
+      },
+      "L": {
+        "id": "gtceu:high_temperature_smelting_casing"
+      },
+      "M": {
+        "id": "gtceu:high_temperature_smelting_casing"
+      },
+      "Z": {
+        "id": "gtceu:high_temperature_smelting_casing"
+      }
+    },
+    "fission_reactor": {
+      "X": {
+        "id": "gtceu:fission_reactor"
+      },
+      "A": {
+        "id": "gtceu:high_temperature_smelting_casing"
+      },
+      "B": {
+        "id": "gtceu:atomic_casing"
+      },
+      "C": {
+        "id": "gtceu:laminated_glass"
+      },
+      "D": {
+        "id": "gtceu:titanium_firebox_casing"
+      },
+      "E": {
+        "id": "gtceu:titanium_frame"
+      },
+      "L": {
+        "id": "gtceu:atomic_casing"
+      }
+    },
+    "large_solar_panel": {
+      "H": {
+        "id": "gtceu:large_solar_panel"
+      },
+      "B": {
+        "id": "gtceu:stainless_steel_frame"
+      },
+      "S": {
+        "id": "gtceu:steel_frame"
+      },
+      "C": {
+        "id": "tfg:casings/machine_casing_blue_solar_panel"
+      },
+      "E": {
+        "id": "ad_astra:iron_plateblock"
+      },
+      "F": {
+        "id": "tfg:casings/machine_casing_iron_desh"
+      },
+      "G": {
+        "id": "ae2:quartz_glass"
+      },
+      "I": {
+        "id": "tfg:casings/machine_casing_iron_desh"
+      },
+      "K": {
+        "id": "tfg:reflector"
+      }
+    },
+    "large_solar_panel_tier2": {
+      "A": {
+        "id": "gtceu:light_concrete",
+        "example": true
+      },
+      "B": {
+        "id": "gtceu:tungsten_steel_frame"
+      },
+      "S": {
+        "id": "gtceu:aluminium_frame"
+      },
+      "C": {
+        "id": "tfg:casings/machine_casing_green_solar_panel"
+      },
+      "D": {
+        "id": "ad_astra:iron_plateblock"
+      },
+      "E": {
+        "id": "ae2:quartz_glass"
+      },
+      "F": {
+        "id": "tfg:casings/machine_casing_iron_desh"
+      },
+      "G": {
+        "id": "tfg:reflector"
+      },
+      "H": {
+        "id": "gtceu:large_solar_panel_tier2"
+      },
+      "I": {
+        "id": "tfg:casings/machine_casing_iron_desh"
+      }
+    },
+    "large_solar_panel_tier3": {
+      "A": {
+        "id": "gtceu:light_concrete",
+        "example": true
+      },
+      "B": {
+        "id": "gtceu:rhodium_plated_palladium_frame"
+      },
+      "S": {
+        "id": "gtceu:stainless_steel_frame"
+      },
+      "C": {
+        "id": "tfg:casings/machine_casing_red_solar_panel"
+      },
+      "D": {
+        "id": "ad_astra:iron_plateblock"
+      },
+      "E": {
+        "id": "ae2:quartz_glass"
+      },
+      "F": {
+        "id": "tfg:casings/machine_casing_iron_desh"
+      },
+      "G": {
+        "id": "tfg:reflector"
+      },
+      "H": {
+        "id": "gtceu:large_solar_panel_tier3"
+      },
+      "I": {
+        "id": "tfg:casings/machine_casing_iron_desh"
+      }
+    }
+  },
+  "atlas": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABwCAYAAADWrHjSAAA9JElEQVR42t29eXQb15kn+isQJLYqgCS4AKSohaJoa7E22rJlSrItyy0v8rRj2Ynd40x8JmPpZNyT9CSTeeNM91juk6Rn0qen45nO87O6J+1ux0u37XYWRXbiLbZE2ZZFk6IoSuImUlwAYgeqUABIAvX+KNyLW4UCSIrO80vuOTio5X6oQn3777t1L/e/3vx7BQs0KRYDX12t2QcAKR7Fvj2PLUQOX1SEt0bQ7ANAIC5D/vj1wu8mJfAOHlJSAgDwDr74XpISJEmCLMvw+fy4Z0UlnE47PS9nZun2fGYeAMqet65u1vy+/jxLa3R+OOhFreAGAAxPX0Jb0zVlnwXbZ3j6EmqFus+V3kwYKsWjmo6JRGHf6azB9MQonM4alTEu9XtwoA/79gBnx2ZU5iQilIZ31gIAGlx2yvRAXNZco/+T99AKYPTyKERRZbog8LDbCw+dCIQkqedlWYYoqvuiKMJsaUAiUfjdVCYDSU4DAJJyBm2tTZgJRmGzWBCMxulxh92CpJzBSm89FRRDeksTxESyJH2texO+cuBRJEUZvYN96Oy4SfMfk6L2P5M+SVHG0WPPoFZw4ysHHsWFwSE8cMsX4RDsJWkBIB5PomlFPS4MDiEihin91V7fvBjmJxLRIuYTGqLNhPmE8SzzibazjT1nxHye58syn22pTAY2i6WIeUk5q+nD262FB8OcXw690w1MTwYRl1WrOD0ZxFu9v8Tw9CXNPbY1XYMd7Z20D+kPABcGhzA8fQmnB7vQ5r3WUHMjYkj9lkLYIXdqfl9/fSoszDXYxvY389XVkOJRJBJRtF+3HYPnPoUYi0GorqZMJ9+eVWsweO5TKhQA4K0RMDoxCQDo3LweXX0XwDtrDZm/ZXUjuvouoLVlBT0mJSX4fD4AwNBwktF8B6RkErzDYeAG1OOCIMDnDxcxizSHvWJZ5wEseH54+hJl2unBLrzZ/TMMjl/IC6uqHN/72l9j2HcRL/7mx6gV6hARQ/Q7IobwwC1fpMwn5lzfyPGIWIfh6UvY27EXp1/qQkQM0eu/2f2zfN86DY1KF6aCtKO9k17fTDTe6azB4LlP4Z+cgGdFi+FNkPNYoQrFaGJAY/K7+i5g7NJZ7N13j6Hmk/PESkRDfiAegNfrhSRJkJJJtK/fDEmSUFVVhTmfD6vb1mFyUhWwaDSKji3rqRXw+f3wdq5Zks/Xn48xArYYn68/PxZoxdb2zbjim0JEDKH3QjdEUdRYqa3tmwEAr77zIrau78DeA1/DFd8U9d8OwY5avg7/+Ku/w2LagZvvo4yuFdz0+rVCHT4+fxKyLOcteSJvWdX4y26346ZNu7G3Yy/tb5ZiMarRYixGmU+0nph9KZ53AyuKAzxWCEoxHwBaW1ZoXAQANDQ0wG63o7GxAT6/H1VVVaiqqir606lUivZnm5hIlvT5xHQDgCSnNefJsaoV3pI+35A+f54cq7C1wiHYcfr9LtzZ8Yf4Lw//GW557EZ6f2dePoeu7o/wjb98DDzPY3D8Al59/5+pO9A8i7p6vPQvPwEAPHz/IyW3iYZTSybYAR+om0wkEhoBlCQJPM+D47ii/tQCiLGYxu/rmc/GBux5o4CvlM9nj9GYwcHTG2Tb7Ows0uk0ZmdnKfNJ/xFxtPA7ZXw2Oac/L8lp8HYreLsVkWXSp5SCK2CZDgDXP3SdxhRLkgRBEDA8fQl3bL1HZ+LrUCvU0Rio3DYJBtnmsldrrlPkNiUJTqdT0x8AzNMToxgdUE253SkgKYnwYwJyoqDZYlwVDsFVDTEeg+Cqpv1HJybR0/UrAEBNnYfSREP+QlApqabIyTuRkBJw8s5C/1yMBnws84kZI81msyGdTtMUsbGxAUPDwwiE5Kvy+YRutrZmST5fT+9lvOXf//RZSJKEp7/9t6gV3BrtLwS8YtFvGkX7V9uI2S91Th9jmNuv247267YX5f0ANLm/ETYgxaPo3LwenZvXG7oFNvc3wgYIDsDm/nrmV1VVwWazAQCsVitlPmkb13k/Vxwgki5mIGH409/+Wwz7LhZZhHKNTYFLbX+WAmQGAP/45ZImnk0RWVchVFfDPzmBfXu0wI6+GZl94jYIDkBSPd7hoP6fNfvkAaRSKY3L4B0OmC1mjU/XPJi8z2dxAta8ExyA9elF9JYmDU6gp3cyCiUIAjW/Z14+hwuDQ/jff/lX2NHeiYgYxvt/+zF6B/totL6c5nJps6O4HENEDGvuQd9YF0AFgGi7nvms79djAyRF9GOiJPNL+Xw9VqD3WXqfbyT9epcBgAZtbMDG5vn6eEH9zi6bnghAW9M1GBy/AJ7n6f8hqdeX/9v9GotghNaRlJBYv3LbBBMo1dh7YI+Re2ItBsUBAFAcwOk0Zj57nsUBCBJolOezzCc4ARswEhRQf8PE51PTm38A+v6fNw5A2o52FZyRZRm//Ot3inw/z/P47z/5b9i6vgP/5eE/wxXfVLG1DAWx8/rdC26jvTgIJMJBlEUQBBpvEM0nrpQFiQxxAOeGmqIfF2OxsjiAUZ6v13w9ThAN+dGxprWoFtC60qOtBaxdqeljt9shCOo5r8f2ueIAb/deQu9gH43Qt67vQO9gH4Z9F6nWCYIAu92O9lXrUSvU0f5Emwkz/83+f1cSCGIBnYgYgsvloPTk9wDgpk27i0AgPRDEXp/iALxL/RAXQISCaDox+3rhYHEAfZ5vZPZZnIC0s319VKN5nocg8BQeJgGfPk202+3w+f0Q6xvK5vlGMQGLE4hZlM3zjWICFidoa9pEsXUC+rz6/j9jePoSdu+4VQMFP3DLFzVY/OnBLtQKbjStqEdcvqYIPjaCggHg3lsP4MLgEAWC9Nenub5BoKi/vtkI39cz3zD3d9Us2eeXwgmWwny2LsA7HIY4AJunG/l0SU7TPhJnWha9Hlu/4pvCjvZO7GjvpLk2acTsl6oF7O3YW5zfM8FePJ6Ey+Wg/Y2wfepafCi6PlsvINvcH//lf1AIDkDyfZLzU21zatM5ghHYnQK23PzvKQ5A8n2S85PG4gMsRlBT50GDOImTJ7soxr/UWsDqVEjj00mVrpTP15/X4wANdfayPl9/PlmxkoIzBOMvb8JDmv4suPN50HNrV25SLBW2q0pFMtkUNmxZU/J8PB6Hy+Uqe/7M8DxsQnF6kpZE42syQmJxOOCumKBYdyAQKIKKiwItpk8gEMCxp+4rBLvpCJzWWiTSqvVyWmuLwZR0BLFUBhk5iSuhON4f02rZqlVryl5/PJ9yk7Zn584lj4dgj7uECjjyFtJmsyOVKljWZN5aOngeNpud/nYqJSMpSXDwvOoChMpqOKvUP1LFqWbNYrYa/gFxTrUS6fkUpuUxGqln8qkSi92LogiXy4V4PI5UKkWjUEvefwYCAczKVuz4wpe0zM8/gPiMD42t64qFIykhPuNDYHQYglnA/v37kUwmcfLkSbS1tcHj0VocEg0n88JD+r/xxhtqFXJqGFFZDfZq7BFY7MTqFAQillL/X0ZWfyMqzyIuyQCq8atfvcupv7tXOXr0/3DlBGD//r0K27/r1Cm1eMRYOyLQ7HG9dST9Hjx4F2UuaaFggDK+wA+ZCofNZkd9XQOkpKQKQJXJgkDKB2kuhlLWIJNNwVJhQyabAl9ZDWdlQfKNmE+ZlU4bMl9Pc+VcDyzMn7A6eMRn/GhsXYf4jI8KBbUeMwWoeWRkRJMujo6OloVI2f6EmSrzqyjzq22Wssw3agtpv1EfURSx2+QDBABIYOuOdvinwvBPhQETsPV2sq/eP3v+hKgyMxQMIBQMUIbX1TdohCGVT6Ftdjvq6hs0wmCmpiXP/EqTBVYDIRAqq5HOpmhffR/CZD2IY7VaNcwnjNf30zMfAKz5P6RnvuoKJGpFiFlvamrSgEayLKO+vh7JZJIel2UZfr+fCkkiHcFkIAwXb8dkQE2Vkuk0HFYrkuk0muoKbkDV+MJ5VqsJYw8d+uqCQ+wOHfqqQlyBlEwCAuBpdmPbjnXgmTRzoX1MqJrNugCi7QBQX9cA3sEjGApQk59KyZp+VAAI8+dyGVgrbKgyWbTVuVwGc7kMKnXHSzHfZrMVFT5Y5pPzFl2Q52r0IlPC/7savYjP+IrKyVu2bMHIyAjsdjscDgc19XoEUZZl2O12JBIJ3HHHHTh58iRiqQyuW+1VNduuCqoopxANWWADEA0BUkrB3s66IgsgyimscqwBMfuHDn2VuoBpcVppEpo4I+aTPvv371VY5jaubsHM2AQAYPe+LXDUug33/VNheJrdkC76qa8nmk38fl19A4KhAL0uaxXYfiaNtlbYIFRWo8pkQTgzg3BmBom5GBJzMVSZLBAqqw2tgxHzWRdgYWBWveZrru/gcaWvxzAeAEDPEe1XFEXjM1k/z6KHekiZxcRX1nhhsTtgsTtwbYsH17Z4qKavaapDY61A+zW6a2GxO+Cpq0GNvYr2KxpyVYL5pdrWHe3gnXbMjE3ANxXBuvUrKLON9rftWAf/VBi8w0E1m2j86tWtVNOTkkS1PRQMYGJ8DBPjY5SGBoFsI8yvNFnQYFM1I5DyITEXg7OyGrO5gu9Oz6eKmMoy30jzS/UhZr+xtY0yPq2Dh12NHsp8i4NXrUG1ttDBWgB9IxbAqLE+H1C1PhDTllbZWKBUHPDxwMdLYj7vcKj+Pt8WYv669eqIHJXGS5kfCgY05p0EgaFgAKtXt2qOEWGhQaBhvptnfhVnxQr7GlyWLmoCQiEfBMZiMUxPT2sCPLaUG4vFEA6HqRDo+xg1VuutDh5xnd//LFsiHcGZgWG4eDumQ90a3z4TzpToF9H0Y9uNG27klnoPRABYM7+QJWBTvZSsTf1I2semjvV1DRp3QdLBkgJA0kEAmFXSJW/e4/EUpV16HKDc+ZmRbEnmGwV9RPvT0mcjDE5rLe7vVPHzK1Efze9tJgsaqp1wOm0YvjJTsl9UWd71BUEAkj5s27Fu0czvOT2ErTvaceIjkWo0m/KRtJAEf+xxNgZIyXkBmM1lNFpdabJgUr5MrUBiNkYDwSJtTadLmvhAIKCJ/PXuQg0S3ZTpeuYTpuuZTzKEmF8pOcpmqVaAmHcS7efSFlyWQ2izeJDMm/uhqWGaJja6a3FuzAc4li+EW3e00wBwsTFAz+khSMk5qtEEByCazWIBLEBEhIO4AE0QmM6mMJvL0Bw/kPIhkPJBnIvBbWmkfah5NtuKGKvP90vhA3SUDy/A6uBLan6pVBEAZhnTV24oVDlMoJxvl1Ja9dZjBEtt0+J0kb0QRRH+qTB6u84uivnr1q8A77RTt0ECvmAoQFFCm82uHpdlhAKBotRPSkoIhgJaF5CeVwEecS6mIoN5ISBaP5vLQJyLodJkQXo+pREEowCwHDhkhBcYpXoswy0Onp6zOniNVSgV9JU7R46X8u2E+b6ZCKSUsugYoBzzm4QmzggnWE4MwPr+pCRpoGCb3a4JEh08T/sRy6CJAdg8fzaXoUy2VtiQzqYoTlAKByjVjJhvhBOQVI9E+2zET86RLIHF9km1UJ/26bMCu91O+/j9fqRSKY1vX6gWcH/nbtVdrGyiMUDv2OVFAUFHvvVn9BwLBNFYqlmt3/d2nYV/KoxtO9aV3O89PQhPsxv8RBU16cTMs/g/GxcQ5hO8oAgIspptiGcisJptGkg4k01BYvB/veknTNVDvEYaToSknLDoUz22scwnQWBDQwO2bt0Kv98Pv99f9HvBYLDI7JP+5I2k00MDFNgR7H7U2KvyrsAPT10NNft6dxCXfJpaAAvylEMBWSCIBIH+qTB6Tw/SmKDn9BC1DPp9T7ObpoEsM1nAhwgD2WeFhM0WzKTAY6mwGdYB2GPsNhEKI3zfSMP1TCc0iqJgZnRIg+2zjT0XL5VG5Rnv8/ng8Xjg0KGLLBTc09NjmJWozLcxzIch8/V1gXKVvsVUAztvvhnAzRABKKtUHz4EAC7AsUHt05OUgFUAv0Gt5okOHo4NwJ1MxU8f/bPxgd41kAwgJcvgmpvWLiuRaWquRTgc1vh+EvlbLBa43W4NDqAXgpmMV1PiZUu9GqCIFwxLxvbZQSpcC7kifZ9UKoUXn9iDt7vPw8Xbi7D+xdQCekNNV/3sxscuo3XVaqoopcZDsNVB/XiIBw/epTH7rCCQjIAVkFAwoIGNub5vb1TC+WHTvKUCUiYLMZOD11kJKZMtecyXmIPXWYnrnx7Sm7w2AFsBzAH4FcdxGhCBwLek/YdrO5V63oxsDhiJxrG2xlX2oY1E42h3u2j/flexuzESCHZsQjwez4+2ccFZ04g6d3FEHwpHSownCDF1CHVgxedJL8YCqK+v17i7peybx4ISBIuaDfoSc5ptr7MS4zMRVNkErK7nEU7IaKpz4dzwFbirXYapXjabbaioqJjL5XJZk8m0RVGU0xzHlbQy9bwZ33yiEYnxGHo+tOKWhxq1YNFoFFwFByWr/sS5M1bsfsiD+OUo/uKoA6lUCL/85S/xwgsvYNu2bdiwYYOGfmBAO3DV5/Ph9ttvxwsvvIDnnnsOrW3rYbVaUFujZj0tK7QaPTE5rU0h88PV5ufn8WnPOWxY3/650tuqioteS9k3E60Ox+Kosgl4K66+2OiXU/Ckbbij+mMAQDghQ8zkMB2K43hqN+6z9QKJ4qi7oqLCnM1mUxUVFUq+2CQoiiKWEoJsDgj0ziAaUF1EoHemUKcPZFBRwSGbVTT9Zz715/tXAABeeOEFnDhxAleuXMHPfvYznDx5ErOzs0Ww9K5du2jMcOLECXqutqYaz3bvwaabNqD/Z6rAbLppA/o/GgDQxmwXjj/cflxDL964Aas3rMXAgDrWYPWGtRgbGAGaqwvbANbkt81vn9bQP3xpGI3t1Zh5Z1gNeNurMTMYK7n9bJNnycw22jcTk8431uKZsY1oa3Fj87om9A2pkvdW+EZ8oeEMtQjPjG2Ex27DTyNb8WVvn5EFmK+oqCDOTAHQCEAsZ9IvXFT96Utn0sCZNGosDuQUBXUOCypMKtNDyTmYOA7RTBK3x01ocAHRTBKoArZt24YrV66gu7ubmncAWNuqFkF279mDEydO4N1336Vu4Otf/zq+8Y1v0L6bbtqg+V5wO3Jc8z9Wb1ir+V5o+zIjAISx7PeC21IhzSWMJeXwpeybxEwOz4xtxFvZ/fiytw9SOIxTH53D8MQkhicm4ZdV/ypYTJAyWXjshSCLt1QYWQAZQBKADCCdH3RiVRTFMD1qd7uwdYcATy3gqrJjrJnHp27gbL0Jv4CIqY5r0dtSjan1DRhcxaPG4sD+O3naHwA1+4T5a1tb4XK5EAqHEQqHsW3bNuzevVvTx+fzUWFoWdFENTw6Fafb/R8NFG1Hp+LoffN9OIVCitqyoolquBiO0u2xgZGibTEcRf8nl4roiYan4hm6PTMYK9pOxTMY/zSkoSdazTJ3sfsmwWKCx27DcH6Wjy80nMFgoDDNiMduo4HfW/EbwbvdVCikTPHI2bm5OTnP/CSAFID5dDrtygeAhkLgaq1BRQVHby6VSiGXyyGXy6kBUSikCe5ca2qKAr6TJ0/i0UcfxdNPP40Qk5W8+uqr6Onpweuvv04twsmTJ6kw6IOtqYniN3aiU6rQzMeCCwZr4Zni4E0M599TSM4vSJ+YKcZPUvFMPuuZL4lo6kGwxe6bxUwOD7Wcoz5ezOTwvZ1hXJoahmAx5Y8Bz/s24/691+Ff3lVN15e9fRAzuaIbqqysJOafA4DZ2VnOarUq3d3dFR0dHVmjGAAAnO4q1DmAHkmC2+1GKpUCx3FIJBJoaGigfzSnKFByCmoaLPlEI18XmJ2lfv3VV18FADzwwAO0Yqk+7DDt6/V6NSOWy7mA6FQczS3NQIv6JvGq67YiIX5Co/iFXIAYjsLdWAvyrs6q1gaEPvxUQ1/OBaTiGTgbbXDm4+OGtQISooSGhjpkZ8k7FI24fLmAMSx23yxYTCCZwE8jW1XmWvoo88l3W8sKPPfzd1Vm8Xy5TI0VNa6qqgqJRGKuo6Mjx3Gcok8DjQZtsGnd+Pg4TCYTcrkcTCYTGoVKcCbOONJXFLz++uuU6a+++ipeeOEFeoy4hxHdoNGJyWn0dw9ogr3mlmZMTUxhPhbEquu2YvxcL2X++LleYIeWXhzQBnvuxlqEZyKQkvNY1dqA8dEAZf74aEBTRJyYnMbMYEwT7DkbbUjMpJCW5tGwVkBgRKTMD4yIQLuLmnF2RJR+hNRC+2bC5Od9m9HWsgKb1zXh+XeB+2p7MZsSIUKA11mJn45NUiKi/SRl1FulvI/lvF4vZmZmuMbGxvmnnnpKybsAjQRUmNRUj2zv27uPav65c+ewevVqzQ1nP7kIJVdeiAjDSbSvtwgkBmAba97nY0GgpdnQ5AMAIsWvcLHmXUrOw13C5ANAMjVfVEVmzXtamoez0djkA8BsKrvo4tdC+2aS35M44NML+ZE/tcBg3cOQwmFsT/2aEjy+TtUer7MSvsSc4f0BgNfrpaYGAJ588kmUSgO5Cg7RQAZBqQIRnw9jY2PYtGkTndPm448/xurVq8FxHFgQ18Rxmqh/ZHSUmvVXX30V77zzDkKhEN555x34/X78+Z//OXp6ejQWgAArq67bamjqSdNs3/IlOIWXtPStDYamHgbbGzY2YXZkVEPfsFYwNPUU9GG2V2yq1gSBADAzM6Nh7mL2AcAcTsh43rcZX/Z+DL6hgPoJFhMNDN1eF77WeF6DFxAh+CxbTlEgCAJ27tyJ4eFhaq527NgBk8kERVEQGpihFoOgeSTPn52dRZ3bTX09qRE888wztP+JEyc0k1BwZvVBjp/rNTb17HbkElbd8iWMv/9PwIMqgkcYOD4aMDT17HYyNY8NG5swcH4abdDSB0ZEY1PPbM+mslixqRqT/TFgVzPq3LWQEmHMzMxoIvvF7suyrLqAtpYVeH5CNe0ktRMzOWa/gmr78dRuIKW6iM+qKVkFFRUc4rMyHIpCMW8SL3AcB0VRIEkSGQNKgSBiAXbt2oV3330XI6OjePrpp4t8f53bjeeeew4AsHfvXppBpOeASDS2gKnfSreNsoRS9MnUfNG2UZZQip419WTbKEu42jQQ+RwdwxOTuH/vDur7iWaLmRzcTjssVZUAJLweuB5tLW5I4TAEiwm8pQJvvvmmEo1G8f3vfx/f+c53MDQ0hGg0iqGhIVx//fU4cuQItxC2f+6MlWYDVe/3AwC22M0AKlHRrbqkoDSPWgDRWRm9p9XO0UxS48/Ja2g9PT04ceIE6txu6hpY/J+4KNYCEBPPmnpz6y7KdLJdOP6B5n8QE8+a+sY6K2U62abHtS8nURPPmnpnvYUynWyzx4lPr6uru+p9s9dZiS9b+vCjn0vYvv5aeCvOY3wmAne1Cz+NbIUnbQPvVtFBPjuNTy9chJPnIVpVJrz33nu0Ctjb24tsNotoNLpo7V9b48KuL6q1AADYttMBJavA1VpjWBPo+TCLWx5aicR4DG+eqwAycdx+++2asQAvvvhiWSj4iSeewAsvvKCBYsff6dWYenPrLsyPnqQML9rugJaecQHJ1Dwa66yYCaUpw/XbbFxeW1ONQLdfY+qd9RYkghnK8KLta7T5vCzLSCaTS96nUPDj60bxowvAML8RX1t9nkb7z/s2A/IkZfxD9T1Y1VgLKaNmALfddhtGRkZgsViwcuVK+sIlAJw5c2ZRQkBqARUmIDAsIptVELwswenWThjJ1gsS4VmQ91pILeDrX/86fD4fduzYQYNQfdTv9Xppf9YEP377BQAXkNhB6uvH4ewggdYHDMPVbdZsR6IxePsHMds/CIcowZFPddpIoDaCAsPz23r61zvU6V4T7YX6vvMaJtBjpxW6RkvPMnWp39wnX29T2LIviQH0pWCS8rH9pEwWh97Vjiy/5x51BpChoSHU1dXhueeeK+sCHlmzVamxOKhJJ3UANtInAaKJ4xBJJ1FrLfTvdxVKvaVeR9ePAWBRRGdNo6bEqi/VFmKI0iXbz5N+ueVgbm/nNiUuJiFKMhRFodE2C74QSJYEZBzHgXfYwNutMDvqtQFG/kE7dQMzEvkHL+e/SUoyN6v+dnV+TkG7jo78jp4+lp+a5l/94QOor2+8quDz0qUB+P1jZecwKNempqYgNq6Ho7ruquhDV4YxH7TD7nBfFX00OIo/6KyB23119KOjozAnJBlO3s5xHId4QoKiKFAUBdlsFhUVFUWMZ/clOa04KnN59EcLMBBGEYaWYvxyW319I+655z709najvt54cohgfow8OR8MBrB1aweCwRmkUlHccMMNGGUwBH3TB5DxeBytra2Ix+PIVdfh2s598A31w+4yZoQcV9NScl6Oh+FdtwndsRCysoA1196G4PQAbA7joeappGopyPlUMoL6pg2Qk2G43W7s3bsXAwMDqK01po9EVHpyPhKJYMOGDQiHwzCLkgzebqVaz3EcstksKe1SphPBIPu5XA5SMoXqetU17L75ZgDAp2fPGloCIgCk34lTpzSW49y5i4tiuDs/pUtTc0Hre3u7MTU1gampCQSDMzh48I80bsfpVJPH1157UTGyFqOjowiHwwiHw4jH4+js7OSM0qyuri7FSEh8Q/2IB/yIB/xIxkLYdNsBzmg4W/97xxQjaxGcHoCUmIGUmIGcDGPdprs09FVWlX6o/w3FyFoMDAzQQbHhcBh33303ZwT9Hj9+XNFbC7OiKJDkNLr7BilzSd5NGG/kDkwmE9ataaaafOz4r4sYY9RIP5qLOj4LK9CA3t4zePTRw5iamijZj5x/663jaG5u0YBJo6Oj2Ldvn2Z8o76R8z09PRqza3e5MT3Yj457HkI84CtJT84Pf/I+XA0FTNPmqEXAN4CNHQ9AivtL0pPz48MnwTsLz7m2thbnz5/Hgw8+aDgymjRy/sSJE7RAps4TKCYNmW4kDORYLpeDoiiorFL7uaqMC0QJ3Xg9VzWvcQF6n++urSnLbCI4doPBn6oFCKC5uUURRVGjBYlETBkZGSzpJgBQC+B2u5VUKsXpilQKO4bA0FUEfJDjYbgavEpGljgt1i8qkamxkm4CAKS4H6lkBLzLo8xmkhr62bSoxMPjJd0EQT4jkQg8Ho+STGrpRVFUxsfHi9yEiTXxrI8nmk4YrUHu8n0VRcHcbM7Qn8upFDX7/1+0gwf/iHM6q7ne3jPo7e1GIhFTGBOoBIMB9PaegdNZzeldBAB0dnZydrudGx0dxejoKGRZVphsQYnH4xgdHYXdbuf0LgIANt12gLPyAjc92A/fUD/SkkjpLXZekeNhTA/2w8oLnN5FAMC6TXdxVVaBC/gGEJwewGy6QF9lcSipZAQB3wCqrAKndxEAcPfdd3OCIHDnz5/HwMAARLFA73A4lEgkgvPnz0MQBI51ESY984nm66N/fT+yXVllolZAo6k2G+w2G5z5D3MzcDgcJekWatU1As0YSgkCEYLXXntREQRB6e3tRm/vGRgx3kgQiBB0dXUpNptNIftGjDcSBFUIzqP/vWOKxc4rvqF+TA/2w4jxRoIQ8A0g6LuAof43lCqLQwlODyDgG4AR440EgQjB8ePHFYfDoQwMDOD8+fNFsQEAmFht1gd6xNzrG8dxNGBcyAIk8h8WikwmkyXpPitrEAzO4I477sZSmM8KQTwex7Zt27AU5rNCkIyF0HbDLVgK81khkJNhrGrbhaUwnxWCcDiM3bt3oxzzqQtgMwCyT7Sf9fus5hu5hsVYADpyKG8BSp1fbnv00cMgZj8SCS+Zft++fSBmX7qKuQg67nkIxOynErEl02/seADE7Gfk+JLpH3zwQRCzz5bMS1oAwtBcLqfJ+UvFCMQKXK0p/ywtAMnz2YCPaH4kEkZtrRsffPBOSWnVPyBZlqnZJ2sT9Pf3l6QneT4b8BHNTyVisDmrcbnno5L0JM9nAz6i+Rk5DovdhanLp0vSkzyfDfiI5hN09OOPPzakNxOfz4I9JOUjLoEVBFYgCF5QriUWCAQTSwwUCQLoYaJZNrIXBEEZGRnUmP0PPnhHaW5ugSAIRdkBC/CQgM/n82nMfn9/v+J2u2Gz2YqyAxbgIQFfZGpMY/Yv93ykuBo8sNj5ouyABXhIwBcPj2vM/tTl0wrvbESVxVGUHbAADwn4xsfHNWb/448/VvLvTBZlB6ZcLkcBH9b06y2BZuBGvk9FRcX/L7KAYDCA1157UWE1n/X5e/bcrskOXnvtRUVvAbq6uhRW81mfv2nTJk120NXVpegtQP97xxRW81mfv2bbTZrsoP+9Y4reAgz1v6Gwms/6/OY1OzTZwVD/G4reAhw/flxhNZ/1+TfeeKMmOzh+/LiiGQ9QUVGhyfdJBsD6eNYFsEEjMf9XiwSS4yT/J3m+PtKPRcVFWY6pqQnDgO/gwT/iyrkBFgswCvg6Ozu5cm6ggAX4DQO+Tbcd4Mq5AYoFJGYMA751m+7iyrkBFgswCvjuvvtuzsgNmInWE41nmc0ymnUPrFCUQgJLaf9vAwkk6N8//dPzRONLFn8uXRpAba1bgxgS9I+UiDdt2lSy+DM1NQWe5zWIYTygom/n3vkZ0fiSxZ/QlWHYnNWUhjAdAAb7fkk0vmTxJxochcXuojSE6QBw7NgxovEliz+k5kFouI7N7YrJZOLOnL2kifr1sK8+HlAUBduvW6fUNq4yrAYuVM37rKqBX/13j9Ni0FIE5p577sNzzz2LqalhWgxabAuHw7jhhhvw9ttvI9G8jRaDFtviAT+u7dyH7l++jKy/UAxabJMSM1hz7W043/0q7t9XT4tBi21+vx979+7FK6+8Au7WnVsUSU4jISaLgjy9MJDIX1EU8A4bBIcNV2bShia8ZMScH4wQjqijhlpWNC9LAHbtvg21tVdXDo1Ewhge7i9ajWTRjJAkBGxe2PLFpqW2VCKG5PgcLParK0dn5Dhu3GS66nJ2PB6H+d7mR1Av1F/VD1yaGcT9T65b+EHFYpo1CMlKZVI8inPHejSBJTtJQjweh1TizzldDsTjcTTuXnHV11f4OezxReEUCpNXLGndQcc8rKvtYOcuWdK6g1XzqHjozmU8PzP27XlsQXpfVNSs4ciu9GauF+pxz3V3o3fiLOp544ENQUkdsULOB6UQtrZsQVAM0htaaAn66YnRoiXoBwf6lr3eAAB88MbPICdEuqopu/IJTQ+Z44KrGq0bNsA/OYFVFrNmXUH9EvLsGkPBaJweJyuPrPTWa9YVLKJn1hgyol+7zPvftwd44ZWXNauwsKu2ktVaoiG/ZuWWTTfchv5P3lOzgN6Js5iKTWEqNoWgGMTB7Qe19XSbqoWvffqaorcWi2E+WYOIZT5LQ4AMdhyf0+lEY2MjFEWB0+nUTPDMvtUjxWLqw7sYhyA4ASkHiBx2P3o3Tjx3vDC9ik89L4oiRF8cTftb1RXQ8kyzWSxFzNOvJUzWCNKfXw690f0LcLKgDrbcvxOjb/VDQPH9+6IioiE/xrt+AwAYz9M98t1n8ZM/PYxx5rnOjF6iz+5fP/gQ+j/Jp4H1fB16J3rx6M1fwVR0qjS8mj//1oW30Vyt+m6y7mAiEaXrCoqxGPrfHMhf+DJ8Ph/2H7oHnlVritYdJO3nP/95seny+ejNs0yfnp7GU089Ra+fB4DQefPNmPb50NfXhzd+9Aq8Hg/e/c0prKoGOBMHf07BlMihY2shyv+81x1k73+s/2M84y/MqPM1jxXuVRvQ9fzb4B0O3Ll/P6Z9Ppz68EPahzXt3d1qINzR0YGf/OlhzTENTN1RGNKsGdE5FZ1CUAqhuaZZEdNaxCqRiisjwRFDN6Ffd/DyyQkcOnRI0+fo0aPY+dDNBusOmuD1euHz+eik0+SBEA3QzydIBIO8PUStQVKio2U333s9gp9MYlU1cDQ0h1WKgismDo/VW9RJlqqrISdEeD1qACkmkpgJxTEWTiNBTHoMoDMxAHBazLh188qidQd9/jDe6B4tegkTADBZPAGWKIr4vx5Rl4/Xn12lq69IySTuevxBnHjuuOb/kfungsBYT6/Xi4e/8wO89P3/bCh0pG805C8IADH7b114W8lbBcVpc3EAIFh5ZSQ4gt6JXhzcfpA7uP0gRoIjCjHBRKPFWIwy/8iRI2hqasL09DSamppw4MABHHv5GHY+dHPJmyICIAgCBgcH6XHWEhgFSKSxq481r1yD4CeT4EwcVikKxjkOq3JKfkBrAXwQE0lIchqBkIwLERkXI+UXYg6lRvBv77gOM8EoJDmNqhVeJOUMBEGA1+uFIAh46aWXDGldLhfsdjuampogZ2bh84fBt2v9/bgB8krc5smTXZogmQR0NXUezIxeWlIATwLBoirOwe0Hud6JXvROnsVrn76mCFZe6Z04S5lviOfnmd//5kAR8zs6OjA9PY1jx46ho6MDH758qmgNQhbEYJlPtH16epq6gKYm42nZRFHE5s2bsaJFXWX0jR+9AgC4Egfu9trwNY8Vd3psmEhwmodI1gRcDPMB4GJExo/fOgebxaKuOyinqXnXm1uTyQSTyUTfRSxiLBMTiKKIf/yhjO/csBKOl3P4zg0r8Y8/VO/nle8fVa3a5s249tr1xQBRqHgYGFmX8cCBA0UfzT0a1tO3H+SCYhB3rN+HhZg/PTGK0YEBBKenqZayzO/u7qZCQDS696Mu9H7UBbtTQCyvwR0dHdSEtre3075er5f+nt7Uzc7OYnpilK5reOrDD3Hx4gXwDgc233s9RFHEB/+QRu3KRvzjD2W4Vzbg/b9PUsthdwoIhGQk5eyimM8KwfkhH0avRBAIyUWC+PDDDxvWTtg2n5nH6JUIvX9BEPCNv1qNp781pvkGgM4v79P8P/b+RycmDe/xJ396GD6fD0f+zTH4fD4cO/JJ/vuIalFrBNTUeWAqF/AFpRB6J3oRkUu/6tV+3Xbc+aVHcOeXHtEEaSzzu7u7NZp755cewa79B9C+YbPhrJ2sBWB/j8QCRBhWrFiB9uu2Q06IaN27nvp+4gLIQ/3hNy/jT/7nGs1D5aur0b5hMzauK3YtgiAYfti2ZVMLNq7zYmfHWjTUGYNfBGKfny9+z9/ptGPjOi+9f1EUYTLV4T/+9fWQUzY89t31kFM2mkntfvRu3PX4gwCAux5/kN5/5+b1htf+5v9WYfHD/6MDXq8XB47cAK/Xi47DhzWpoJnk9STVYwM+wvxaew0+GPpA2bNuj6EV8OenPyXmuqmpqYj509PTOHDgALq7u9F94l0I1dXwT04UrSnEMpkNCru7u9He3g6fz0d/n+AAANC8cg36cIZ+k996+ltj+JP/uQY//OZlqlmPfXc9xSFWWcxw2CvKuhd9YDo9PY35zDzGpgJY6a2ny8mTVioG0LexqQDIhDK7H70bb/zoFXR+eZ8mZTZaxX3qymU1oxrow749xr8diMt45LvP6iBkNd0mS/lSHICN7PUBHwB8MPSB0lzdDMHKF2UHJAhLJKLY+dDNOPbyMZpmsMw/dOgQjh07hk13bqALUfsxYRgEkm0iQKxb+MUvfqFhFDGFJ547Dq/Hg97XTsDr8eSj5iQe++568A4HHvuu6m8J8zWQ6KodOHSTd0lB1FmfD2bZl8/ps/QeF7t4hZyZpTgAe/+jb/VT4SWxin7hyL5fnEHH7r0LBoEkFWTdJomltvzkp4U0MCiF8NaFt5U71u+DnvkAsGfdHu61T1+j2cFbF97G1patGhyAuAMA+PDlU+jo6KCCcODAARw7dgxf+d4fl8QBjh07prlRQsuafvKQ2SFaRjhAk9db9pvNo33+MLqvzBQ9qLIRdP4h7q1TcQDWcunz7FIBK0EPl3v/3hrBMAgk7cCBAzSL8vl86OjooAF3EQ4AAFOxKcOA7+D2g9wHQx8opbIAFgfYf+ge/OroL+kD7e7uxqY7N9DzehyAvUHW77PBXykmAIXFrEme7HQKZb9ZOq/HjXuRB2vi49QdlAJuAGB9nboI9dpVLYg5HPB63NiyqWVh7F93fmfHWnVCxWXcP4F7e/NIIHk2RPvLNYoDTMVU9O+ful8hGl+y+HNpZhC19hpKQ3AA3qV+iP/a+dDNVNNXYw0NZpwbjF/8eOqpp4o00AjFMoKC7U4BMxcLq5CTTGBy4gqkZJJGzuRbjwMU0jEV+xcTSZoiso3UBgi2n0jIELPadJJg/yXpmdoAAKSWef++qLHlue8//wV++oMnqGUliqR/pmYAtBhEGgF59G3vNbdRK3HPdXfjuVP/YIjvE4ugrwkYgRtAYUwbWdSBFH4CgQBaWloQi8U008A7HA5YLBY6pqB9w2Zs33lLkVvQV9EMgSQD7F6S0+DtVioYhLnsedJH4kzLol/u/ZNo/l8/+FDR8c68n9dXA1nBMV+aGaRVvaW05079AyJyFPEJEaP5wQhsFUtwFW7c7hQ0AR8xXXangPHYVNn1BvTrDrLNYrFQHGKh62vMMnP9wHDAENvX5/dG2H8AMmZ1r7KVo9fXBgKQYV25vPsfnZhET9evcAJAQiqsiuLknUUVQT1wVFPnAfe9I/9VYbH0xaxfL0kSZFmGz+fPr3hx9fT9F0doekUWgS7X2D6BQABOW2PJFc8XHFCRXxPp86TfsGVN2QEbZd9F/AzOmwFg9PIoxPw89ILAa0b1EIaSyFuWZYiiuk8i3+XQC4KA/fv3I5lM4uTJk2hraysCh8h1iMkn/cl0NEJlNZxVqsaQBS8tZuNVvURm/aNpeexzp1/ueAj9cj1LpVfXDBIlbNm8uaSk8A5eszAhGQ5VYJCEgcHL4HkHgADm5+dhNpvzTJNx664d+M3J03Ryw4QoocVbwB5GRkYwMjICQeAxM+PH1NSkht7j8cDv98Mp8Kh2OfHWW2+htbWwHm6VyYJAykcXu7LV5gznCEpFTMhk1eXxyLJ4RvSltNVSYVsU/VKvX26JvXQ6bcg8lmY59GYpKcHn82HL5s3wz/gxMxPQ5tk8T9+OIYwnGikIAgg9zzvQd/YsmgUFFSYOSk7BeAzYsm0LfnPyNGxWC/7wvi+go6MD3/72f6Laf3F4HIFAAGvXtpak9/v9RfSn8sPKK22qr2MfPkERjxw5giNHjtD/0tTUBETUVdH0q6AT+kqTxXCFdKGymi6jV47+aq9PmKRf/sZqtWqYV2pVtqulNwcCgcKIkZkA/vlffkGJt+Vx5p6+C/TYE9/+Bk6e7IIgCPD5/fB6PfB6vRifmkGLi8PfBmexMqeWXw/VVYLjONTV1SEpiYhGozQNIfQNDQ3YsmULRkaGS9K3trbCNz2lob/jjjvotO/ED1eaLPB6qzE9PY1nn30Whw8fLio5T8RihhpO6OdyGVgrbKgyaZfDmc1lNOsqlqK/musbMc9oXcVSq7IZ0edyObS1tUFRFCSTSTgcDkN6c0NDA/XZ+pcgd3XejJmZQJE7EASBWgRCPzbpB8dxlHmrFKVoVu9PzpyBI7/8KjsSVxAE+u7BYumNGtEqo4fP9jFa/JKcI8wPZ1R0kDDcWVlN11YuR3811zdiPmvCy2m+EX0ulzMcSONwOIrozbyDL/n268muU0UW4IH71aCMMJDQm0wmTCQ43OmxgfDtSjSHaqgLPtisFliqLLCWWHK1HP3o6OiC9Gwr9fD1LT2fKloEkzC/0mShi2cHUj4k5mJwVlZrFtA2ol/q9fVMNVr2rtTi3EY+vxTz2efM0ptYbdSPj9++bSu8Hg+2bV5PP1JSgpRMorGxQRMn5HI5vPN8Eu6VDfjx38ioXdmId19IFyQvnUE0EsbElXHMzc1r6MmNl6JvbW0tol9Oy2QXfmeRML+Ks2KFfY1GaxdDv9jrx2IxGjOEw2FMTk7SDzk/OTmJkZGRoj6zs7NF9OXqGV6vt4jezObrgsDjiW9/A3/xl0/jq195mKZ2rAXY1XmzYZbAcRy+9T9W41tflfCffrAG//I3l/GFx1cjp+TgcPBIJpPI5f3RrbuKX30qR09NGM/D7/cbjiH4rBtJ5wBgVkn/1q7j8XhK/h+Sxy/l/EILcmzcuLEYByAAjt1upzV2n89fFAwWGO4Az/MUkyap4es/GsMXHl+Nb31VxP1/vAbf+qqIH/zYeNYwQh9JpKi5Wgq9PkDLZFPURxu1Z599FkePHl0UfaXJgkn5MrUCidkY7fdZXz+dTpc08STPZ9M81tyLolgUHxiNPmJTUXY6AFEU8wIgqQIgyzL+7h9ewqeb18Pn92NdWxskSdJYgDv3/0ERyqcieyn8qz++EQoU/Pe/q4fJZMIPftwAWU5hfn4eDocduVwWDocd737wEf7owfu08GYZ+qmpSTgcdsTjMTgcdkxPT9PpTjUPM5uCzxcxfPiHDx9GU1MT5rMF/6f33yTNc1ZWIzEXQyDlo0Gf29KoWVG9FP3VXp+AXKwbbmxsxOzsrOHkXQ6HQ+PniWDo101mA22W+TQLICiep9FDTX6BiDe0AFIyia58Hk7oTSYTUqk0bDZrYQaxufn8RTlce+0GMoUZ+vp6KT3580ul1y99kp5XAZZUxISmpiaNLzx69CiampqQiphQaVL7pnV+nNCLczEV2ctrM9H62VwG4lwMlSZLWfqrvT7P87j11ls1pfFS35cuXSpaBYy1HEQI2Hcq9MynOEDrmlYNRn/PH9yGdTxPmd/Y2IDGxgZN1M87HPB6Vb9D6K9MB/BR5eO4ae5H+OjfP4br/9cz+PRPZrDjb5rAcSZEY1FEY1FUVlbmb06lvzg8Dp7nYbNZl0Tv9/uRSqUoEEQ0tdJkgVm0ISgWtNVaYcN81oZKU+kUjqUnDGfp09kUxQkWojeLNvjgw5nubnQDONzRgflY6eunUinY7XbNuxELfRvhAPqUb3h4GC0tLYbMJ/Tc9478V+VsXx8Egcfg4JBB8SZZ5P8FQcData042XUKD9x/P8729eHC0BisVotmfmE1hZlFRYWJDpFWFAWpVBq3dN6Ak12nMJs1YdeuXTh16tSS6NesWYOenh5Uwok6qxehtE+TlhFIl424SdplNdvAV1ZDyuPyvw366notYBQLZgzpW6/xIpPJGLoAw/I1WSnc4aDlclI51aeMoijScrpR+khrAZKkar/6YgNPXQFJ1dibYos6NAiUVGyfz1uOpdBHEin4/X60traip6cH27ZtK/JjrLknffQFFkuFzRDHZ4+x24R5vy36VKT4d0rRWywWGsypAl56PAR5NuxAWiPm65FEPfMJjVlKFrB9HzPPLO9wYGh4WDP6hLUKxBIsl/7i8LjGlPX09JTVALZPKpVCtrKSatbVts+Tnox3uNrxEMul5+69915lOfXkqbHI51pPv8vmRD1vRjanrj+0tqb8ZAkj0Tja3S7af8OjB5Y1nuH4r9/j8DvczMt/P9/8udbT63kzvvmEuuZQz4dW3PKQFjcgaw0p+SXoz52xYvdDHsQvR/EXRx3LHs/wu97MhPn6IIQsL55IJMBxnKZgRKpLv616+lLoszl1DaGt2fchrQKUk3MAJECWAU5Wv+fTgCIB6fz2/5FxpvkZABV0PIOe+SpQVZr5vy9NMyycvDhY6g0ZkoIcO3asqKq03Hq6uTqFaljg9ZZH/tQRwSnMijZq0i9ctKrM/6tFWuPb/2/4I+qaQ0J+PAMADA0Xgk1TpV2TR9urOMMY5vdCAFKpFHiex9GjR4sGMRi19vZ2KMwCj0b19HkhonmAZrG2bD2dCNiTTz5JgRNW6NgcmRXQdrcLW3dUQQlqXVi1e7U22AqPFXbm0/DUAq4qFfr2er1qJpRMon39ZgwPDxvOb5DNZtGxZT21Ar4yizP8TgkA8e3l6tiLaaSePi9EikqSggAIYm3JerrX68WTTz5Jr1/qnQDSNygWfsPVWgP40hrmV9etgJ1X3YQsxbRCoBRQNDKeobGxAT6/nzLfcH6DY8cWHLT6O2sB7Hb7sphPlcuA+awQmMVaTfrE4uFLvX56PkVXHEU+cmeZX+dRUcqQf1RrCdISahosAOboeAae52GqtBvOb9Dd3U3nN/j1uyexdlXT740AmEg9eamN1JONtLOc5urRNbYd8fkWvG7JPlxBqwnz673tqPe2o87TSq2BaoJkg8okv+j5DViQ63deADweD7Zv375ogmefVV853rhxI1asWPGZ3sz0VfSpMKmpHlJLqNnr6vts7k/ijnLzG/y+MB8ATOl0Wp2QcRGpzZEjR3D48GFIkgS/30/HDpB6eCFKLxfBFzdScfMdOlT2zdqOjg74dMFZNgdwFZxGq2UphpB/FEHfIIK+QYT8ozQOUH2H+l/JqqQk1VtofgP2BVZ2PMTvTRrY1NRUthjx4osvUk0wGrWazqZgFWthlB0JggCzWFu2nr6YduDAATqwQkOvSEXRPvH9shRDLDRZOJfVWgAi/PYqjvp6Eojq5ze4/947KWL4e4UDLLceramn54VAnwaWq6cD6uQP5dqhQ4dw+PBhdHR0aOiVrKKCPLqULxaaLJkGqgtRV1AUkAhBW1sb1X79/AaVlZVF/X+vsoCrrUfT2IrJ881iLR0Db62oXbCe7vP5aO5dCojq7u6mmggUgKBzZ6wqwlcq79e3OYkCQRvWtBbVAlpXevDrd09q5je4/947aR+73U7HS/ze4ACSJKG7uxs8z+PSJXW6EaNvth6twQDMNsQzEVjNNg2km8mmaOmTrYcbNfIuezkMQB9HrK1xYdcXG4G/l4F9/48aCyiy6ufn08C8DMxKqtkn+3Mytu104c1zKhR8tq+P/i9S0iapXmNjA9a0NGqCRAKV/94AQcutR38W9XRE1FEro5GZheLWvGAV6AO9MzjT/AyCMcDj5pDNKqio4OB0a+fniwYy8EeA9ddaERgW6W/pmb/U8RC/0wKw3HpyZn7uc62nj0Tj+OtXHAAqEM0kUWNxIEeHRs/RSD+nKDBxFYikk6g9VwHARGsByxnP8Lve/l/YXfl0ic+GVgAAAABJRU5ErkJggg=="
+}
