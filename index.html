@@ -49,18 +49,12 @@ button,input,select{font:inherit}
 .small{font-size:12px;color:var(--muted)}
 .resultsToolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 .resultsMeta{color:var(--muted)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);color:#d9e3f1;font-size:13px;cursor:pointer}.chip.active{background:rgba(255,180,92,.14);border-color:rgba(255,180,92,.34);color:#ffe6b4}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-height:840px;overflow:auto;padding-right:3px}
-.itemCard{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:12px;display:grid;grid-template-columns:68px 1fr;gap:12px;cursor:pointer;transition:.16s transform,.16s border-color,.16s background;position:relative}
-.itemCard:hover{transform:translateY(-1px);border-color:rgba(255,212,126,.26);background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.04))}
-.itemCard.selected{border-color:rgba(255,180,92,.5);box-shadow:0 0 0 2px rgba(255,180,92,.16) inset}
-.itemCard .icon{width:68px;height:68px;border-radius:18px;background:#101722;border:1px solid rgba(255,255,255,.1);object-fit:cover;box-shadow:0 10px 18px rgba(0,0,0,.25)}
-.itemCard h4{margin:0 0 4px;font-size:15px;line-height:1.18}.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.meta span{font-size:11px;padding:4px 8px;border-radius:999px;background:#0f1620;border:1px solid rgba(255,255,255,.06);color:#bdd0e6}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);color:#d9e3f1;font-size:13px;cursor:pointer}.chip.active{background:rgba(255,180,92,.14);border-color:rgba(255,180,92,.34);color:#ffe6b4}.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.meta span{font-size:11px;padding:4px 8px;border-radius:999px;background:#0f1620;border:1px solid rgba(255,255,255,.06);color:#bdd0e6}
 .favBadge{position:absolute;right:10px;top:8px;color:#ffd36d;font-size:18px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .savedList,.favList{display:grid;gap:10px}.savedItem,.favItem{display:flex;gap:10px;align-items:center;padding:10px;border-radius:16px;background:#0f1620;border:1px solid rgba(255,255,255,.06)}.savedItem img,.favItem img{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.08);object-fit:cover;background:#0f1620}.savedItem .title,.favItem .title{font-weight:700}.savedItem .sub,.favItem .sub{font-size:12px;color:var(--muted)}.savedItem .grow,.favItem .grow{flex:1;min-width:0}
 .favEmpty,.empty{color:var(--muted);padding:10px 0}footer{margin:18px auto 40px;max-width:1480px;padding:0 24px;color:var(--muted)}.mini{font-size:11px;line-height:1.45;color:var(--muted)}
 .collapsible{padding:14px;border-radius:16px;background:#0f1620;border:1px solid rgba(255,255,255,.06)}.collapsible summary{cursor:pointer;font-weight:700}.notice{padding:12px 14px;border-radius:16px;background:rgba(124,201,255,.08);border:1px solid rgba(124,201,255,.18);color:#cceaff}
-@media (max-width:1180px){.grid{grid-template-columns:1fr}.sidebarSticky,.rightSticky{position:static}.hero{grid-template-columns:1fr}.cards{max-height:none}}
+@media (max-width:1180px){.grid{grid-template-columns:1fr}.sidebarSticky,.rightSticky{position:static}.hero{grid-template-columns:1fr}}
 @media (max-width:720px){.container{padding:16px}.hero h1{font-size:34px}.row,.row3{grid-template-columns:1fr}}
 
 :root{--bg:#121513;--panel:#1b211e;--text:#f1ede4;--muted:#a1aaa0;--accent:#e1a76c;--accent2:#f1c18b;--good:#8bc4a0;--bad:#e99a91;--line:#343e36}
@@ -77,17 +71,14 @@ body{height:auto;background:radial-gradient(ellipse at 50% 0,#29271f 0,transpare
 .btnPrimary{background:var(--accent);color:#21180f}.btnGhost{background:#262e28;border:1px solid #3b463d;color:var(--text)}.btnDanger{background:#382723;color:#f2b5ac}
 .control,.select,.search{background:#141a16;border:1px solid #3b463d;border-radius:10px;padding:11px 12px;color:var(--text);min-width:0}.searchWrap input{padding-left:37px}
 .searchWrap span{left:12px;top:11px}.label{color:var(--muted);font-size:12px}
-.tabs{display:flex;gap:6px;margin:14px 0 10px;padding:4px;background:#141a16;border-radius:11px}.tabs button{flex:1;background:none;border:0;padding:9px;color:var(--muted);border-radius:8px;cursor:pointer;font-weight:650}.tabs button[aria-pressed=true]{background:#303a31;color:#f5eee2}
-.cards{display:flex;flex-direction:column;gap:5px;max-height:540px;overflow:auto;padding:3px 5px 3px 0;scrollbar-color:#4a554b transparent}
-.itemCard{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:11px;align-items:center;padding:8px 10px;border-radius:11px;background:transparent;border:1px solid transparent;min-height:68px}
-.itemCard:hover{transform:none;background:#262e28;border-color:#3a453c}.itemCard.selected{background:#302c23;border-color:#a57b4e;box-shadow:none}.itemCard .icon{width:48px;height:48px;border-radius:10px;box-shadow:none}.itemCard h4{font-size:14px;margin:0 0 3px}.meta{display:none}.favBadge{position:static;text-shadow:none}.itemStar{border:0;background:none;color:#c2a17d;font-size:22px;padding:5px;cursor:pointer}.itemStar[aria-pressed=true]{color:#f4bb78}
+.tabs{display:flex;gap:6px;margin:14px 0 10px;padding:4px;background:#141a16;border-radius:11px}.tabs button{flex:1;background:none;border:0;padding:9px;color:var(--muted);border-radius:8px;cursor:pointer;font-weight:650}.tabs button[aria-pressed=true]{background:#303a31;color:#f5eee2}.meta{display:none}.favBadge{position:static;text-shadow:none}
 .collapsible{background:none;border:0;border-top:1px solid var(--line);padding:14px 0 0;border-radius:0;margin-top:16px}.collapsible summary{color:#c8cec3;font-size:14px}.collapsible summary:hover{color:var(--accent2)}
 .tools{margin-top:20px}.toolsgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.toolsgrid .collapsible{margin-top:10px}.empty{padding:16px 4px}.favList{display:none}footer{max-width:1180px;padding:0 24px;font-size:12px}.mini{color:var(--muted)}
-#quickChips,#toggleFavOnlyTop,#statRecipes,#statMetals,#statFavs,#statSaved{display:none}.itemCard:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
-@media(max-width:800px){.container{padding:16px}.workspace,.toolsgrid{grid-template-columns:minmax(0,1fr)}.topbar{flex-wrap:wrap;padding-bottom:16px}.intro{padding:20px 0 16px}.intro h2{font-size:24px}.cards{max-height:340px}.panel{padding:16px}.row,.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:repeat(3,minmax(0,1fr))}.topnav{width:100%}.topnav button{flex:1}}
+#toggleFavOnlyTop,#statRecipes,#statMetals,#statFavs,#statSaved{display:none}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+@media(max-width:800px){.container{padding:16px}.workspace,.toolsgrid{grid-template-columns:minmax(0,1fr)}.topbar{flex-wrap:wrap;padding-bottom:16px}.intro{padding:20px 0 16px}.intro h2{font-size:24px}.panel{padding:16px}.row,.row3{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:repeat(3,minmax(0,1fr))}.topnav{width:100%}.topnav button{flex:1}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-.tabs button{font-size:13px;padding:8px 4px}.itemCard .icon{image-rendering:pixelated;object-fit:contain}.itemCard .icon{padding:5px}
+.tabs button{font-size:13px;padding:8px 4px}
 
 [hidden]{display:none!important}.craftNav{display:flex;gap:8px;align-items:center;margin-top:18px;border-bottom:1px solid var(--line);padding-bottom:10px}.craftNav button[aria-pressed=true]{background:#e1a76c;color:#21180f;border-color:#e1a76c}.craftHeader{display:flex;justify-content:space-between;align-items:center;gap:12px}.craftList{display:grid;gap:5px;max-height:590px;overflow:auto;scrollbar-color:#4a554b transparent}.craftItem{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;color:var(--text);border:1px solid transparent;border-radius:10px;padding:8px;cursor:pointer;width:100%}.craftItem:hover,.craftItem.active{background:#302c23;border-color:#886846}.craftItem img,.craftIcon{width:44px;height:44px;image-rendering:pixelated;object-fit:contain;background:#111713;border:1px solid #3b463d;border-radius:9px;padding:4px;flex-shrink:0}.craftItem .labelMain{font-weight:650;overflow-wrap:anywhere}.craftItem small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.craftBreadcrumb{display:flex;align-items:center;gap:9px;margin:12px 0}.craftBreadcrumb .small{overflow-wrap:anywhere}.craftMethod{margin-top:13px;border:1px solid #3b463d;border-radius:12px;padding:14px;background:#171d19}.craftMethod h3{margin:0 0 6px}.craftGrid{display:grid;grid-template-columns:repeat(3,minmax(0,58px));gap:5px;margin:12px 0}.craftSlot{aspect-ratio:1;border:1px solid #475347;background:#111713;border-radius:6px;display:grid;place-items:center;padding:3px;cursor:pointer;min-width:0;color:var(--text)}.craftSlot:disabled{cursor:default;opacity:.5}.craftSlot img{width:100%;height:100%;max-width:48px;max-height:48px;object-fit:contain;image-rendering:pixelated}.craftSlot span{font-size:11px;overflow:hidden;text-overflow:ellipsis;max-width:100%}.craftFlow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.craftFlowArrow{font-size:23px;color:var(--muted)}.craftIngredient{display:flex;align-items:center;gap:9px;width:100%;margin-top:7px;padding:8px;background:#232c25;border:1px solid #3b463d;border-radius:9px;color:var(--text);text-align:left;cursor:pointer;overflow-wrap:anywhere}.craftIngredient:hover{border-color:var(--accent)}.craftIngredient .small{display:block}.craftIngredient b{font-size:13px}.craftIngredient .go{margin-left:auto;color:var(--accent2)}.craftDetailHead{display:flex;align-items:center;gap:12px}.craftDetailHead h2{margin:0;overflow-wrap:anywhere}.craftDetailHead .craftIcon{width:64px;height:64px}.craftImport{margin-top:16px}.craftTag{color:var(--accent2)}.craftNote{font-size:12px;color:var(--muted);margin:7px 0}.craftCount{margin:10px 0}.craftList .empty{padding:10px}
 
@@ -117,7 +108,6 @@ body{font-size:16px;background:radial-gradient(ellipse at 70% 0,#262a20 0,transp
 .recipeArrow{font-size:40px}
 .emiRecipe>details.collapsible{padding-top:10px;margin-top:12px}.emiRecipe>details.collapsible summary{font-size:12px}
 .planPanel{padding:20px}.planNodeName,.planNodeAmount,.planTotalRow{font-size:14px}.planNodeInfo,.planStatus{font-size:13px}
-#forgeWorkspace .cards{max-height:clamp(350px,calc(100dvh - 300px),1100px)}.itemCard h4{font-size:15px}
 
 @media(max-width:1050px){#emiWorkspace .workspace{grid-template-columns:minmax(260px,34%) minmax(0,1fr);gap:14px}.panel,#emiDetail{padding:16px}}
 @media(max-width:800px){.container{padding:14px}.workspace,#emiWorkspace .workspace{grid-template-columns:minmax(0,1fr)}#emiWorkspace .workspace>section:first-child{position:static}#emiList{max-height:360px}.intro h2{font-size:25px}.panel h2{font-size:20px}.craftDetailHead h2{font-size:23px}.craftNav .btn{font-size:13px;padding:9px 10px}}
@@ -161,9 +151,9 @@ body{background:var(--bg);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-
 .catalogTools{padding:0 0 5px}.catalogView{gap:0}.catalogView .btn{padding:6px 11px}.catalogView .btn+.btn{border-left:0}.catalogView .btn[aria-pressed=true]{background:#3e372a;color:#e5c794;border-color:#8e7653}.catalogPrefsBody{border-radius:3px;background:#2b3030;border-color:#515957;box-shadow:0 6px 18px #0006}.catalogPrefs summary{color:#c3c6c1}
 .emiToolbar{gap:7px}.emiStatus{font-size:11px;color:#aeb3ae;margin:10px 0 7px}.emiStatus[data-error=true]{color:#e6a39c}
 #emiList{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-height:clamp(300px,calc(100dvh - 350px),1100px);padding:0 4px 0 0}
-.emiEntry,.itemCard{border-radius:0;border:0;border-bottom:1px solid #343838;background:transparent}.emiEntry:hover,.itemCard:hover{background:#292e2e;border-color:#343838}.emiEntry.active,.itemCard.selected{background:#373328;box-shadow:inset 3px 0 0 var(--accent);border-color:#484236}
-.emiEntry .craftItem{gap:10px;padding:7px 8px;min-height:calc(var(--catalog-icon) + 10px)}.emiEntry .labelMain,.itemCard h4{font-size:14px;font-weight:600}.emiEntry .craftItem small{font-family:ui-monospace,Consolas,monospace;font-size:10px;color:#9da4a1}
-.emiEntry .emiIconBox,.itemCard .icon,.forgeAtlasBox.icon{border-radius:2px;border-color:#454b4a;background:#191c1d}.emiStar,.itemStar{border-radius:2px;color:#a7aca6}.emiStar:hover,.itemStar:hover{background:#3a382e;color:var(--accent2)}.emiStar[aria-pressed=true],.itemStar[aria-pressed=true]{color:var(--accent2)}
+.emiEntry{border-radius:0;border:0;border-bottom:1px solid #343838;background:transparent}.emiEntry:hover{background:#292e2e;border-color:#343838}.emiEntry.active{background:#373328;box-shadow:inset 3px 0 0 var(--accent);border-color:#484236}
+.emiEntry .craftItem{gap:10px;padding:7px 8px;min-height:calc(var(--catalog-icon) + 10px)}.emiEntry .labelMain{font-size:14px;font-weight:600}.emiEntry .craftItem small{font-family:ui-monospace,Consolas,monospace;font-size:10px;color:#9da4a1}
+.emiEntry .emiIconBox,.forgeAtlasBox.icon{border-radius:2px;border-color:#454b4a;background:#191c1d}.emiStar{border-radius:2px;color:#a7aca6}.emiStar:hover{background:#3a382e;color:var(--accent2)}.emiStar[aria-pressed=true]{color:var(--accent2)}
 #emiList[data-view=grid]{gap:3px;padding:6px 4px 6px 0;border:0}#emiList[data-view=grid] .emiEntry{border-radius:0;background:#292d2e;border:1px solid #4a5050;box-shadow:inset 1px 1px #111,inset -1px -1px #5c6261}#emiList[data-view=grid] .emiEntry:hover{background:#3b4140;border-color:#b2b7ad}#emiList[data-view=grid] .emiEntry.active{border-color:#d0ad76;background:#41392b;box-shadow:inset 0 0 0 1px #c6a16c}
 #emiList[data-view=grid] .emiStar{border-radius:0;background:#202323b8}
 .emiPage{margin:12px 0 0}.emiPage .small{font-variant-numeric:tabular-nums;font-size:12px}.emiPage .btn{min-width:36px;padding:6px 10px}
@@ -182,7 +172,7 @@ footer{padding:12px 24px;margin:0;border-top:1px solid #373c3b;background:#1d202
 @media(max-width:1050px){.topbar{gap:15px}.packVersion{display:none}.emiRecipe h3.recipeTitle{padding:10px 13px}.planPanel{margin:0 13px 13px}.panel,#emiDetail{padding:15px}}
 @media(max-width:800px){.container{padding:0 12px 20px}.topbar{grid-template-columns:1fr auto;gap:7px 12px;margin:0 -12px;padding:10px 12px 0}.brand h1{font-size:17px}.brandmark{width:30px}.topnav{width:auto;justify-content:flex-end;gap:5px}.topnav .btn{font-size:11px;padding:6px 8px}.craftNav{grid-column:1/-1;min-height:42px;order:3;gap:0}.craftNav .btn{flex:1;justify-content:center;padding:8px 10px}.sectionTitle{padding:14px 0 10px}.sectionTitle h2{font-size:20px}.sectionTitle a,.sectionTitle p{font-size:11px}.panel,#emiDetail{padding:13px}#emiList{max-height:360px}.recipeEmpty{min-height:220px}.craftDetailHead h2{font-size:21px}}
 @media(max-width:430px){.topbar{grid-template-columns:1fr}.topnav{justify-content:flex-start}.craftNav{grid-column:1}.sectionTitle{flex-wrap:wrap;gap:4px}.planPanel{margin:0 10px 10px}}
-.recipeLoadStatus{font-size:12px;color:var(--muted);margin:10px 0}.recipePending{min-height:76px;margin:12px 0;padding:16px;border:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;align-items:center;gap:10px}.recipeFailed{color:var(--bad)}.recipeLoaded:empty{display:none}.offlineIndicator{float:right;font-weight:400;font-size:11px;color:var(--muted);margin-left:6px}.offlineIndicator[data-ready=true]{color:var(--good)}.offlineActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.offlineActions .btn{font-size:12px;padding:8px 10px}#offlineProgress{width:100%;height:8px;margin:9px 0 0;accent-color:var(--accent)}.offlineSettings p{line-height:1.55}.machineCategoryIcon{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 8px;background:#282c2d;border:1px solid #444a4a;image-rendering:pixelated}.machineCategoryIcon .emiAtlas{transform:none;display:block}@media(max-width:800px){.machineCategoryIcon{width:60px;height:60px}.machineCategoryIcon .emiAtlas{transform:scale(.75)}}@media(max-width:430px){.machineCategoryIcon{width:48px;height:48px}.machineCategoryIcon .emiAtlas{transform:scale(.6)}}.smartItemIcon{display:block;object-fit:contain;image-rendering:pixelated;max-width:100%;max-height:100%;flex:none}.emiIconBox.fallback{display:grid;place-items:center}.itemCard img.icon{object-fit:contain;image-rendering:pixelated}
+.recipeLoadStatus{font-size:12px;color:var(--muted);margin:10px 0}.recipePending{min-height:76px;margin:12px 0;padding:16px;border:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;align-items:center;gap:10px}.recipeFailed{color:var(--bad)}.recipeLoaded:empty{display:none}.offlineIndicator{float:right;font-weight:400;font-size:11px;color:var(--muted);margin-left:6px}.offlineIndicator[data-ready=true]{color:var(--good)}.offlineActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.offlineActions .btn{font-size:12px;padding:8px 10px}#offlineProgress{width:100%;height:8px;margin:9px 0 0;accent-color:var(--accent)}.offlineSettings p{line-height:1.55}.machineCategoryIcon{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 8px;background:#282c2d;border:1px solid #444a4a;image-rendering:pixelated}.machineCategoryIcon .emiAtlas{transform:none;display:block}@media(max-width:800px){.machineCategoryIcon{width:60px;height:60px}.machineCategoryIcon .emiAtlas{transform:scale(.75)}}@media(max-width:430px){.machineCategoryIcon{width:48px;height:48px}.machineCategoryIcon .emiAtlas{transform:scale(.6)}}.smartItemIcon{display:block;object-fit:contain;image-rendering:pixelated;max-width:100%;max-height:100%;flex:none}.emiIconBox.fallback{display:grid;place-items:center}
 .farmLayout{display:grid;grid-template-columns:clamp(235px,23vw,340px) minmax(0,1fr);gap:14px;align-items:start}.farmSidebar{position:sticky;top:12px}.farmSidebar nav{display:grid}.farmNavButton{display:flex;align-items:center;gap:12px;background:none;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;color:var(--text);padding:12px 9px;text-align:left;cursor:pointer;font:inherit;width:100%}.farmNavButton:hover{background:#292e2e}.farmNavButton[aria-pressed=true]{background:#373328;border-left-color:var(--accent);color:var(--accent2)}.farmNavButton strong{display:block;font-size:14px;font-weight:650}.farmNavButton small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.farmSideNote{font-size:11px;line-height:1.6;color:var(--muted);margin-top:18px}.farmArticle{min-height:60vh;padding:clamp(18px,2.1vw,36px)}.farmArticle h2{font-size:clamp(24px,2vw,32px);line-height:1.2;margin:0 0 10px}.farmLead{font-size:16px;line-height:1.6;max-width:85ch;color:#c5c9c4;margin:0 0 22px}.farmSteps{max-width:90ch}.farmStep{display:grid;grid-template-columns:36px 1fr;gap:14px;border-top:1px solid var(--line);padding:16px 0}.farmStepNum{font:600 16px/32px ui-monospace,Consolas,monospace;text-align:center;border:1px solid #55564b;color:var(--accent2);background:#292d2e;height:34px}.farmStep h3{margin:0 0 5px;font-size:17px}.farmStep p{margin:0;color:#c0c6c1;font-size:14px;line-height:1.65}.farmTip{margin:18px 0;padding:13px 15px;border-left:3px solid var(--accent);background:#292a24;line-height:1.6;max-width:90ch;font-size:14px}.farmLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px;max-width:1000px}.farmItem{display:flex;align-items:center;gap:9px;text-align:left;background:#262b2c;color:var(--text);border:1px solid var(--line);padding:7px;cursor:pointer;font:inherit}.farmItem:hover{border-color:var(--accent)}.farmItem .emiIconBox{width:42px;height:42px;border-radius:2px}.farmItem span:nth-child(2){flex:1;font-size:13px}.farmItem small{color:var(--accent2)}.farmSource{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.6}.farmFilters{display:grid;grid-template-columns:minmax(140px,2fr) minmax(105px,1fr) minmax(105px,1fr) minmax(110px,1fr);gap:10px;margin:12px 0}.farmFilters label{font-size:12px;color:var(--muted)}.farmFilters input,.farmFilters select{width:100%;margin-top:5px}.farmTableWrap{overflow:auto;border:1px solid var(--line)}.farmTable{border-collapse:collapse;width:100%;font-size:13px;text-align:left}.farmTable th{font-weight:600;background:#2c3031;color:#c7c9c3;padding:10px;white-space:nowrap}.farmTable td{padding:9px 10px;border-top:1px solid var(--line);line-height:1.4}.farmTable tr:nth-child(even){background:#242829}.farmTable td:first-child{min-width:145px}.farmCropBtn{display:flex;align-items:center;gap:8px;color:var(--text);background:none;border:0;text-align:left;padding:0;cursor:pointer;font:inherit}.farmCropBtn:hover{color:var(--accent2)}.farmCropBtn .emiIconBox{width:34px;height:34px;background:#191c1d}.farmNutrient{font-weight:700;font-family:ui-monospace,monospace}.farmNutrient.N{color:#a7cd84}.farmNutrient.P{color:#e6b07f}.farmNutrient.K{color:#a8b7e5}.farmCount{font-size:12px;color:var(--muted);margin:10px 0}.farmSpecial{font-size:12px;color:var(--muted)}.farmArticle a{color:var(--accent2)}.farmSub{margin:20px 0 9px;font-size:17px}.farmArticle .farmTable th,.farmArticle .farmTable td{vertical-align:middle}.farmArticle .farmTable .farmCropBtn{min-width:135px}
 @media(max-width:900px){.farmLayout{grid-template-columns:minmax(0,1fr)}.farmSidebar{position:static}.farmSidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.farmSideNote{display:none}.farmFilters{grid-template-columns:repeat(2,minmax(0,1fr))}.craftNav .btn{font-size:12px;padding:8px 10px}}@media(max-width:430px){.farmSidebar nav{grid-template-columns:1fr 1fr}.farmNavButton{padding:8px 5px}.farmNavButton strong{font-size:12px}.farmArticle{padding:13px}.farmFilters{gap:6px}.farmTable th,.farmTable td{padding:7px}.craftNav .btn{font-size:11px;padding:8px 5px}}
 
@@ -639,15 +629,204 @@ button.recipeSlot:hover { outline: 2px solid var(--catalog-accent); }
 @media (prefers-reduced-motion: reduce) {
   #selectedTop button { transition: none; }
 }
+/* Forge catalog */
+#forgeCatalog {
+  --forge-list-bg: #181c1b;
+  --forge-list-card: #222727;
+  --forge-list-raised: #303735;
+  --forge-list-edge: #3e4642;
+  --forge-list-gold: #c6a16c;
+  min-width: 0;
+  padding: clamp(12px, 1.4vw, 18px);
+  border-color: var(--forge-list-edge);
+  border-radius: 8px;
+  background: var(--forge-list-bg);
+}
+#forgeCatalog .panelHeading {
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 1.125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#forgeCatalog .search { min-height: 42px; font-size: 1rem; border-radius: 6px; }
+#forgeCatalog :is(button, summary, select, .cards):focus-visible {
+  outline: 2px solid var(--forge-list-gold);
+  outline-offset: -2px;
+}
+.forgeCatalogTabs { margin: 7px 0 10px; }
+.forgeCatalogTabs button { min-width: 0; min-height: 42px; line-height: 1.25; }
+.forgeQuickChips { display: flex; flex-wrap: wrap; gap: 4px; }
+.forgeQuickChips button {
+  border: 1px solid var(--forge-list-edge);
+  border-radius: 5px;
+  padding: 4px 7px;
+  min-height: 32px;
+  background: var(--forge-list-card);
+  color: var(--text);
+  font: inherit;
+  font-size: .8125rem;
+  cursor: pointer;
+}
+.forgeQuickChips button:hover { background: var(--forge-list-raised); }
+.forgeQuickChips button[aria-pressed=true] { color: #f0d4aa; border-color: #96734e; background: #3c3328; }
+.forgeCatalogTools { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; margin-top: 9px; }
+#forgeFilters summary {
+  width: fit-content;
+  cursor: pointer;
+  padding: 6px 7px;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: .875rem;
+  font-weight: 650;
+}
+#forgeFilters summary:hover { background: var(--forge-list-raised); }
+#forgeFilterCount { color: var(--forge-list-gold); margin-left: 5px; font-variant-numeric: tabular-nums; }
+.forgeFilterFields { display: grid; gap: 6px; margin-top: 4px; padding: 7px; border-radius: 6px; background: var(--forge-list-card); }
+.forgeFilterFields label { min-width: 0; display: grid; gap: 2px; color: var(--muted); font-size: .8125rem; }
+.forgeFilterFields .select { width: 100%; min-height: 36px; padding: 6px; border-radius: 5px; font-size: .875rem; text-overflow: ellipsis; }
+#showAll { min-height: 32px; padding: 4px 8px; border-radius: 5px; }
+#showAll:disabled { visibility: hidden; }
+.forgeCatalogCount {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+#forgeCatalog .cards {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 1px 5px 1px 1px;
+  max-height: clamp(310px, calc(100dvh - 430px), 1020px);
+  overflow: auto;
+  overflow-anchor: none;
+  scrollbar-color: #616d65 transparent;
+  scrollbar-width: thin;
+}
+.forgeGroup, .forgeEntry {
+  min-width: 0;
+  border: 1px solid var(--forge-list-edge);
+  border-radius: 6px;
+  background: var(--forge-list-card);
+}
+.forgeGroup[data-selected=true], .forgeEntry.selected {
+  border-color: #93734e;
+  background: #342e25;
+}
+.forgeGroup summary, .forgePick {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  text-align: left;
+  min-width: 0;
+  width: 100%;
+  gap: 8px;
+  border: 0;
+  border-radius: 5px;
+  padding: 7px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.forgeGroup summary { grid-template-columns: auto minmax(0, 1fr) auto; list-style: none; }
+.forgeGroup summary::-webkit-details-marker { display: none; }
+.forgeGroup summary:hover, .forgePick:hover { background: var(--forge-list-raised); }
+.forgeGroup summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  margin: 0 3px 4px;
+  border: solid var(--forge-list-gold);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform .15s;
+}
+.forgeGroup[open] summary::after { margin-bottom: 0; transform: rotate(225deg); }
+.forgeGroup .icon, .forgeEntry .icon {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 5px;
+  background: #191d1c;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.forgeGroup img.icon, .forgeEntry img.icon { padding: 3px; }
+.forgePreviewText { min-width: 0; display: grid; gap: 3px; overflow-wrap: anywhere; }
+.forgePreviewHeading { display: flex; align-items: baseline; gap: 3px 7px; flex-wrap: wrap; }
+.forgePreviewHeading strong, .forgePick strong { font: 650 .9375rem/1.2 system-ui,sans-serif; }
+.forgeVariantsCount { color: var(--muted); font-size: .75rem; font-weight: 500; white-space: nowrap; }
+.forgeMetals { display: flex; flex-wrap: wrap; gap: 3px; margin: 2px 0 0; }
+.forgeMetals span {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #333b37;
+  color: #d7dfd9;
+  font-size: .6875rem;
+  line-height: 1.35;
+  font-weight: 500;
+}
+.forgeMetals span[data-current=true] { color: #ffe0b1; background: #54432f; }
+.forgeGroupRows { display: grid; gap: 3px; padding: 0 5px 5px; }
+.forgeEntry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.forgeGroupRows .forgeEntry { border-color: transparent; background: #1e2321; }
+.forgeGroupRows .forgeEntry.selected { border-color: #93734e; background: #47392a; }
+.forgeGroupRows .forgeEntry .icon { width: 34px; height: 34px; }
+.forgeEntryMeta { display: block; color: var(--muted); font: .75rem/1.3 system-ui,sans-serif; }
+.forgeSelectedMetal { margin-top: 2px; color: #e8c99b; font-size: .75rem; }
+.forgeStar {
+  width: 38px;
+  min-height: 40px;
+  margin-right: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.forgeStar:hover { background: var(--forge-list-raised); }
+.forgeStar[aria-pressed=true] { color: #e9c28d; }
+.forgeCatalogEmpty { border: 1px dashed var(--forge-list-edge); border-radius: 6px; padding: 11px; }
+.forgeCatalogEmpty p { margin: 3px 0 0; color: var(--muted); font-size: .875rem; }
+@media (max-width: 800px) {
+  #forgeCatalog .cards { max-height: 330px; }
+  .forgeFilterFields .select { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forgeGroup summary::after { transition: none; }
+}
 </style>
 </head>
 <body><div class="container">
 <header class="topbar"><div class="brand"><div class="brandmark" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M2 7h28v5h-3l-5 5h-3v6l7 3v3H6v-3l7-3v-6h-3l-5-5H2z"/><path d="M3 4h26v2H3z" opacity=".55"/></svg></div><div><h1>TFG Companion</h1><p>TerraFirmaGreg · 6.0</p></div></div><nav class="craftNav" aria-label="Разделы"><button id="navFull" class="btn btnGhost" aria-pressed="false">Крафты</button><button id="navForge" class="btn btnGhost" aria-pressed="true">Кузница</button><button id="navFarm" class="btn btnGhost" aria-pressed="false">Сельское хозяйство</button><button id="navGeo" class="btn btnGhost" aria-pressed="false">Геология</button><button id="navMulti" class="btn btnGhost" aria-pressed="false">Мультиблоки</button></nav><nav class="topnav" aria-label="Инструменты"><span class="packVersion" title="Версия модпака">TFG 0.13.18</span><button class="btn btnGhost" id="manualMode">Ручная ковка</button><button class="btn btnGhost" id="openSettings">Настройки</button></nav></header><div class="intro sectionTitle" id="forgeIntro"><h2>Кузница</h2><p>Расчёт последовательности ударов</p></div>
 <main class="workspace" id="forgeWorkspace">
-<section class="panel" aria-label="Каталог"><h2 class="panelHeading">Рецепты ковки</h2><div class="searchWrap"><span aria-hidden="true">⌕</span><input id="search" class="search" aria-label="Поиск предмета" placeholder="Кирка, медь, bolt…"></div>
-<div class="tabs"><button id="allTab" aria-pressed="true">Все предметы</button><button id="favOnly" aria-pressed="false">☆ Избранное</button><button id="recentTab" aria-pressed="false">Недавние</button></div>
-<details class="collapsible" style="margin:8px 0 12px;padding-top:9px"><summary>Фильтры по металлу и категории</summary><div class="row"><div><label class="label" for="metal">Металл</label><select id="metal" class="select"></select></div><div><label class="label" for="category">Категория</label><select id="category" class="select"></select></div></div><button class="btn btnGhost" id="showAll" style="margin-top:10px">Сбросить фильтры</button></details>
-<div class="small" id="count" aria-live="polite"></div><div class="cards" id="cards"></div><div id="quickChips" hidden></div><div id="favList" hidden></div></section>
+<section class="panel" id="forgeCatalog" aria-labelledby="forgeCatalogTitle">
+  <h2 class="panelHeading" id="forgeCatalogTitle">Рецепты ковки</h2>
+  <div class="searchWrap"><span aria-hidden="true">⌕</span><input id="search" type="search" class="search" aria-label="Поиск рецептов ковки" placeholder="Предмет, металл или ID"></div>
+  <div class="tabs forgeCatalogTabs" aria-label="Коллекция">
+    <button id="allTab" aria-pressed="true">Все предметы</button>
+    <button id="favOnly" aria-pressed="false">☆ Избранное</button>
+    <button id="recentTab" aria-pressed="false">Недавние</button>
+  </div>
+  <div id="quickChips" class="forgeQuickChips" role="group" aria-label="Быстрые фильтры"></div>
+  <div class="forgeCatalogTools">
+    <details id="forgeFilters">
+      <summary>Фильтры<span id="forgeFilterCount" hidden></span></summary>
+      <div class="forgeFilterFields">
+        <label>Металл<select id="metal" class="select"></select></label>
+        <label>Категория<select id="category" class="select"></select></label>
+        <label>Уровень наковальни<select id="forgeTier" class="select"></select></label>
+      </div>
+    </details>
+    <button class="btn btnGhost" id="showAll" disabled>Сбросить</button>
+  </div>
+  <div id="count" class="forgeCatalogCount" role="status"></div>
+  <div class="cards" id="cards" role="region" aria-label="Результаты поиска рецептов ковки" tabindex="0"></div>
+</section>
 <section id="selectedTop" aria-labelledby="anvilHeading">
   <h2 id="anvilHeading">Наковальня</h2>
   <div class="forgeSelection">
@@ -736,7 +915,7 @@ for(let i=0;i<3;i++){
   $('rules').insertAdjacentHTML('beforeend',`<select id="t${i}" class="select">${options(types)}</select><select id="o${i}" class="select">${options(orders)}</select>`);
   $('history').insertAdjacentHTML('beforeend',`<select id="h${i}" class="select">${options([['','Нет'],...types.slice(1)])}</select>`);
 }
-let recent=load('tfg-recent',[]),recentOnly=false;let favorites=new Set(load('tfg-favorites',[])),favOnly=load('tfg-fav-only',false),saved=load('tfg-forge-ru',[]),imported=load('tfg-imported',[]),current=null,selectedId=load('tfg-selected', DB[0]?.[0] || 'manual'),filtered=[];
+let recent=load('tfg-recent',[]),recentOnly=false;let favorites=new Set(load('tfg-favorites',[])),favOnly=load('tfg-fav-only',false),saved=load('tfg-forge-ru',[]),imported=load('tfg-imported',[]),current=null,selectedId=load('tfg-selected', DB[0]?.[0] || 'manual');
 function merge(rows){for(const r of rows){let i=DB.findIndex(x=>x[0]===r[0]);if(i<0)DB.push(r);else DB[i]=r}} merge(imported);
 function shortMetal(name){let words=String(name).split(/\s+/).filter(Boolean);return (words[0]?.slice(0,2)||'TF').toUpperCase()}
 function metalColor(m){m=String(m).toLowerCase(); if(/медь|copper/.test(m)) return ['#f09152','#7b4428']; if(/бронз|bronze/.test(m)) return ['#d2a15c','#6e5028']; if(/сталь|steel/.test(m)) return ['#aab8c8','#4b5460']; if(/желез|iron/.test(m)) return ['#a9a39d','#585450']; if(/сереб|silver/.test(m)) return ['#dde6f0','#778190']; if(/золот|gold/.test(m)) return ['#ffd36d','#7c6120']; if(/цинк|zinc/.test(m)) return ['#b0d0d6','#50707a']; if(/олов|tin/.test(m)) return ['#c9d5df','#5b6670']; if(/латун|brass/.test(m)) return ['#e2bf6b','#7b6429']; if(/кобальт|cobalt/.test(m)) return ['#7ca5ff','#243d8b']; return ['#7dc8ff','#365372']; }
@@ -877,15 +1056,194 @@ function fallbackIcon(r){return smartIconUrl(r?.[0]||'',(r?.[1]||'')+' '+(r?.[2]
 function getRecipeById(id){return DB.find(r=>r[0]===id) || null}
 function currentRecipe(){return getRecipeById(selectedId)}
 function updateStats(){$('statRecipes').textContent=DB.length; $('statMetals').textContent=[...new Set(DB.map(r=>r[2]))].length; $('statFavs').textContent=favorites.size; $('statSaved').textContent=saved.length;}
-function fillFilter(id,index,label){const el=$(id); el.innerHTML=''; el.add(new Option(label,'')); [...new Set(DB.map(r=>r[index]))].sort((a,b)=>String(a).localeCompare(String(b),'ru')).forEach(v=>el.add(new Option(v,v)));}
-fillFilter('metal',2,'Все металлы'); fillFilter('category',4,'Все категории');
-function renderChips(){const cats=['Инструменты','Оружие','Броня','Детали','GregTech','Бытовое']; $('quickChips').innerHTML=''; cats.forEach(cat=>{const b=document.createElement('button');b.className='chip'+($('category').value===cat?' active':'');b.textContent=cat;b.onclick=()=>{$('category').value=$('category').value===cat?'':cat; filterAndRender();};$('quickChips').append(b);});}
-function scoreForSort(r){return favorites.has(r[0])?1:0}
-function filterRows(){ let q=$('search').value.toLowerCase().replaceAll('ё','е').trim().split(/\s+/).filter(Boolean); return DB.filter(r=>(!favOnly||favorites.has(r[0]))&&(!recentOnly||recent.includes(r[0]))&&(!$('metal').value||r[2]===$('metal').value)&&(!$('category').value||r[4]===$('category').value)&&q.every(w=>(r[0]+' '+r[1]+' '+r[2]+' '+r[4]+' '+r[5]).toLowerCase().replaceAll('ё','е').includes(w))).sort((a,b)=>recentOnly?recent.indexOf(a[0])-recent.indexOf(b[0]):scoreForSort(b)-scoreForSort(a)||(a[1]+a[2]).localeCompare(b[1]+b[2],'ru')); }
-function chooseRecipe(id,scroll=false){if(id!=='manual'){recent=[id,...recent.filter(x=>x!==id)].slice(0,40);store('tfg-recent',recent);if(recentOnly)filtered=filterRows()}if(selectedId!==id){selectedId=id;$('start').value=0;$('target').value='';for(let i=0;i<3;i++)$('h'+i).value='';applyRecipeRules();if(id==='manual'){for(let i=0;i<3;i++){$('t'+i).value='';$('o'+i).value='last'}$('advanced').open=true}}store('tfg-selected',selectedId);renderAll(scroll);updateTarget();calc()}
-function toggleFavorite(id){favorites.has(id)?favorites.delete(id):favorites.add(id);store('tfg-favorites',[...favorites]);filtered=filterRows();renderAll()}
-function renderCards(){const wrap=$('cards'),offset=wrap.scrollTop;wrap.replaceChildren();for(const r of filtered){const el=document.createElement('article');el.className='itemCard'+(selectedId===r[0]?' selected':'');el.tabIndex=0;el.setAttribute('aria-label',r[1]+' — '+r[2]);el.onclick=()=>chooseRecipe(r[0],window.innerWidth<=800);el.onkeydown=e=>{if(e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click()}};el.innerHTML=`${forgeIconMarkup(r,"icon")}<div><h4>${esc(r[1])}</h4><div class="small">${esc(r[2])} · Наковальня ${r[3]}</div></div>`;const star=document.createElement('button');star.className='itemStar';star.textContent=favorites.has(r[0])?'★':'☆';star.setAttribute('aria-pressed',String(favorites.has(r[0])));star.setAttribute('aria-label', (favorites.has(r[0])?'Убрать из избранного: ':'В избранное: ')+r[1]+' — '+r[2]);star.onclick=e=>{e.stopPropagation();toggleFavorite(r[0])};el.append(star);wrap.append(el)}if(!filtered.length)wrap.textContent=favOnly?'Нет подходящих избранных предметов.':recentOnly?'Здесь появятся недавно открытые предметы.':'Ничего не найдено. Измени запрос или фильтры.';$('count').textContent=filtered.length+' из '+DB.length+' рецептов';wrap.scrollTop=offset}
-function renderFavList(){const list=$('favList'); list.innerHTML=''; const favRows=DB.filter(r=>favorites.has(r[0])).sort((a,b)=>(a[1]+a[2]).localeCompare(b[1]+b[2],'ru')); if(!favRows.length){list.innerHTML='<div class="favEmpty">Пока пусто. Добавляй любимые рецепты через кнопку ★.</div>'; return;} favRows.forEach(r=>{const row=document.createElement('div'); row.className='favItem'; row.innerHTML=`${forgeIconMarkup(r,"icon")}<div class="grow"><div class="title">${esc(r[1])}</div><div class="sub">${esc(r[2])} · ${esc(r[4])}</div></div>`; const open=document.createElement('button'); open.className='btn btnGhost'; open.textContent='Открыть'; open.onclick=()=>{selectedId=r[0]; store('tfg-selected',selectedId); renderAll(true)}; const rem=document.createElement('button'); rem.className='btn btnDanger'; rem.style.padding='10px 12px'; rem.textContent='✕'; rem.onclick=()=>{favorites.delete(r[0]); store('tfg-favorites',[...favorites]); renderAll()}; row.append(open,rem); list.append(row); }); }
+const forgeCatalogOrder=new Intl.Collator('ru',{numeric:true});
+const forgeCatalogNumber=new Intl.NumberFormat('ru-RU');
+const forgeCatalogPlural=new Intl.PluralRules('ru');
+const forgeGroupOpen=new Map();
+const forgeQuickFilters=[
+  ...[
+    ['Болты',/(?:^|\s)болт/],['Винты',/(?:^|\s)винт/],
+    ['Стержни',/стерж|прут/],['Пружины',/пружин/]
+  ].map(([label,pattern])=>({label,pattern})),
+  ...['Оружие','Инструменты','Броня','Бытовое'].map(label=>({label,category:label}))
+];
+let forgeCatalogEntries=[],forgeGroupTotals=new Map(),forgeFamily='',forgeRevealedRecipe='';
+function forgeSearchText(value){
+  return String(value).normalize('NFKC').toLowerCase().replaceAll('ё','е')
+    .replace(/[×xх]\s*(\d+)/g,'×$1').replace(/\s+/g,' ').trim();
+}
+function initializeForgeCatalog(){
+  forgeCatalogEntries=DB.map(row=>({
+    row,key:forgeSearchText(row[1])||row[0],
+    search:forgeSearchText(row.slice(0,6).join(' '))
+  }));
+  forgeGroupTotals=new Map();
+  for(const {key} of forgeCatalogEntries)forgeGroupTotals.set(key,(forgeGroupTotals.get(key)||0)+1);
+  forgeCatalogEntries.sort((a,b)=>forgeCatalogOrder.compare(a.row[1],b.row[1])||
+    forgeCatalogOrder.compare(a.row[2],b.row[2])||a.row[3]-b.row[3]);
+  for(const [id,index,label] of [['metal',2,'Все металлы'],['category',4,'Все категории'],['forgeTier',3,'Все уровни']]){
+    const el=$(id),current=el.value;
+    const values=[...new Set(DB.map(row=>row[index]))].sort(forgeCatalogOrder.compare);
+    el.replaceChildren(new Option(label,''),...values.map(value=>new Option(
+      index===3?(value<0?'Уровень не указан':'Уровень '+value):value,value
+    )));
+    el.value=values.some(value=>String(value)===current)?current:'';
+  }
+}
+function forgeCatalogResults(){
+  const query=forgeSearchText($('search').value),words=query.split(' ').filter(Boolean);
+  const metal=$('metal').value,category=$('category').value,tier=$('forgeTier').value;
+  const recentOrder=new Map(recent.map((id,index)=>[id,index]));
+  const family=forgeQuickFilters.find(filter=>filter.label===forgeFamily)?.pattern;
+  const entries=forgeCatalogEntries.filter(({row,key,search})=>{
+    const [id,,rowMetal,rowTier,rowCategory]=row;
+    return (!favOnly||favorites.has(id))&&(!recentOnly||recentOrder.has(id))&&
+      (!metal||metal===rowMetal)&&(!category||category===rowCategory)&&(!tier||tier===String(rowTier))&&
+      (!family||family.test(key))&&words.every(word=>search.includes(word));
+  });
+  if(recentOnly)entries.sort((a,b)=>recentOrder.get(a.row[0])-recentOrder.get(b.row[0]));
+  const groups=new Map();
+  for(const {key,row} of entries){
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(row);
+  }
+  const list=[...groups];
+  if(!recentOnly&&!favOnly)list.sort(([,a],[,b])=>
+    Number(b.some(row=>favorites.has(row[0])))-Number(a.some(row=>favorites.has(row[0]))));
+  return {groups:list,variants:entries.length,query,filters:[metal,category,tier].filter(Boolean).length};
+}
+function forgeQuantityLabel(count,one,few,many){
+  const form=forgeCatalogPlural.select(count);
+  return forgeCatalogNumber.format(count)+' '+(form==='one'?one:form==='few'?few:many);
+}
+function forgeTierLabel(tier){return tier<0?'Уровень не указан':'Наковальня '+tier}
+function forgeVariant(row,grouped,duplicate){
+  const [id,title,metal,tier,category,blank]=row;
+  const name=title||id;
+  const selected=selectedId===id,favorite=favorites.has(id);
+  const entry=farmNode('div','itemCard forgeEntry'+(selected?' selected':''));
+  const pick=farmNode('button','forgePick');
+  const details=[grouped?'':metal,forgeTierLabel(tier),category,duplicate?blank:''].filter(Boolean).join(' · ');
+  const text=farmNode('span','forgePreviewText');
+  text.append(farmNode('strong','',grouped?metal:name),farmNode('span','forgeEntryMeta',details));
+  if(duplicate)text.append(farmNode('small','forgeEntryMeta',id));
+  pick.innerHTML=forgeIconMarkup(row,'icon');
+  pick.append(text);
+  pick.title=name+' · '+metal+' · '+id;
+  pick.setAttribute('aria-label',[name,metal,forgeTierLabel(tier),category,duplicate?id:''].filter(Boolean).join(' · '));
+  if(selected)pick.setAttribute('aria-current','true');
+  pick.dataset.forgeFocus='recipe:'+id;
+  pick.onclick=()=>chooseRecipe(id,window.innerWidth<=800);
+
+  const star=farmNode('button','forgeStar',favorite?'★':'☆');
+  const action=favorite?'Убрать из избранного':'Добавить в избранное';
+  star.dataset.forgeFocus='favorite:'+id;
+  star.setAttribute('aria-pressed',String(favorite));
+  star.setAttribute('aria-label',action+' · '+name+' · '+metal+(duplicate?' · '+id:''));
+  star.title=action;
+  star.onclick=()=>toggleFavorite(id);
+  entry.append(pick,star);
+  return entry;
+}
+function forgeGroup(key,rows,autoOpen){
+  const selected=rows.find(row=>row[0]===selectedId);
+  const group=farmNode('details','forgeGroup');
+  group.open=forgeGroupOpen.get(key)??autoOpen;
+  group.dataset.selected=String(Boolean(selected));
+  const header=farmNode('summary');
+  header.dataset.forgeFocus='group:'+key;
+  header.innerHTML=forgeIconMarkup(selected||rows[0],'icon');
+  const text=farmNode('span','forgePreviewText');
+  const heading=farmNode('span','forgePreviewHeading');
+  heading.append(farmNode('strong','',rows[0][1]||rows[0][0]),
+    farmNode('span','forgeVariantsCount',forgeQuantityLabel(rows.length,'вариант','варианта','вариантов')));
+  const preview=farmNode('span','forgeMetals');
+  const metals=[...new Set(rows.map(row=>row[2]))];
+  const previewSize=metals.length>3?2:3;
+  for(const metal of metals.slice(0,previewSize)){
+    const chip=farmNode('span','',metal);
+    if(selected?.[2]===metal)chip.dataset.current='true';
+    preview.append(chip);
+  }
+  if(metals.length>previewSize)preview.append(farmNode('span','','+'+(metals.length-previewSize)));
+  text.append(heading,preview);
+  if(selected)text.append(farmNode('span','forgeSelectedMetal',selected[2]+' · '+forgeTierLabel(selected[3])));
+  header.append(text);
+  const content=farmNode('div','forgeGroupRows');
+  function reveal(){
+    if(content.children.length)return;
+    const seen=new Map();
+    const identity=row=>JSON.stringify([row[2],row[3],row[4]]);
+    for(const row of rows)seen.set(identity(row),(seen.get(identity(row))||0)+1);
+    content.append(...rows.map(row=>forgeVariant(row,true,seen.get(identity(row))>1)));
+  }
+  if(group.open)reveal();
+  header.onclick=()=>{
+    const opening=!group.open;
+    forgeGroupOpen.set(key,opening);
+    if(opening)reveal();
+  };
+  group.append(header,content);
+  return group;
+}
+
+function clearForgeFilters(){
+  for(const id of ['search','metal','category','forgeTier'])$(id).value='';
+  forgeFamily='';
+  renderForgeCatalog(true);
+}
+function renderForgeCatalog(resetScroll=false){
+  const list=$('cards'),offset=resetScroll?0:list.scrollTop;
+  const focusKey=document.activeElement?.dataset.forgeFocus;
+  if(resetScroll)forgeGroupOpen.clear();
+  const {groups,variants,query,filters}=forgeCatalogResults();
+  const restricted=Boolean(query||filters||forgeFamily);
+  const fragment=document.createDocumentFragment();
+  for(const [key,rows] of groups){
+    const fewer=rows.length<forgeGroupTotals.get(key);
+    const autoOpen=rows.length<=3||Boolean(query&&groups.length<=5&&fewer)||
+      rows.some(row=>row[0]===forgeRevealedRecipe);
+    fragment.append(rows.length===1?forgeVariant(rows[0],false,false):forgeGroup(key,rows,autoOpen));
+  }
+  if(!variants){
+    const empty=farmNode('div','forgeCatalogEmpty');
+    const title=restricted?'Ничего не найдено':favOnly?'Избранное пока пусто':recentOnly?'Недавних рецептов пока нет':'Рецептов пока нет';
+    const description=restricted?'Измени запрос или сбрось фильтры.':
+      favOnly?'Отметь нужный вариант звездой.':recentOnly?'Открытые варианты появятся здесь.':'';
+    empty.append(farmNode('strong','',title));
+    if(description)empty.append(farmNode('p','',description));
+    fragment.append(empty);
+  }
+  list.replaceChildren(fragment);
+  list.scrollTop=offset;
+  if(focusKey)(list.querySelector('[data-forge-focus="'+CSS.escape(focusKey)+'"]')||list).focus({preventScroll:true});
+  $('count').textContent=forgeQuantityLabel(groups.length,'группа','группы','групп')+' · '+
+    forgeQuantityLabel(variants,'вариант','варианта','вариантов');
+  $('showAll').disabled=!restricted;
+  $('forgeFilterCount').textContent=filters;
+  $('forgeFilterCount').hidden=!filters;
+  for(const button of $('quickChips').children){
+    button.setAttribute('aria-pressed',String(button.dataset.category?
+      button.dataset.category===$('category').value:button.textContent===forgeFamily));
+  }
+  $('allTab').setAttribute('aria-pressed',String(!favOnly&&!recentOnly));
+  $('recentTab').setAttribute('aria-pressed',String(recentOnly));
+  $('favOnly').setAttribute('aria-pressed',String(favOnly));
+  $('favOnly').textContent='★ Избранное ('+favorites.size+')';
+}
+initializeForgeCatalog();
+for(const {label,category} of forgeQuickFilters){
+  const button=farmNode('button','',label);
+  if(category)button.dataset.category=category;
+  button.onclick=()=>{
+    if(category)$('category').value=$('category').value===category?'':category;
+    else forgeFamily=forgeFamily===label?'':label;
+    renderForgeCatalog(true);
+  };
+  $('quickChips').append(button);
+}
+function chooseRecipe(id,scroll=false){if(id!=='manual'){recent=[id,...recent.filter(x=>x!==id)].slice(0,40);store('tfg-recent',recent);forgeRevealedRecipe=id}if(selectedId!==id){selectedId=id;$('start').value=0;$('target').value='';for(let i=0;i<3;i++)$('h'+i).value='';applyRecipeRules();if(id==='manual'){for(let i=0;i<3;i++){$('t'+i).value='';$('o'+i).value='last'}$('advanced').open=true}}store('tfg-selected',selectedId);renderAll(scroll);updateTarget();calc()}
+function toggleFavorite(id){favorites.has(id)?favorites.delete(id):favorites.add(id);store('tfg-favorites',[...favorites]);renderAll()}
 function renderSelected(){
   const box=$('selectedCard'),recipe=currentRecipe();
   if(!recipe){
@@ -962,15 +1320,24 @@ function alloyCalc(){ let total=Number($('ingots').value)*Number($('volume').val
 function renderSaved(){const list=$('savedList'); list.innerHTML=''; if(!saved.length){list.innerHTML='<div class="favEmpty">Пока нет сохранённых планов.</div>';return;} saved.forEach((c,i)=>{ const r=getRecipeById(c.recipeId)||null; const item=document.createElement('div'); item.className='savedItem'; item.innerHTML=`${forgeIconMarkup(r||['manual',c.name||'План','TFG',0,'Прочее','',[]],"icon")}<div class="grow"><div class="title">${esc(c.name||'План')}</div><div class="sub">${c.p.length} действий${r?' · '+esc(r[1]):''}</div></div>`; const open=document.createElement('button'); open.className='btn btnGhost'; open.textContent='Загрузить'; open.onclick=()=>{ selectedId=c.recipeId||'manual'; store('tfg-selected',selectedId); $('start').value=c.s; $('target').value=c.t; for(let k=0;k<3;k++){ $('t'+k).value=c.r[k]?.[0]||''; $('o'+k).value=c.r[k]?.[1]||'last'; $('h'+k).value=c.h[k]||''; } current={s:c.s,t:c.t,r:c.r,h:c.h,p:c.p}; $('target').readOnly=false;$('seedStatus').textContent='Сохранённая цель плана';renderForgePositions(c.s,c.t);renderAll(true); renderResult(); }; const del=document.createElement('button'); del.className='btn btnDanger'; del.style.padding='10px 12px'; del.textContent='✕'; del.onclick=()=>{saved.splice(i,1); store('tfg-forge-ru',saved); renderAll();}; item.append(open,del); list.append(item); }); }
 function renderActionPad(){const pad=$('actionPad'); pad.innerHTML=''; A.forEach(([n,d,t],i)=>{ const b=document.createElement('button'); b.className='actionBtn '+(d<0?'minus':'plus'); b.innerHTML=`${forgeActionIcon(i)}<span><strong>${n}</strong><span class="forgeDelta ${d>0?'pos':'neg'}"> ${d>0?'+':''}${d}</span></span>`; b.onclick=()=>{ let v=Number($('start').value)+d; if(v<0||v>=150){ alert('За пределами шкалы: значение должно оставаться от 0 до 149.'); return; } let h=[0,1,2].map(k=>$('h'+k).value).filter(Boolean); h.push(t); h=h.slice(-3); while(h.length<3)h.unshift(''); h.forEach((x,k)=>$('h'+k).value=x); $('start').value=v; calc(); }; pad.append(b); }); }
 function isRow(r){return Array.isArray(r)&&r.length===7&&typeof r[0]==='string'&&typeof r[1]==='string'&&typeof r[2]==='string'&&Number.isInteger(r[3])&&typeof r[4]==='string'&&typeof r[5]==='string'&&Array.isArray(r[6])&&r[6].length<=3&&r[6].every(x=>Array.isArray(x)&&types.some(t=>t[0]===x[0]&&x[0])&&orders.some(t=>t[0]===x[1]))}
-async function importFiles(files){let rows=[],skipped=0; for(const file of files){ if(!file.name.endsWith('.json')) continue; try{ let j=JSON.parse(await file.text()); if(Array.isArray(j)){ rows.push(...j.filter(isRow)); continue; } if(j.type!=='tfc:anvil'){ skipped++; continue; } let path=file.webkitRelativePath||'',m=path.match(/(?:^|\/)data\/([^/]+)\/recipes\/(.+)\.json$/),id=m?m[1]+':'+m[2]:prompt('Введите полный ID рецепта для '+file.name,'tfc:anvil/'+file.name.replace(/\.json$/,'')); if(!id)continue; let item=j.result?.item||j.result?.stack?.item||id, rr=[id,String(item),'Импорт',j.tier??-1,'Импорт',JSON.stringify(j.input),j.rules.map(x=>{let [a,...b]=x.toLowerCase().split('_');return [a,({not_last:'not',second_last:'second',third_last:'third'})[b.join('_')]||b.join('_')]})]; if(isRow(rr))rows.push(rr); else skipped++; } catch{ skipped++; } } merge(rows); let map=new Map([...imported,...rows].map(r=>[r[0],r])); imported=[...map.values()]; store('tfg-imported',imported); fillFilter('metal',2,'Все металлы'); fillFilter('category',4,'Все категории'); filterAndRender(); $('importStatus').textContent=`Импортировано: ${rows.length}; пропущено: ${skipped}. Всего в каталоге: ${DB.length}.`; }
-function filterAndRender(){filtered=filterRows();renderAll()}
-function renderAll(scroll=false){updateStats();renderCards();renderSelected();renderForgeMaterials();renderSaved();$('allTab').setAttribute('aria-pressed',String(!favOnly&&!recentOnly));$('recentTab').setAttribute('aria-pressed',String(recentOnly));$('favOnly').setAttribute('aria-pressed',String(favOnly));$('favOnly').textContent='★ Избранное ('+favorites.size+')';if(scroll)$('selectedTop').scrollIntoView({behavior:'smooth',block:'start'})}
-function setFavMode(v){recentOnly=false;favOnly=v;store('tfg-fav-only',v);filterAndRender();$('cards').scrollTop=0}
-$('favOnly').onclick=()=>setFavMode(true);$('allTab').onclick=()=>setFavMode(false);$('recentTab').onclick=()=>{recentOnly=true;favOnly=false;store('tfg-fav-only',false);filterAndRender();$('cards').scrollTop=0};
-$('showAll').onclick=()=>{$('search').value='';$('metal').value='';$('category').value='';setFavMode(false)};
+async function importFiles(files){let rows=[],skipped=0; for(const file of files){ if(!file.name.endsWith('.json')) continue; try{ let j=JSON.parse(await file.text()); if(Array.isArray(j)){ rows.push(...j.filter(isRow)); continue; } if(j.type!=='tfc:anvil'){ skipped++; continue; } let path=file.webkitRelativePath||'',m=path.match(/(?:^|\/)data\/([^/]+)\/recipes\/(.+)\.json$/),id=m?m[1]+':'+m[2]:prompt('Введите полный ID рецепта для '+file.name,'tfc:anvil/'+file.name.replace(/\.json$/,'')); if(!id)continue; let item=j.result?.item||j.result?.stack?.item||id, rr=[id,String(item),'Импорт',j.tier??-1,'Импорт',JSON.stringify(j.input),j.rules.map(x=>{let [a,...b]=x.toLowerCase().split('_');return [a,({not_last:'not',second_last:'second',third_last:'third'})[b.join('_')]||b.join('_')]})]; if(isRow(rr))rows.push(rr); else skipped++; } catch{ skipped++; } } merge(rows); let map=new Map([...imported,...rows].map(r=>[r[0],r])); imported=[...map.values()]; store('tfg-imported',imported); initializeForgeCatalog(); renderAll(); $('importStatus').textContent=`Импортировано: ${rows.length}; пропущено: ${skipped}. Всего в каталоге: ${DB.length}.`; }
+function renderAll(scroll=false){
+  updateStats();renderForgeCatalog();renderSelected();renderForgeMaterials();renderSaved();
+  if(scroll)$('selectedTop').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function setForgeCollection({favorite=false,recent=false}={}){
+  favOnly=favorite;recentOnly=recent;
+  store('tfg-fav-only',favOnly);
+  renderForgeCatalog(true);
+}
+$('favOnly').onclick=()=>setForgeCollection({favorite:true});
+$('allTab').onclick=()=>setForgeCollection();
+$('recentTab').onclick=()=>setForgeCollection({recent:true});
+$('showAll').onclick=()=>{clearForgeFilters();$('search').focus()};
 function openSettings(){ $('settings').open=true;$('settings').scrollIntoView({behavior:'smooth',block:'start'}); }
 $('openSettings').onclick=openSettings;$('seedLink').onclick=()=>{openSettings();$('seed').focus({preventScroll:true})};$('manualMode').onclick=()=>chooseRecipe('manual',true);
-$('search').addEventListener('input',filterAndRender); $('metal').addEventListener('change',filterAndRender); $('category').addEventListener('change',filterAndRender);
+$('search').addEventListener('input',()=>renderForgeCatalog(true));
+for(const id of ['metal','category','forgeTier'])$(id).addEventListener('change',()=>renderForgeCatalog(true));
 $('seed').value=load('tfg-seed',''); $('seed').addEventListener('change',()=>{store('tfg-seed',$('seed').value); updateTarget(); calc();});
 $('start').addEventListener('input',calc); $('target').addEventListener('input',calc); for(let i=0;i<3;i++){ $('t'+i).addEventListener('change',calc); $('o'+i).addEventListener('change',calc); $('h'+i).addEventListener('change',calc); }
 $('calc').onclick=calc;
@@ -980,7 +1347,7 @@ $('clearSaved').onclick=()=>{ if(confirm('Удалить все сохранён
 $('resetWork').onclick=()=>{ $('start').value=0; for(let i=0;i<3;i++) $('h'+i).value=''; calc(); };
 alloys.forEach((a,i)=>$('alloy').add(new Option(a[0],i))); ['alloy','ingots','volume'].forEach(id=>$(id).addEventListener('input',alloyCalc)); alloyCalc();
 $('folder').onchange=e=>importFiles(e.target.files); $('files').onchange=e=>importFiles(e.target.files); $('exportDB').onclick=()=>{ let u=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'})),a=document.createElement('a'); a.href=u; a.download='tfg-recipes.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1000); };
-renderActionPad(); if(!getRecipeById(selectedId))selectedId='manual'; applyRecipeRules(); updateTarget(); filterAndRender(); calc();
+renderActionPad(); if(!getRecipeById(selectedId))selectedId='manual'; applyRecipeRules(); updateTarget(); renderAll(); calc();
 
 const initialSection=load('tfg-section','emi');
 try{
