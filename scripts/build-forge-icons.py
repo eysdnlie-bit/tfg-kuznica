@@ -105,7 +105,7 @@ def output_icon_only(recipe_id, atlas):
 
 def build_index():
     atlas = json.loads((DATA / "icons/index.json").read_text())["items"]
-    database = json.loads(re.search(r"const DB=(.*?);\n", (ROOT / "index.html").read_text())[1])
+    database = json.loads(re.search(r"const DB=(.*?);\n", (ROOT / "index.html").read_text(), re.S)[1])
     exported = {}
     for shard in sorted((DATA / "shards").glob("*.json")):
         for path, record in json.loads(shard.read_text()).items():
@@ -146,7 +146,7 @@ def build_index():
         if row[0] not in exact_icons and by_type[item_type(row)]
     }
     return {
-        "schema": 2, "version": "0.13.18", "matched": len(matched),
+        "schema": 3, "version": "0.13.18", "matched": len(matched),
         "total": len(database), "aliases": aliases, "recipes": matched, "itemIcons": icons, "typeIcons": references,
     }
 
