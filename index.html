@@ -217,6 +217,11 @@ footer{padding:12px 24px;margin:0;border-top:1px solid #373c3b;background:#1d202
 @media(min-width:801px){.topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:12px}.craftNav{flex-wrap:wrap;justify-content:center}.craftNav .btn{padding-left:10px;padding-right:10px}}@media(max-width:1050px){.questFilters{grid-template-columns:1fr 1fr}.questFilters label:last-child{grid-column:1/-1}.craftNav .btn{font-size:12px;padding-left:7px;padding-right:7px}}@media(max-width:800px){.craftNav{flex-wrap:wrap}.craftNav .btn{flex:1 0 18%;min-width:max-content}}@media(max-width:430px){.questCard{padding:8px}.questHeader{gap:6px}.questIdentity strong{font-size:13px}.questGoal{align-items:start}.questGoal strong{flex-basis:100%}.craftNav .btn{font-size:11px;min-width:0;flex:1 0 30%}}
 .practicalKit{margin:18px 0 12px}.practicalKit h3{font-size:18px;margin:0 0 6px}.practicalCols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.practicalCol{border:1px solid var(--line);background:#242829;padding:10px}.practicalCol h4{font-size:13px;margin:0 0 8px;color:#dbb67a}.practicalCol.later h4{color:#a7cd84}.practicalRow{padding:7px 0;border-top:1px solid var(--line)}.practicalRow .farmItem{border:0;padding:0;background:transparent;width:100%}.practicalRow .farmItem:hover{color:var(--accent2)}.practicalRow .farmItem .emiIconBox{width:34px;height:34px}.practicalRow p{margin:5px 0;line-height:1.5}@media(max-width:950px){.practicalCols{grid-template-columns:1fr}}
 #multiSearch,#multiCategory{width:100%;margin:5px 0 12px;box-sizing:border-box}#multiNav{display:grid;gap:5px}.multiLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.75fr);gap:18px;align-items:start}.multiCanvas{border:1px solid currentColor;border-radius:6px;padding:12px;overflow:auto;max-width:100%;box-sizing:border-box}.multiGrid{display:grid;gap:2px;width:max-content;margin:auto}.multiCell{width:var(--cell,34px);height:var(--cell,34px);border:1px solid #626a75;border-radius:3px;display:grid;place-items:center;position:relative;color:#f9fafb;font:bold 12px system-ui;box-sizing:border-box;cursor:pointer;padding:0}.multiCell img{width:70%;height:70%;object-fit:contain;image-rendering:pixelated}.multiCell:focus-visible,.multiCell.selected{outline:2px solid #f7d488;outline-offset:1px}.multiCell.any{background:transparent;border-style:dotted;opacity:.45;color:inherit}.multiCell.air{background:#26323a;color:#c1d3e2;border-style:dashed}.multiCell span{position:absolute;bottom:0;right:2px;text-shadow:0 1px 3px #000}.multiControls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.multiControls input{flex:1;min-width:90px}.multiLegend{display:grid;gap:6px}.multiRow{display:flex;gap:8px;align-items:center;width:100%;text-align:left;white-space:normal}.multiSwatch{width:28px;height:28px;display:grid;place-items:center;flex:none;border:1px solid #717b86;border-radius:3px;color:#fff;font-weight:700}.multiDetails{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:210px;overflow:auto;padding:8px;border:1px solid #68727c;border-radius:4px}.multiMeta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.multiMeta span{padding:6px 9px;border:1px solid #68727c;border-radius:4px}.multiList{display:grid;gap:5px}.multiCount{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #68727c44}.multiCount strong{margin-left:auto;white-space:nowrap}.multiTag{font-weight:700;font-size:12px}.multiNotice{padding:12px;border:1px solid #9b885b;border-radius:5px;margin:10px 0}.multiSub{font-size:12px;opacity:.8}.multiArticle h3{margin-top:16px}@media(max-width:1000px){.multiLayout{grid-template-columns:1fr}} 
+.questNext{margin:16px 0;padding:14px;border:1px solid var(--line);border-left:3px solid var(--accent);background:#242829}
+.questNext h3{margin:0 0 5px;font-size:17px}
+.questNextStatus{margin:0 0 10px;color:var(--muted);font-size:13px}
+.questNextList{display:grid;gap:8px}
+.questNextMore{margin-top:10px}
 </style>
 </head>
 <body><div class="container">
@@ -565,26 +570,112 @@ const add=(a,b)=>{for(let x of b)a.add(x);return a},intersect=(sets)=>{if(!sets.
 function walk(id){if(memo.has(id))return memo.get(id);if(visiting.has(id)){cycles.add(id);return {required:new Set(),possible:new Set([id])}}let q=map.get(id);if(!q){missing.add(id);return {required:new Set(),possible:new Set([id])}}visiting.add(id);let deps=(q.dependencies||[]).map(walk),required=new Set([id]),possible=new Set([id]);for(let d of deps)add(possible,d.possible);if(q.dependencyRequirement==='one_completed')add(required,intersect(deps.map(d=>d.required)));else if(!q.dependencyRequirement||q.dependencyRequirement==='all_completed')for(let d of deps)add(required,d.required); // started/unknown conditions do not establish completion
 visiting.delete(id);let result={required,possible};memo.set(id,result);return result}
 let required=new Set(),possible=new Set();for(let g of goals){let r=walk(g);add(required,r.required);add(possible,r.possible)}return {required,possible,missing,cycles}}
+function questNextSteps(goals,map,done){
+  const visited=new Set(),ready=[],verify=[];
+  function visit(id){
+    if(done.has(id)||visited.has(id))return;
+    visited.add(id);
+    const quest=map.get(id);
+    if(!quest)return;
+    const deps=quest.dependencies||[];
+    const mode=quest.dependencyRequirement||'all_completed';
+    const any=mode==='one_completed'||mode==='one_started';
+    if(!deps.length||(any?deps.some(dep=>done.has(dep)):deps.every(dep=>done.has(dep)))){
+      ready.push(quest);
+    }else if(mode==='all_started'||mode==='one_started'){
+      verify.push(quest);
+    }else{
+      for(const dep of deps)visit(dep);
+    }
+  }
+  for(const goal of goals)visit(goal);
+  return {ready,verify};
+}
 function questPriority(q,route,stage){if(route.required.has(q.id))return 'required';if(route.possible.has(q.id))return 'alternative';if(stage.recommend.includes(q.id))return 'recommended';return 'optional'}
 function questOrder(quests){let map=new Map(quests.map(q=>[q.id,q])),seen=new Set(),out=[];function visit(q){if(!q||seen.has(q.id))return;seen.add(q.id);for(let d of q.dependencies||[])visit(map.get(d));out.push(q)}for(let q of quests)visit(q);return out}
 async function progressLoad(){if(progressData)return progressData;if(progressPromise)return progressPromise;progressError='';progressPromise=(async()=>{try{let d=await emiMirrorFetch(EMI_PAGES,'progression.json');if(d.version!=='0.13.18'||d.quests?.length!==1082||d.chapters?.length!==17||d.unknownDependencies?.length)throw Error('Неполный граф заданий');progressData=d;return d}catch(e){progressError=e.message;return null}finally{progressPromise=null;if(!$('progressWorkspace').hidden)renderProgress()}})();return progressPromise}
 function progressToggle(id,on){if(on)progressDone.add(id);else progressDone.delete(id);store('tfg-progress-done',[...progressDone])}
 function questItem(id,count=1,optional=false){let b=farmNode('button','geoOre');b.type='button';b.append(emiIcon(id,28),farmNode('span','',emiName(id)),farmNode('small','',(count>1?'×'+count:'')+(optional?' · не обязательно':'')));b.title=id;if(PROGRESS_ITEM_IDS.has(id))b.onclick=()=>farmRecipe(id);else {b.disabled=true;b.title+=' · нет отдельной карточки в EMI'}return b}
 function progressTask(t){let row=farmNode('div','questTask');let info=farmNode('div','questTaskText');let title=questText(t.title),kind=t.type||'задача';if(t.optional)info.append(farmNode('span','questTiny','Необязательная задача'));if(title)info.append(farmNode('span','',title));if(t.filter){info.append(farmNode('span','small','Фильтр предметов · '+(t.count||1)+' шт.'));let links=farmNode('div','geoOreList');for(let id of [...new Set(t.alternatives||[])])links.append(questItem(id,t.count,t.optional));if(links.children.length)info.append(links);let raw=farmNode('details','collapsible'),code=farmNode('p','small',t.filter);code.style.overflowWrap='anywhere';raw.append(farmNode('summary','','Условия фильтра из книги'),code);info.append(raw)}else if(t.item){info.append(questItem(t.item,t.count,t.optional))}else if(t.dimension){info.append(farmNode('span','small','Посетить: '+t.dimension))}else if(!title){info.append(farmNode('span','small',kind==='checkmark'?'Подтвердить задание':kind==='item'?'Предмет задан в книге':'Тип задания: '+kind))}row.append(info);return row}
-function questCard(q,route,stage,map,refresh){let status=questPriority(q,route,stage),card=farmNode('article','questCard'),header=farmNode('div','questHeader'),check=farmNode('input');check.type='checkbox';check.checked=progressDone.has(q.id);check.setAttribute('aria-label','Отметить: '+questTitle(q));check.onchange=()=>{progressToggle(q.id,check.checked);card.dataset.done=String(check.checked);refresh()};card.dataset.done=String(check.checked);
+function questCard(q,route,stage,map,refresh){let status=questPriority(q,route,stage),card=farmNode('article','questCard'),header=farmNode('div','questHeader'),check=farmNode('input');check.type='checkbox';check.checked=progressDone.has(q.id);check.setAttribute('aria-label','Отметить: '+questTitle(q));check.onchange=()=>{progressToggle(q.id,check.checked);refresh(q.id)};card.dataset.questId=q.id;card.dataset.done=String(check.checked);
 let icon=q.icon||q.tasks?.find(t=>t.item&&PROGRESS_ITEM_IDS.has(t.item))?.item||stage.icon;
 let main=farmNode('div','questIdentity');main.append(farmNode('strong','',questTitle(q)),farmNode('span','questStatus '+status,PROGRESS_STATUS[status]));header.append(check,emiIcon(icon,32),main);if(stage.goal.includes(q.id)||(stage.extra||[]).includes(q.id))header.append(farmNode('span','questTiny','Цель'));card.append(header);
 if(q.subtitle&&questText(q.subtitle)!==questText(q.title))card.append(farmNode('p','questSubtitle',questText(q.subtitle)));
 if(q.optional)card.append(farmNode('p','questBookOptional','В книге заданий: optional'+(status==='required'?' · при этом входит в выбранную цепочку зависимостей':'')+'.'));
-let details=farmNode('details','collapsible questDetails'),summary=farmNode('summary','','Предметы, количество и зависимости');details.append(summary);if(!q.tasks?.length)details.append(farmNode('p','small','Информационный квест без отдельных предметных задач.'));else for(let t of q.tasks)details.append(progressTask(t));if(q.dependencies?.length){let req=q.dependencyRequirement;let mode=req==='one_completed'?'Выполнить одну из задач':req==='all_started'?'Начать все задачи':req==='one_started'?'Начать одну из задач':'Выполнить все зависимости';details.append(farmNode('h4','',mode));let ul=farmNode('div','questDeps');for(let id of q.dependencies){let d=map.get(id);let p=farmNode('p','small',(progressDone.has(id)?'✓ ':'○ ')+(d?questTitle(d):id));ul.append(p)}details.append(ul)}let source=farmNode('a','small','Исходная глава ↗');source.href='https://github.com/TerraFirmaGreg-Team/Modpack-Modern/blob/0.13.18/config/ftbquests/quests/chapters/'+q.chapter+'.snbt';source.target='_blank';source.rel='noopener';details.append(source);card.append(details);return card}
+let details=farmNode('details','collapsible questDetails'),summary=farmNode('summary','','Предметы, количество и зависимости');details.append(summary);if(!q.tasks?.length)details.append(farmNode('p','small','Информационный квест без отдельных предметных задач.'));else for(let t of q.tasks)details.append(progressTask(t));if(q.dependencies?.length){let req=q.dependencyRequirement;let mode=req==='one_completed'?'Выполнить одну из задач':req==='all_started'?'Начать все задачи':req==='one_started'?'Начать одну из задач':'Выполнить все зависимости';details.append(farmNode('h4','',mode));let ul=farmNode('div','questDeps');for(let id of q.dependencies){let d=map.get(id);let p=farmNode('p','small');p.dataset.questDependency=id;let mark=farmNode('span','',progressDone.has(id)?'✓ ':'○ ');p.append(mark,document.createTextNode(d?questTitle(d):id));ul.append(p)}details.append(ul)}let source=farmNode('a','small','Исходная глава ↗');source.href='https://github.com/TerraFirmaGreg-Team/Modpack-Modern/blob/0.13.18/config/ftbquests/quests/chapters/'+q.chapter+'.snbt';source.target='_blank';source.rel='noopener';details.append(source);card.append(details);return card}
+function progressNextPanel(goals,map,route,stage,onToggle){
+  const panel=farmNode('section','questNext'),heading=farmNode('h3','','Что делать дальше');
+  const status=farmNode('p','questNextStatus'),list=farmNode('div','questNextList');
+  const more=farmNode('button','btn btnGhost questNextMore','Показать все');
+  let expanded=false;
+  heading.tabIndex=-1;
+  heading.id='questNextHeading';
+  panel.setAttribute('aria-labelledby',heading.id);
+  status.setAttribute('role','status');
+  more.type='button';
+  more.setAttribute('aria-expanded','false');
+  list.id='questNextList';
+  more.setAttribute('aria-controls',list.id);
+  more.onclick=()=>{
+    expanded=!expanded;
+    more.setAttribute('aria-expanded',String(expanded));
+    more.textContent=expanded?'Свернуть список':'Показать все';
+    draw();
+    if(expanded)list.children[4]?.querySelector('input').focus();
+  };
+  panel.append(heading,status,list,more);
+  function draw(){
+    const restoreFocus=list.contains(document.activeElement);
+    const {ready,verify}=questNextSteps(goals,map,progressDone);
+    if(goals.every(id=>progressDone.has(id))){
+      status.textContent='Все выбранные цели эпохи отмечены.';
+    }else if(ready.length||verify.length){
+      const counts=[];
+      if(ready.length)counts.push('Открыты по твоим отметкам: '+ready.length);
+      if(verify.length)counts.push('Проверь начатые зависимости в игре: '+verify.length);
+      status.textContent=counts.join(' · ');
+    }else{
+      status.textContent='Проверь отметки и зависимости в списке заданий ниже.';
+    }
+    const steps=[...ready,...verify];
+    const visible=expanded?steps:steps.slice(0,4);
+    list.replaceChildren();
+    for(const quest of visible){
+      const card=questCard(quest,route,stage,map,onToggle);
+      if(verify.includes(quest)){
+        card.querySelector('.questHeader').append(farmNode('span','questTiny','Проверить в игре'));
+      }
+      list.append(card);
+    }
+    more.hidden=steps.length<=4;
+    if(restoreFocus)heading.focus({preventScroll:true});
+  }
+  return {panel,draw};
+}
 function renderPracticalKit(box,stage){let kit=PRACTICAL_KITS[stage.id];if(!kit||!kit.need.length)return;let panel=farmNode('section','practicalKit');panel.append(farmNode('h3','','Что делать в первую очередь'),farmNode('p','small','Практический маршрут: материалы и оборудование выбранного способа, а не исчерпывающий список всех рецептов. Для альтернатив сверяй каталог.'));let cols=farmNode('div','practicalCols');for(let [label,rows,cls] of [['Приоритет и основные материалы',kit.need,'need'],['По потребности / можно отложить',kit.later,'later']]){if(!rows.length)continue;let col=farmNode('div','practicalCol '+cls);col.append(farmNode('h4','',label));for(let [id,reason] of rows){let row=farmNode('div','practicalRow'),btn=farmItemButton(id,emiName(id));row.append(btn,farmNode('p','small',reason));col.append(row)}cols.append(col)}panel.append(cols);box.append(panel)}
 function renderProgress(){let nav=$('progressNav'),box=$('progressArticle');nav.replaceChildren();box.replaceChildren();let stage=PROGRESS_STAGES.find(s=>s.id===progressStage)||PROGRESS_STAGES[0];progressStage=stage.id;for(let st of PROGRESS_STAGES){let b=farmNode('button','farmNavButton'),label=farmNode('span');b.type='button';b.setAttribute('aria-pressed',String(st.id===stage.id));label.append(farmNode('strong','',st.name),farmNode('small','',st.id==='iv'?'Книга не завершена':st.goal.length+' целевых задания'));b.append(emiIcon(st.icon,26),label);b.onclick=()=>{progressStage=st.id;progressTargetExtra=false;progressSearch='';progressFilter='route';progressScope='current';progressLimit=40;store('tfg-progress-stage',st.id);renderProgress()};nav.append(b)}
 box.append(farmNode('h2','',stage.name),farmNode('div','farmTip',stage.tip),farmNode('p','farmLead','Маршрут основан на книге заданий TFG 0.13.18. «Нужно» означает обязательное завершение квеста в выбранной цепочке, а не доказательство, что конкретный станок невозможно заменить игровым способом. Предметы и количество берутся из задач, а советы по экономии — рекомендации.'));
 if(!progressData){box.append(farmNode('p','geoStatus',progressError?'Не удалось загрузить книгу: '+progressError:'Загрузка книги заданий…'));if(progressError){let b=farmNode('button','btn btnGhost','Повторить');b.onclick=()=>{progressError='';progressLoad();renderProgress()};box.append(b)}else if(!progressPromise)progressLoad();return}
 let map=new Map(progressData.quests.map(q=>[q.id,q])),goals=[...stage.goal,...(progressTargetExtra?stage.extra||[]:[])],route=questRoute(progressData.quests,goals);
-let goalRow=farmNode('div','questGoals');if(goals.length){goalRow.append(farmNode('h3','','Цели эпохи'));for(let id of goals){let q=map.get(id),t=q?.tasks?.find(x=>x.item&&PROGRESS_ITEM_IDS.has(x.item));let line=farmNode('div','questGoal');line.append(farmNode('strong','',questTitle(q)));if(t)line.append(questItem(t.item,t.count));goalRow.append(line)}if(stage.extra?.length){let label=farmNode('label','questExtra'),cb=farmNode('input');cb.type='checkbox';cb.checked=progressTargetExtra;cb.onchange=()=>{progressTargetExtra=cb.checked;renderProgress()};label.append(cb,farmNode('span','','Включить цель красной и синей стали'));goalRow.append(label)}}else goalRow.append(farmNode('p','small','Для этой главы проверенный маршрут к следующей эпохе не задан. Показаны официальные задания как справка.'));box.append(goalRow);renderPracticalKit(box,stage);
+let goalRow=farmNode('div','questGoals');if(goals.length){goalRow.append(farmNode('h3','','Цели эпохи'));for(let id of goals){let q=map.get(id),t=q?.tasks?.find(x=>x.item&&PROGRESS_ITEM_IDS.has(x.item));let line=farmNode('div','questGoal');line.append(farmNode('strong','',questTitle(q)));if(t)line.append(questItem(t.item,t.count));goalRow.append(line)}if(stage.extra?.length){let label=farmNode('label','questExtra'),cb=farmNode('input');cb.type='checkbox';cb.checked=progressTargetExtra;cb.onchange=()=>{progressTargetExtra=cb.checked;renderProgress()};label.append(cb,farmNode('span','','Включить цель красной и синей стали'));goalRow.append(label)}}else goalRow.append(farmNode('p','small','Для этой главы проверенный маршрут к следующей эпохе не задан. Показаны официальные задания как справка.'));box.append(goalRow);
+const next=goals.length?progressNextPanel(goals,map,route,stage,refresh):null;
+if(next)box.append(next.panel);
+renderPracticalKit(box,stage);
 let meter=farmNode('div','questMeter'),meterText=farmNode('strong'),meterBar=farmNode('progress');meterBar.max=Math.max(1,route.required.size);meter.append(meterText,meterBar,farmNode('p','small','Счётчик отмеченных обязательных квестов выбранной цепочки, включая прошлые эпохи. Альтернативные условия и выполнение в игре проверяются отдельно.'));box.append(meter);
-function refresh(){let done=[...route.required].filter(id=>progressDone.has(id)).length;meterText.textContent=route.required.size?'Прогресс обязательной цепочки: '+done+' / '+route.required.size+' · '+Math.round(100*done/route.required.size)+'%':'Обязательная цепочка не задана';meterBar.value=done}refresh();
+function refresh(changedId){
+  if(changedId){
+    const checked=progressDone.has(changedId);
+    for(const card of box.querySelectorAll('[data-quest-id]')){
+      if(card.dataset.questId!==changedId)continue;
+      card.dataset.done=String(checked);
+      card.querySelector('.questHeader input').checked=checked;
+    }
+    for(const dep of box.querySelectorAll('[data-quest-dependency]')){
+      if(dep.dataset.questDependency===changedId)dep.firstElementChild.textContent=checked?'✓ ':'○ ';
+    }
+  }
+  next?.draw();
+  let done=[...route.required].filter(id=>progressDone.has(id)).length;meterText.textContent=route.required.size?'Прогресс обязательной цепочки: '+done+' / '+route.required.size+' · '+Math.round(100*done/route.required.size)+'%':'Обязательная цепочка не задана';meterBar.value=done}refresh();
 let filters=farmNode('div','questFilters');function select(label,opts,value,onChange){let l=farmNode('label','',label),e=farmNode('select','select');e.append(...opts.map(([v,n])=>new Option(n,v)));e.value=value;e.onchange=()=>{onChange(e.value);progressLimit=40;draw()};l.append(e);filters.append(l)}select('Приоритет',[['route','Маршрут и рекомендации'],['required','Нужно для цели'],['alternative','Альтернативы / запуск'],['recommended','Рекомендуется'],['optional','Можно отложить'],['all','Все задания главы и маршрута']],stage.goal.length?progressFilter:'all',v=>progressFilter=v);select('Область',[['current','Текущая глава'],['full','С предыдущими зависимостями']],progressScope,v=>progressScope=v);let sl=farmNode('label','','Поиск задания / предмета'),search=farmNode('input','control');search.type='search';search.placeholder='Например, сборщик';search.value=progressSearch;search.oninput=()=>{progressSearch=search.value;progressLimit=40;draw()};sl.append(search);filters.append(sl);box.append(filters);
 let hint=farmNode('p','geoSource','Альтернативы: в зависимости «одна из» не требуется отмечать все варианты. «Можно отложить» — вне выбранной цепочки, не обязательно бесполезно в дальнейших эпохах.');box.append(hint);let count=farmNode('p','farmCount'),list=farmNode('div','questList'),more=farmNode('button','btn btnGhost','Показать ещё');box.append(count,list,more);more.onclick=()=>{progressLimit+=40;draw()};
 let selected=progressData.quests.filter(q=>q.chapter===stage.chapter||route.possible.has(q.id));let ordered=questOrder(selected);function draw(){let mode=stage.goal.length?progressFilter:(progressFilter==='route'?'all':progressFilter),needle=geoWords(progressSearch);let rows=ordered.filter(q=>{let pr=questPriority(q,route,stage);if(progressScope==='current'&&q.chapter!==stage.chapter)return false;if(mode==='route'&&pr==='optional')return false;if(mode!=='route'&&mode!=='all'&&mode!==pr)return false;if(needle&&!geoWords([questTitle(q),q.subtitle,q.id,...q.tasks.flatMap(t=>[t.item,t.title,emiName(t.item||''),...(t.alternatives||[]).map(x=>emiName(x))])].join(' ')).includes(needle))return false;return true});count.textContent='Показано '+Math.min(progressLimit,rows.length)+' из '+rows.length+' заданий · '+(progressScope==='current'?'текущая глава':'глава и зависимости');list.replaceChildren();if(!rows.length)list.append(farmNode('p','small','Нет заданий с такими фильтрами. Попробуй показать предыдущие зависимости или все задания.'));for(let q of rows.slice(0,progressLimit))list.append(questCard(q,route,stage,map,refresh));more.hidden=rows.length<=progressLimit}draw();
