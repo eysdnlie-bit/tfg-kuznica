@@ -38,7 +38,7 @@ function loadSaved() {
   }
 }
 
-export async function setupAlloys(root) {
+export async function setupAlloys(root, localization) {
   const $ = id => root.querySelector('#' + id);
   const message = $('alloyLoad');
   const response = await fetch(new URL('./data.json', import.meta.url));
@@ -50,14 +50,17 @@ export async function setupAlloys(root) {
   const itemIndex = new Map(data.items.map(item => [item.id, item]));
   const alloyIndex = new Map(alloys.map(recipe => [recipe.id, recipe]));
   const inventory = new Map(), mixture = new Map();
-  const metalOptions = Object.entries(metals).sort((a, b) => a[1].name.localeCompare(b[1].name, 'ru'));
+  const itemName = item => localization.resource(item.id, {labels: [item.name, item.en]}) || item.id;
+  const metalName = (id, fallback = metals[id]?.name || id) =>
+    localization.resource(id, {kind: 'fluid', labels: [fallback]}) || id;
+  const alloyName = alloy => metalName(alloy.result, alloy.name);
+  const metalOptions = Object.keys(metals).sort((a, b) => metalName(a).localeCompare(metalName(b), 'ru'));
   let recipe = alloys[0], solutions = [], selected = 0, requestWorker = null, reverse = false;
   let saved = loadSaved();
   message.hidden = true;
   $('alloyLayout').hidden = false;
-  $('alloyMixMetal').replaceChildren(...metalOptions.map(([id, metal]) => new Option(metal.name, id)));
+  $('alloyMixMetal').replaceChildren(...metalOptions.map(id => new Option(metalName(id), id)));
 
-  const metalName = id => metals[id]?.name || id;
   const device = () => equipment[$('alloyEquipment').value];
   const isVessel = () => $('alloyEquipment').value === 'vessel';
   const isComponent = id => recipe.components.some(part => part.metal === id);
@@ -85,13 +88,13 @@ export async function setupAlloys(root) {
 
   function renderCatalog(focus) {
     const query = normalize($('alloySearch').value);
-    const choices = alloys.filter(item => normalize(item.name + ' ' + item.id).includes(query));
+    const choices = alloys.filter(item => normalize(alloyName(item) + ' ' + item.name + ' ' + localization.english(item.result) + ' ' + item.id + ' ' + item.result).includes(query));
     const buttons = choices.map(item => {
       const el = button('', () => selectRecipe(item, true));
       el.classList.add('alloy-catalog-item');
       el.dataset.recipe = item.id;
       el.setAttribute('aria-pressed', String(item.id === recipe.id));
-      el.append(icon(item), node('span', '', item.name));
+      el.append(icon(item), node('span', '', alloyName(item)));
       return el;
     });
     if (!buttons.length) buttons.push(node('p', 'alloy-hint', 'Сплав не найден.'));
@@ -145,7 +148,7 @@ export async function setupAlloys(root) {
       $('alloyStockMetal').value = '';
     }
     $('alloySelectedIcon').replaceChildren(icon(recipe));
-    $('alloySelected').textContent = recipe.name;
+    $('alloySelected').textContent = alloyName(recipe);
     $('alloyRatios').replaceChildren(...recipe.components.map(({metal, min, max}) =>
       node('span', '', metalName(metal) + ' ' + decimal.format(min / 100) + '–' + percent(max / 100))));
     fillComponents();
@@ -161,11 +164,11 @@ export async function setupAlloys(root) {
     const query = normalize($('alloyItemSearch').value).split(/\s+/).filter(Boolean);
     const options = data.items.filter(item => isComponent(item.metal) &&
       (!selectedMetal || item.metal === selectedMetal) && !inventory.has(item.id) && eligible(item) &&
-      query.every(word => normalize(item.name + ' ' + item.en + ' ' + item.id).includes(word)));
+      query.every(word => normalize(itemName(item) + ' ' + item.name + ' ' + localization.english(item.id, item.en) + ' ' + item.en + ' ' + item.id).includes(word)));
     const select = $('alloyStockItem');
     const old = select.value;
     select.replaceChildren(...options.map(item =>
-      new Option(item.name + ' · ' + mb(item.volume) + ' · ' + metalName(item.metal), item.id)));
+      new Option(itemName(item) + ' · ' + mb(item.volume) + ' · ' + metalName(item.metal), item.id)));
     if (options.some(item => item.id === old)) select.value = old;
     if (!options.length) select.add(new Option('Подходящих предметов нет', ''));
     select.disabled = $('alloyAddStock').disabled = !options.length;
@@ -199,7 +202,7 @@ export async function setupAlloys(root) {
       if (!isComponent(item.metal)) parts.push('для другого сплава');
       else if (!allowed) parts.push('вне условий ямной печи');
       const row = editableRow({
-        name: item.name, metadata: parts.join(' · '), count, label: 'Запас, шт.',
+        name: itemName(item), metadata: parts.join(' · '), count, label: 'Запас, шт.',
         blocked: !allowed && isComponent(item.metal), change: n => inventory.set(id, n),
         remove: () => { inventory.delete(id); invalidate(); renderStock(); renderPicker(); $('alloyStockItem').focus(); },
       });
@@ -268,7 +271,7 @@ export async function setupAlloys(root) {
     const result = identifyMixture(alloys, mixtureObject());
     const description = result.kind === 'empty' ? 'Добавь металлы, чтобы проверить состав.'
       : result.kind === 'pure' ? 'Сейчас получится: ' + metalName(result.result) + '.'
-      : result.kind === 'alloy' ? 'Сейчас получится: ' + result.matches.map(item => item.name).join(' / ') + '.'
+      : result.kind === 'alloy' ? 'Сейчас получится: ' + result.matches.map(alloyName).join(' / ') + '.'
       : 'По правилам TFC из этой смеси получится неизвестный металл.';
     report.append(node('p', 'alloy-note', description));
     if (result.kind !== 'empty') report.append(composition(mixtureObject()));
@@ -291,7 +294,7 @@ export async function setupAlloys(root) {
     const list = node('div', 'alloy-list');
     for (const row of values) {
       const line = node('div', 'alloy-result-row');
-      line.append(node('span', '', itemIndex.get(row.id)?.name || metalName(row.id)), node('strong', '', format(row)));
+      line.append(node('span', '', itemIndex.has(row.id) ? itemName(itemIndex.get(row.id)) : metalName(row.id)), node('strong', '', format(row)));
       list.append(line);
     }
     parent.append(list);
@@ -488,17 +491,17 @@ export async function setupAlloys(root) {
   $('alloySave').onclick = () => {
     const solution = solutions[selected];
     if (!solution) return;
-    const next = [{name: recipe.name + ' · ' + mb(solution.total), config: config()}, ...saved].slice(0, listLimit);
+    const next = [{name: alloyName(recipe) + ' · ' + mb(solution.total), config: config()}, ...saved].slice(0, listLimit);
     if (persist(next)) $('alloyFeedback').textContent = 'Расчёт сохранён.';
   };
   $('alloyCopy').onclick = async () => {
     const solution = solutions[selected];
     if (!solution) return;
-    const text = [recipe.name + ' · ' + mb(solution.total), gapText(solution),
+    const text = [alloyName(recipe) + ' · ' + mb(solution.total), gapText(solution),
       ...Object.entries(solution.parts).filter(([, volume]) => volume > 0).map(([id, volume]) => metalName(id) + ' — ' + mb(volume)),
       useLiquid() ? 'Добавить расплава' : 'Переплавить',
-      ...solution.additions.map(row => row.liquid ? metalName(row.id) + ' — ' + mb(row.volume) : itemIndex.get(row.id).name + ' ×' + row.count),
-      'Остаток', ...solution.leftover.map(row => itemIndex.get(row.id).name + ' ×' + row.count),
+      ...solution.additions.map(row => row.liquid ? metalName(row.id) + ' — ' + mb(row.volume) : itemName(itemIndex.get(row.id)) + ' ×' + row.count),
+      'Остаток', ...solution.leftover.map(row => itemName(itemIndex.get(row.id)) + ' ×' + row.count),
     ].filter(Boolean).join('\n');
     try {
       await navigator.clipboard.writeText(text);

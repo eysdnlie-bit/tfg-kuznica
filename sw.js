@@ -4,11 +4,13 @@ const DATA='tfg-companion-offline-0.13.18-v1';
 const ROOT=new URL('./',self.location.href);
 const INDEX=new URL('index.html',ROOT).href;
 const DATA_ROOT=new URL('emi-data/0.13.18/',ROOT).href;
-const ALLOY_ASSETS=['data.json','icons.png','style.css','ui.mjs','optimizer.mjs','worker.mjs']
-  .map(file=>new URL('assets/alloys/'+file,ROOT).href);
+const SHELL_ASSETS=[
+  'assets/localization/data.js','assets/localization/ru.js',
+  ...['data.json','icons.png','style.css','ui.mjs','optimizer.mjs','worker.mjs'].map(file=>'assets/alloys/'+file),
+].map(path=>new URL(path,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(SHELL);
-  await cache.addAll([INDEX,...ALLOY_ASSETS].map(url=>new Request(url,{cache:'reload'})));
+  await cache.addAll([INDEX,...SHELL_ASSETS].map(url=>new Request(url,{cache:'reload'})));
   await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
@@ -26,7 +28,7 @@ self.addEventListener('fetch',event=>{
       }catch(e){const saved=await cache.match(INDEX);if(saved)return saved;throw e}
     })());return;
   }
-  if(ALLOY_ASSETS.includes(url.href)){
+  if(SHELL_ASSETS.includes(url.href)){
     event.respondWith((async()=>{
       const cache=await caches.open(SHELL);
       try{
