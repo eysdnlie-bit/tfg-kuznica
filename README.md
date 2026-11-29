@@ -35,3 +35,16 @@ node --test tests/alloy-optimizer.test.mjs
 python scripts/build-localization.py /path/to/TFG-site-localization.zip
 node --test tests/localization.test.mjs
 ```
+
+## Еда и кулинария
+
+Каталог использует рецепты из выгрузки EMI 0.13.18, пищевые определения TFC и модов, а также скрипты и настройки выпуска. Теги раскрываются в зарегистрированные варианты. Повторяющиеся слоты и количество продукта хранятся отдельно от переводов. Энергия указана за партию при базовых параметрах рецепта. [Отчёт об охвате](docs/cooking-audit.json)
+
+Для салатов и супов раздел рассчитывает состав по формулам Core 0.9.34. Характеристики остальных динамических блюд показаны в той мере, в которой их подтверждают данные конкретного рецепта. Базовый срок хранения считается от свежего состояния с множителями настроек сборки. [Core 0.9.34](https://github.com/TerraFirmaGreg-Team/Core-Modern/tree/0.9.34) · [Firmalife 2.1.28](https://github.com/eerussianguy/firmalife/tree/v2.1.28)
+
+Генератор требует Python 3.11+, Pillow и Node.js. Передайте официальный `.mrpack` и JAR-файлы с оригинальными именами из его манифеста. Для обязательных и дополнительных JAR генератор сверяет SHA-512. Список JAR-файлов использованной сборки записан в отчёте. При переходе на новый выпуск обновите выгрузку EMI и сверьте параметры в генераторе с версией игрового кода. [Выпуск TFG Modern 0.13.18](https://github.com/TerraFirmaGreg-Team/Modpack-Modern/releases/tag/0.13.18)
+
+```sh
+python scripts/build-cooking.py /path/to/0.13.18.mrpack /path/to/verified-jars/*.jar
+node --test tests/cooking.test.mjs
+```
