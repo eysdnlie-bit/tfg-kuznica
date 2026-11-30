@@ -28,7 +28,7 @@
 #selectedTop .btn{ min-height: 40px; border-radius: 6px; }
 #selectedTop .btnGhost{ background: var(--forge-inset); border-color: transparent; }
 #selectedTop .btnGhost:hover{ background: #3c4541; }
-.forgeSelection,.forgePositionPanel,.forgePlan,#advanced{
+.forgeSelection,.forgePositionPanel,.forgePlan{
   min-width: 0;
   padding: clamp(12px, 1.7vw, 18px);
   background: var(--forge-card);
@@ -137,78 +137,84 @@
 .forgeTicks{ position: relative; height: 30px; font-size: .75rem; color: var(--forge-muted); font-variant-numeric: tabular-nums; }
 .forgeTicks span{ position: absolute; top: 12px; left: var(--tick); transform: translateX(-50%); }
 .forgeTicks span::before{ content: ""; position: absolute; top: -22px; left: 50%; width: 1px; height: 8px; background: #a4afa7; }
-.forgePositionFooter,.forgeSeed,.forgePlanHeading,.forgePlanActions{
-  display: flex;
-  align-items: center;
-  gap: 8px 10px;
-  flex-wrap: wrap;
+.forgePositionFooter,.forgePlanHeading,.forgePlanActions,.forgeViews {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
 }
-.forgePositionFooter,.forgePlanHeading{ justify-content: space-between; }
-.forgeSeed{ color: var(--forge-muted); font-size: .8125rem; }
-#seedLink{ min-height: 34px; padding: 5px 8px; }
-#calc{ color: #201810; background: var(--forge-gold); padding-inline: 18px; border-color: transparent; }
-#calc:hover{ background: #d7b680; }
-.forgePlanHeading{ margin-bottom: 8px; }
-.forgePlanHeading h3{ margin: 0; font-size: 1.0625rem; line-height: 1.25; }
-.forgeActionCount{ color: var(--forge-gold); font-size: .8125rem; font-variant-numeric: tabular-nums; }
-.forgePlan #result{ color: var(--forge-muted); }
-.forgePlan #result .empty{ padding: 5px 0; }
-.forgeSteps{ display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.forgePositionFooter{ align-items:end; }
+.forgeSeed{ display:grid; gap:4px; flex:1 1 190px; max-width:295px; color:var(--forge-muted); font-size:.8125rem; }
+.forgeSeed input{ font-size:1rem; }
+#seedStatus{ flex:1 1 150px; color:var(--forge-muted); font-size:.8125rem; align-self:center; }
+#forgeHistory{ margin-top:12px; }
+#forgeHistory summary{ font-size:.875rem; color:var(--forge-muted); }
+#forgeHistory p{ margin:8px 0; }
+#history label{ display:grid; gap:3px; min-width:0; font-size:.75rem; color:var(--forge-muted); }
+#history select{ padding-inline:6px; font-size:.875rem; }
+.forgePlanHeading{ justify-content:space-between; margin-bottom:8px; padding-bottom:7px; border-bottom:1px solid var(--line); }
+.forgePlanHeading h3{ margin:0; font-size:1.0625rem; line-height:1.25; }
+.forgeActionCount{ color:var(--forge-gold); font-size:.8125rem; }
+.forgePlan #result{ color:var(--forge-muted); }
+.forgePlan #result .empty{ padding:5px 0; margin:0; }
+#forgeRequirements{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 9px; margin-bottom:10px; font-size:.8125rem; }
+#forgeRequirements strong{ color:var(--forge-muted); font-weight:600; }
+.forgeRequirement{ display:flex; gap:4px; align-items:center; border-radius:var(--radius); padding:3px 6px; background:var(--bg2); }
+.forgeRequirementText small{ color:var(--muted); font-size:.75rem; }
+.forgeRequirementText small::before{ content:" · "; }
+.forgeRequirement .forgeActionIcon{ width:19px; height:19px; background-size:152px 19px; background-position:calc(-19px * var(--forge-action)) 0; }
+.forgeViews{ margin-bottom:9px; gap:4px; }
+#selectedTop .forgeViews button[aria-pressed=true]{ background:var(--selected); color:var(--accent2); border-color:var(--accent); }
+.forgeSteps,.forgeTiles{ display:grid; gap:5px; margin:0; padding:0; list-style:none; }
+.forgeStep,.forgeTile{
+  background:var(--forge-inset);
+  border:1px solid transparent;
+  border-radius:var(--radius);
+}
 .forgeStep{
-  display: grid;
-  grid-template-columns: 5.2ch 32px minmax(0, 1fr) 4.5ch 4.8ch 6.5ch;
-  align-items: center;
-  gap: clamp(4px, 1.4vw, 14px);
-  padding: 5px 9px;
-  background: var(--forge-inset);
-  border-radius: 6px;
-  min-height: 42px;
-  font-variant-numeric: tabular-nums;
+  display:grid;
+  grid-template-columns:4.7ch 24px minmax(0,1.3fr) 4ch 3.2ch minmax(4ch,1fr);
+  align-items:center;
+  gap:clamp(4px,1vw,10px);
+  padding:4px 8px;
+  min-height:40px;
 }
-.forgeStep strong{ color: var(--text); font-size: .9375rem; line-height: 1.2; overflow-wrap: anywhere; }
-.forgeStepRange,.forgeStepEnd{ white-space: nowrap; font-size: .8125rem; }
-.forgeStepEnd{ justify-self: end; color: var(--text); }
-.forgeDelta{ font-weight: 750; text-align: right; }
-.forgeDelta.pos{ color: var(--forge-positive); }
-.forgeDelta.neg{ color: var(--forge-negative); }
+.forgeStep strong,.forgeTile strong{ color:var(--text); font-size:.875rem; line-height:1.18; overflow-wrap:anywhere; }
+.forgeStepRange,.forgeStepEnd{ white-space:nowrap; font-size:.8125rem; }
+.forgeStepEnd{ color:var(--text); }
+.forgeStepPositions{ grid-column:6; min-width:0; display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:0 4px; }
+.forgeStepPositions::before,.forgeTileNumbers .forgeStepEnd::before{ content:"→"; color:var(--forge-muted); margin-inline-end:3px; }
+
+.forgePositionSeparator{ color:var(--forge-muted); font-size:.75rem; }
+.forgeDelta{ font-weight:750; text-align:right; }
+.forgeDelta.pos{ color:var(--forge-positive); }
+.forgeDelta.neg{ color:var(--forge-negative); }
 .forgeRepeat{
-  justify-self: end;
-  padding: 1px 5px;
-  border-radius: 5px;
-  background: var(--forge-gold);
-  color: #201810;
-  font-size: 1.0625rem;
-  font-weight: 850;
-  line-height: 1.2;
+  justify-self:end;
+  padding:1px 3px;
+  border-radius:4px;
+  background:var(--forge-gold);
+  color:#201810;
+  font-size:.875rem;
+  font-weight:850;
 }
-.forgePlanActions{ margin-top: 10px; }
-#advanced summary{ cursor: pointer; font-weight: 650; }
-.forgeAdvancedBody{ display: grid; gap: 12px; margin-top: 12px; }
-.forgeAdvancedBody fieldset{ min-width: 0; margin: 0; padding: 0; border: 0; }
-.forgeAdvancedBody legend{ margin-bottom: 6px; color: var(--forge-muted); font-size: .875rem; font-weight: 650; }
-.forgeAdvancedBody fieldset .row{ grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 5px; }
-#advanced .select{ width: 100%; min-width: 0; background: var(--forge-inset); border-radius: 6px; padding-inline: 7px; }
-#advanced .row3,#advanced .rulesGrid{ display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
-#actionPad{ display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
-#actionPad .actionBtn{
-  display: grid;
-  grid-template-columns: auto minmax(0,1fr);
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  padding: 5px 6px;
-  background: var(--forge-inset);
-  color: var(--text);
-  border: 1px solid transparent;
-  border-radius: 6px;
-  cursor: pointer;
-  text-align: left;
-  transition: border-color .15s, background .15s;
+.forgeTiles{ grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr)); gap:7px; }
+.forgeTile{ display:grid; align-content:start; text-align:center; justify-items:center; gap:5px; min-width:0; padding:6px; }
+.forgeTile .forgeStepRange{ justify-self:start; }
+.forgeTileNumbers{ display:flex; justify-content:space-between; gap:5px; width:100%; font-size:.8125rem; }
+.forgeStepRequired{ background:var(--selected); border-color:#806446; box-shadow:inset 2px 0 var(--forge-gold); }
+.forgeStepRequired .forgeStepRange{ color:var(--accent2); }
+.forgeStep .forgeActionIcon{
+  width:24px;
+  height:24px;
+  background-size:192px 24px;
+  background-position:calc(-24px * var(--forge-action)) 0;
 }
-#actionPad .actionBtn:hover{ border-color: var(--forge-gold); background: #3c4541; }
-#actionPad strong{ font-size: .8125rem; }
-#actionPad .forgeDelta{ text-align: left; font-size: .75rem; }
-#resetWork{ justify-self: start; }
+:root[data-density=compact] .forgeSteps{ gap:3px; }
+:root[data-density=compact] .forgeStep{ min-height:32px; padding-block:2px; }
+.forgePlanActions{ margin-top:10px; }
+#forgeCopyStatus:empty{ display:none; }
+#savedPlans{ scroll-margin-top:72px; }
 /* TerraFirmaCraft 1.20.x, assets/tfc/textures/gui/anvil.png at 20a5f6449c2b6d08b5739d3d4e6503818883a156.
    Original 32 px crops in action order. EUPL-1.2, see assets/forge/LICENSE.txt.
    Inline so the anvil can use the textures from the cached offline shell. */
@@ -224,9 +230,6 @@
 #forgeWorkspace{ grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 560px) {
-#advanced .rulesGrid,#actionPad{ grid-template-columns: repeat(2,minmax(0,1fr)); }
-.forgeStep{ grid-template-columns: 4.8ch 25px minmax(0,1fr) 3.3ch 3.3ch 5ch; font-size: .875rem; padding: 5px 6px; }
-.forgeStep .forgeActionIcon{ width: 24px; height: 24px; background-size: 192px 24px; background-position: calc(-24px * var(--forge-action)) 0; }
 .forgeStep strong{ font-size: .8125rem; }
 .forgeStepEnd,.forgeStepRange{ font-size: .75rem; }
 .forgeRepeat{ padding-inline: 3px; font-size: .9375rem; }
@@ -238,15 +241,23 @@
     width: 12px; color: var(--forge-gold); font-size: .75rem;
   }
 .forgeMaterialName{ font-size: .75rem; }
-.forgePlanActions{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.forgePlanActions .btn{ padding-inline: 5px; }
+#forgeRequirements{ gap:4px; }
+#forgeRequirements strong{ flex-basis:100%; }
+.forgeRequirement{ flex:1 1 76px; padding:3px 4px; font-size:.75rem; }
+.forgeRequirementText small{ display:block; font-size:.6875rem; }
+.forgeRequirementText small::before{ content:none; }
+.forgePlanActions{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.forgePlanActions .btn{ padding-inline:5px; }
+#forgeCopyStatus{ grid-column:1/-1; }
+.forgeStep{ grid-template-columns:4.5ch 24px minmax(0,1fr) 3.4ch 3.1ch 5ch; gap:4px; padding:4px 6px; }
+.forgeStepRepeated .forgeStepPositions{ grid-column:1/-1; justify-content:flex-end; border-top:1px solid var(--line); padding-top:2px; }
+.forgeTiles{ grid-template-columns:repeat(auto-fill,minmax(min(100%,82px),1fr)); }
+.forgeViews .btn{ flex:1; padding-inline:4px; font-size:.8125rem; }
+.forgeTile{ gap:3px; padding:5px 3px; }
+.forgeTile strong{ font-size:.8125rem; text-wrap:balance; }
+.forgeTile .forgeActionIcon{ width:26px; height:26px; background-size:208px 26px; background-position:calc(-26px * var(--forge-action)) 0; }
+#history{ grid-template-columns:repeat(auto-fit,minmax(min(100%,98px),1fr)); }
 .selectedCard .forgeSprite{ transform: scale(.8); }
-}
-@media (max-width: 390px) {
-#advanced .row3{ grid-template-columns: minmax(0, 1fr); }
-#advanced .select{ font-size: .8125rem; padding-inline: 5px; }
-.forgeAdvancedBody fieldset .row{ grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
-.forgeStep{ grid-template-columns: 33px 24px minmax(0, 1fr) 22px 25px 32px; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
 #selectedTop button{ transition: none; }

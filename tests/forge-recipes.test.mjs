@@ -10,9 +10,9 @@ const mirror='emi-data/0.13.18/';
 const actionTypes=['hit','hit','hit','draw','punch','bend','upset','shrink'];
 const deltas=[-3,-6,-9,-15,2,7,13,16];
 const A=deltas.map((delta,i)=>['',delta,actionTypes[i]]);
-const {catalog,canonicalForgeId,seedTarget,valid,solve}=compileFunction(
-  read('assets/forge/recipes.js')+read('assets/forge/model.js')+
-  'return {catalog:forgeCatalogData,canonicalForgeId,seedTarget,valid,solve}', ['A']
+const {catalog,canonicalForgeId,seedTarget,valid,solve,forgeInstructionSteps,forgeInstructionRuns}=compileFunction(
+  read('assets/forge/recipes.js')+read('assets/forge/model.js')+read('assets/forge/instruction.js')+
+  'return {catalog:forgeCatalogData,canonicalForgeId,seedTarget,valid,solve,forgeInstructionSteps,forgeInstructionRuns}', ['A']
 )(A);
 const rows=new Map(catalog.rows.map(row=>[row[0],row]));
 const copper='tfc:anvil/copper_wire_cutter_head';
@@ -148,4 +148,20 @@ test('overlapping rules can share a step and position 150 is still valid',()=>{
   assert.deepEqual(solve(134,150,[],['','','']),[7]);
   assert.equal(solve(150,151,[],['','','']),null);
   assert.equal(solve(100,100,[['bend','last'],['draw','last']],['','','']),null);
+});
+
+
+test('instructions preserve each numbered position when repeated actions are grouped',()=>{
+  const plan={s:0,p:[7,7,7,0,0,3],r:[['hit','third'],['hit','second'],['draw','last']],h:['','','']};
+  const steps=forgeInstructionSteps(plan);
+  assert.deepEqual(steps.map(step=>step.position),[16,32,48,45,42,27]);
+  assert.deepEqual(steps.filter(step=>step.required).map(step=>step.number),[4,5,6]);
+  assert.deepEqual(forgeInstructionRuns(steps).map(run=>run.map(step=>step.number)),[[1,2,3],[4,5],[6]]);
+});
+
+test('instructions mark shared rules once and leave matching prior actions in the history',()=>{
+  const shared={s:35,p:[3,0],h:['','',''],r:[['draw','second'],['draw','not'],['hit','last']]};
+  assert.deepEqual(forgeInstructionSteps(shared).map(step=>step.required),[true,true]);
+  const resumed={s:35,p:[3],h:['','hit','hit'],r:[['hit','third'],['hit','second'],['draw','last']]};
+  assert.deepEqual(forgeInstructionSteps(resumed).map(step=>[step.number,step.position,step.required]),[[1,20,true]]);
 });

@@ -70,8 +70,7 @@
 </main>
 <div class="intro sectionTitle" id="forgeIntro" hidden>
   <h2>Кузница</h2><div class="forge-intro-actions">
-    <button class="btn btnGhost" id="manualMode">Ручная ковка</button>
-    <button class="btn btnGhost" id="openSettings">Настройки ковки</button>
+    <button class="btn btnGhost" id="openSettings">Сохранённые планы</button>
   </div>
 </div>
 <main class="workspace" id="forgeWorkspace" tabindex="-1" hidden>
@@ -117,7 +116,7 @@
     </div>
     <div class="forgeScale" aria-hidden="true">
       <div class="forgeTrack">
-        <span id="forgeTrackFill"></span><i class="forgePointer forgePointerTarget" id="red"></i>
+        <i class="forgePointer forgePointerTarget" id="red"></i>
         <i class="forgePointer forgePointerCurrent" id="green"></i>
       </div>
       <div class="forgeTicks">
@@ -130,37 +129,35 @@
         <span style="--tick:100%">150</span>
       </div>
     </div>
-    <div class="forgePositionFooter">
-      <div class="forgeSeed"><span id="seedStatus"></span><button class="btn btnGhost" id="seedLink">Изменить сид</button></div>
-      <button id="calc" class="btn btnPrimary">Рассчитать ковку</button>
+    <div class="forgePositionFooter" id="forgeSeed">
+      <label class="forgeSeed" for="seed">Сид мира
+        <input id="seed" class="control" inputmode="text" autocomplete="off" placeholder="Из команды /seed" aria-describedby="seedStatus">
+      </label>
+      <span id="seedStatus" role="status"></span>
     </div>
+    <details id="forgeHistory">
+      <summary>Последние действия в Minecraft</summary>
+      <p class="small">Если ковка уже начата, укажи до трёх последних действий, чтобы учесть их при расчёте.</p>
+      <div id="history" class="row3"></div>
+    </details>
   </section>
   <section class="forgePlan" aria-labelledby="forgePlanHeading">
     <div class="forgePlanHeading">
-      <h3 id="forgePlanHeading">Последовательность действий</h3>
+      <h3 id="forgePlanHeading">Инструкция по ковке</h3>
       <span id="forgeActionCount" class="forgeActionCount" aria-live="polite" hidden></span>
     </div>
-    <div class="forgeProgress" id="forgeProgress" hidden>
-      <div><progress id="forgeProgressBar" value="0" max="1" aria-label="Выполненные шаги"></progress><span id="forgeProgressText" aria-live="polite"></span></div>
-      <button class="btn btnPrimary" id="forgeAdvance" type="button">Отметить действие</button>
-    </div>
     <div id="forgeRequirements" hidden></div>
+    <div id="forgeViews" class="forgeViews" role="group" aria-label="Вид инструкции" hidden>
+      <button type="button" class="btn btnGhost" data-forge-view="list" aria-pressed="true">Компактный список</button>
+      <button type="button" class="btn btnGhost" data-forge-view="icons" aria-pressed="false">Игровые иконки</button>
+    </div>
     <div id="result" aria-live="polite"></div>
     <div class="forgePlanActions">
-      <button class="btn btnGhost" id="copyPlan">Копировать</button>
+      <button class="btn btnPrimary" id="copyPlan">Копировать инструкцию</button>
       <button class="btn btnGhost" id="savePlan">Сохранить план</button>
-      <button class="btn btnGhost" id="forgeCompact" type="button" aria-pressed="false">Компактный вид</button>
+      <span class="small" id="forgeCopyStatus" role="status"></span>
     </div>
   </section>
-  <details id="advanced">
-    <summary>Расширенные настройки ковки</summary>
-    <div class="forgeAdvancedBody">
-      <fieldset><legend>Обязательные действия рецепта</legend><div class="rulesGrid" id="rules"></div></fieldset>
-      <fieldset><legend>Последние действия</legend><div class="row3" id="history"></div></fieldset>
-      <fieldset><legend>Симуляция действий</legend><div class="pad" id="actionPad"></div></fieldset>
-      <button class="btn btnGhost" id="resetWork">Сбросить ковку</button>
-    </div>
-  </details>
 </section>
 </main>
 <main id="alloyWorkspace" tabindex="-1" hidden aria-labelledby="alloyTitle">
@@ -260,9 +257,8 @@
 </div><div class="tabs catalogTabs" aria-label="Коллекция"><button id="emiAll" aria-pressed="true">Все</button><button id="emiFav" aria-pressed="false">☆ Избранное</button><button id="emiRecent" aria-pressed="false">Недавние</button></div><div class="catalogTools"><div class="catalogView" aria-label="Вид каталога"><button id="emiViewList" class="btn btnGhost" aria-pressed="true" title="Список">Список</button><button id="emiViewGrid" class="btn btnGhost" aria-pressed="false" title="Сетка">Сетка</button><button id="emiViewDetail" class="btn btnGhost" aria-pressed="false" title="Подробная карточка">Карточка</button></div><details class="catalogPrefs"><summary>Вид</summary><div class="catalogPrefsBody"><label for="emiIconSize">Размер иконок</label><select id="emiIconSize" class="select"><option value="small">Маленькие</option><option value="normal">Обычные</option><option value="large">Крупные</option></select><label for="emiCatalogWidth">Ширина каталога</label><select id="emiCatalogWidth" class="select"><option value="compact">Узкий</option><option value="normal">Обычный</option><option value="wide">Широкий</option></select><label for="emiSort">Сортировка</label><select id="emiSort" class="select"><option value="auto">По запросу</option><option value="az">По названию</option><option value="za">По названию в обратном порядке</option></select><button id="emiClearRecent" class="btn btnGhost" type="button">Очистить историю</button></div></details></div><div class="catalogStatus"><div id="emiStatus" class="emiStatus" role="status">База ещё не загружена.</div><button id="emiRetry" class="btn btnGhost" hidden>Повторить загрузку</button><button id="emiReset" class="btn btnGhost" disabled>Сбросить</button></div><div id="emiList" class="craftList"></div><div class="emiPage"><button id="emiPrev" class="btn btnGhost" aria-label="Предыдущая страница каталога" disabled>‹</button><span id="emiPageText" class="small" role="status"></span><button id="emiNext" class="btn btnGhost" aria-label="Следующая страница каталога" disabled>›</button></div><details class="collapsible offlineSettings" id="offlineSettings"><summary>Офлайн-режим <span id="offlineIndicator" class="offlineIndicator">Не скачан</span></summary><p class="small">Рецепты, русский и английский каталог, геология и оригинальные иконки. Около 188 МБ на диске. После загрузки сайт можно открывать без интернета.</p><div id="offlineStatus" class="small" role="status">Проверка хранилища…</div><progress id="offlineProgress" max="1" value="0" aria-label="Загрузка базы"></progress><div class="offlineActions"><button id="offlineDownload" class="btn btnPrimary" disabled>Скачать базу</button><button id="offlineStop" class="btn btnGhost" hidden>Остановить</button><button id="offlineDelete" class="btn btnGhost" disabled>Удалить скачанное</button></div></details><details class="collapsible"><summary>Источник и локальная копия</summary><button id="emiRefresh" class="btn btnGhost">Обновить базу</button><p class="small">Скачай официальный архив 0.13.18, распакуй его полностью и выбери папку bundles/tfg-0.13.18 (в ней должны быть items-lang и recipes). Файлы читаются в браузере, не загружаются на наш сервер.</p><a href="https://github.com/TerraFirmaGreg-Team/RecipeBook-Modern/releases/tag/site-tfg-0.13.18-03b0535" target="_blank" rel="noopener">Архив 0.13.18 (1,21 ГБ)</a><input id="emiFolder" type="file" webkitdirectory multiple class="control" style="margin-top:10px"></details></section><section id="emiDetail" class="panel"><div class="craftBreadcrumb"><div class="recipeHistory"><button id="emiBack" class="btn btnGhost" disabled>Назад</button><button id="emiForward" class="btn btnGhost" disabled>Вперёд</button><button id="emiToCatalog" class="btn btnGhost">К каталогу</button></div><span id="emiTrail" class="small">Выбери предмет</span></div><div id="emiContent" class="emiDetails"><div class="recipeEmpty"><div class="emptySlots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h2>Рецепт не выбран</h2><p>Выбери предмет в каталоге, чтобы открыть его рецепты.</p></div></div></section></div></main>
 <main id="farmWorkspace" tabindex="-1" hidden><div class="intro sectionTitle"><h2>Сельское хозяйство</h2><a href="https://terrafirmagreg-team.github.io/Field-Guide-Modern/ru_ru/index.html" target="_blank" rel="noopener">Справочник TFG ↗</a></div><div class="farmLayout"><aside class="panel farmSidebar"><h2 class="panelHeading">Справочник фермы</h2><nav id="farmNav" aria-label="Темы сельского хозяйства"></nav><div class="farmSideNote">TFG Modern 0.13.18<br>Практические советы и ориентиры TFC 1.20.1</div></aside><section class="panel farmArticle" id="farmArticle" aria-live="polite"></section></div></main>
 <main id="cookingWorkspace" tabindex="-1" hidden aria-label="Кулинария"></main>
-<main id="geoWorkspace" tabindex="-1" hidden><div class="intro sectionTitle"><h2>Геология</h2><a href="https://github.com/TerraFirmaGreg-Team/Modpack-Modern/tree/0.13.18/kubejs/data/tfg/worldgen/configured_feature" target="_blank" rel="noopener">Конфигурации генерации 0.13.18 ↗</a></div><div class="farmLayout"><aside class="panel farmSidebar"><h2 class="panelHeading">Справочник геолога</h2><nav id="geoNav" aria-label="Разделы геологии"></nav><div class="farmSideNote">TFG Modern 0.13.18<br>Высоты генерации — координаты Y, а не глубина от поверхности.</div></aside><section class="panel farmArticle" id="geoArticle"></section></div></main><main id="multiWorkspace" tabindex="-1" hidden><div class="intro sectionTitle"><h2>Мультиблочные механизмы</h2><span class="small">Атлас конструкций · TFG 0.13.18</span></div><div class="farmLayout"><aside class="panel farmSidebar"><h2 class="panelHeading">Конструкции</h2><label class="small" for="multiSearch">Поиск по названию</label><input class="control" id="multiSearch" placeholder="Печь, реактор…"><label class="small" for="multiCategory">Категория</label><select class="select" id="multiCategory"><option value="">Все категории</option></select><nav id="multiNav" aria-label="Механизмы"></nav></aside><section class="panel farmArticle" id="multiArticle"></section></div></main><details class="panel tools" id="settings" hidden><summary style="font-weight:750;cursor:pointer">Настройки и дополнительные инструменты</summary><div class="toolsgrid">
-<div><label class="label" for="seed">Сид мира (команда /seed)</label><input id="seed" class="control" placeholder="Введите числовой сид"><p class="small">Сохраняется только в твоём браузере. Без сида укажи цель вручную. Сверяй автоматическую цель с игрой.</p>
-<details class="collapsible"><summary>Сохранённые планы</summary><div id="savedList" class="savedList" style="margin-top:12px"></div><button class="btn btnGhost" id="clearSaved" style="margin-top:10px">Очистить список</button></details></div>
+<main id="geoWorkspace" tabindex="-1" hidden><div class="intro sectionTitle"><h2>Геология</h2><a href="https://github.com/TerraFirmaGreg-Team/Modpack-Modern/tree/0.13.18/kubejs/data/tfg/worldgen/configured_feature" target="_blank" rel="noopener">Конфигурации генерации 0.13.18 ↗</a></div><div class="farmLayout"><aside class="panel farmSidebar"><h2 class="panelHeading">Справочник геолога</h2><nav id="geoNav" aria-label="Разделы геологии"></nav><div class="farmSideNote">TFG Modern 0.13.18<br>Высоты генерации — координаты Y, а не глубина от поверхности.</div></aside><section class="panel farmArticle" id="geoArticle"></section></div></main><main id="multiWorkspace" tabindex="-1" hidden><div class="intro sectionTitle"><h2>Мультиблочные механизмы</h2><span class="small">Атлас конструкций · TFG 0.13.18</span></div><div class="farmLayout"><aside class="panel farmSidebar"><h2 class="panelHeading">Конструкции</h2><label class="small" for="multiSearch">Поиск по названию</label><input class="control" id="multiSearch" placeholder="Печь, реактор…"><label class="small" for="multiCategory">Категория</label><select class="select" id="multiCategory"><option value="">Все категории</option></select><nav id="multiNav" aria-label="Механизмы"></nav></aside><section class="panel farmArticle" id="multiArticle"></section></div></main><details class="panel tools" id="settings" hidden><summary style="font-weight:750;cursor:pointer">Планы и каталог рецептов</summary><div class="toolsgrid">
+<div><details class="collapsible" id="savedPlans"><summary>Сохранённые планы</summary><div id="savedList" class="savedList" style="margin-top:12px"></div><button class="btn btnGhost" id="clearSaved" style="margin-top:10px">Очистить список</button></details></div>
 <div>
 <details class="collapsible"><summary>Импорт и экспорт рецептов</summary><label class="label" for="folder">Папка JSON</label><input id="folder" type="file" webkitdirectory multiple class="control"><label class="label" for="files">Отдельные JSON</label><input id="files" type="file" accept=".json" multiple class="control"><p id="importStatus" class="small"></p><button id="exportDB" class="btn btnGhost">Экспорт каталога</button></details></div></div></details>
 <div hidden><span id="statRecipes"></span><span id="statMetals"></span><span id="statFavs"></span><span id="statSaved"></span><button id="toggleFavOnlyTop"></button><button id="scrollToSelected"></button></div>
@@ -288,22 +284,30 @@
 <script src="assets/localization/ru.js"></script>
 <script src="assets/forge/recipes.js"></script>
 <script src="assets/forge/model.js"></script>
+<script src="assets/forge/instruction.js"></script>
 <script>
 const forgeAction=gameLocalization.actions;
 const A=[[forgeAction.hit_light,-3,'hit'],[forgeAction.hit_medium,-6,'hit'],[forgeAction.hit_hard,-9,'hit'],[forgeAction.draw,-15,'draw'],[forgeAction.punch,2,'punch'],[forgeAction.bend,7,'bend'],[forgeAction.upset,13,'upset'],[forgeAction.shrink,16,'shrink']];
-const types=[['','Нет'],['hit','Удар (любой)'],...A.slice(3).map(([name,,id])=>[id,name])];
-const orders=[['last','Последний'],['second','Предпоследний'],['third','Третий с конца'],['not','Не последний'],['any','Любой из трёх']];
+const types=[['hit','Удар (любой)'],...A.slice(3).map(([name,,id])=>[id,name])];
+const orders=[['last','Последний'],['second','2-й с конца'],['third','3-й с конца'],['not','Не последний'],['any','Любой из трёх']];
 const DB=forgeCatalogData.rows.slice();
 const officialForgeIds=new Set(DB.map(row=>row[0]));
 const $=id=>document.getElementById(id);
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function options(a){return a.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}
-for(let i=0;i<3;i++){
-  $('rules').insertAdjacentHTML('beforeend',`<select id="t${i}" class="select">${options(types)}</select><select id="o${i}" class="select">${options(orders)}</select>`);
-  $('history').insertAdjacentHTML('beforeend',`<select id="h${i}" class="select">${options([['','Нет'],...types.slice(1)])}</select>`);
-}
+const forgeHistoryFields=['Третье с конца','Предпоследнее','Последнее'].map(title=>{
+  const label=document.createElement('label');
+  label.textContent=title;
+  const field=document.createElement('select');
+  field.className='select';
+  field.append(new Option('Не указано',''),...types.map(([id,name])=>new Option(name,id)));
+  label.append(field);
+  $('history').append(label);
+  return field;
+});
+let archivedForgePlan=null;
+let forgeView=load('tfg-forge-view','list')==='icons'?'icons':'list';
 const readForgeCollection=key=>[...new Set(load(key,[]).map(canonicalForgeId))];
 let recent=readForgeCollection('tfg-recent'),recentOnly=false;
 let favorites=new Set(readForgeCollection('tfg-favorites')),favOnly=load('tfg-fav-only',false);
@@ -372,7 +376,7 @@ async function readForgeMaterials(recipeId,mapping){
   return mapping;
 }
 function renderForgeMaterials(){
-  const materials=$('forgeMaterials'),recipe=currentRecipe();
+  const materials=$('forgeMaterials'),recipe=archivedForgePlan?getRecipeById(archivedForgePlan.recipeId):currentRecipe();
   materials.hidden=!recipe;
   if(!recipe){materials.replaceChildren();return}
   const [id,title,,tier,,blank]=recipe, mapping=forgeAtlasMap?.[id];
@@ -613,7 +617,7 @@ function forgeVariant(row,grouped,duplicate){
   const [id,,metal,tier,category,blank]=row;
   const name=forgeDisplayName(row)||id;
   const localizedMetal=forgeMetalName(metal);
-  const selected=selectedId===id,favorite=favorites.has(id);
+  const selected=!archivedForgePlan&&selectedId===id,favorite=favorites.has(id);
   const entry=farmNode('div','itemCard forgeEntry'+(selected?' selected':''));
   const pick=farmNode('button','forgePick');
   const details=[grouped?'':localizedMetal,forgeTierLabel(tier),category,duplicate?blank:''].filter(Boolean).join(' · ');
@@ -639,7 +643,7 @@ function forgeVariant(row,grouped,duplicate){
   return entry;
 }
 function forgeGroup(key,rows,autoOpen){
-  const selected=rows.find(row=>row[0]===selectedId);
+  const selected=archivedForgePlan?null:rows.find(row=>row[0]===selectedId);
   const group=farmNode('details','forgeGroup');
   group.open=forgeGroupOpen.get(key)??autoOpen;
   group.dataset.selected=String(Boolean(selected));
@@ -735,14 +739,42 @@ for(const {label,category} of forgeQuickFilters){
   };
   $('quickChips').append(button);
 }
-function chooseRecipe(id,scroll=false){id=canonicalForgeId(id);if(id!=='manual'){recent=[id,...recent.filter(x=>x!==id)].slice(0,40);store('tfg-recent',recent);forgeRevealedRecipe=id}if(selectedId!==id){selectedId=id;$('start').value=0;$('target').value='';for(let i=0;i<3;i++)$('h'+i).value='';applyRecipeRules();if(id==='manual'){for(let i=0;i<3;i++){$('t'+i).value='';$('o'+i).value='last'}$('advanced').open=true}}store('tfg-selected',selectedId);renderAll(scroll);updateTarget();calc()}
+function chooseRecipe(id,scroll=false){
+  const recipe=getRecipeById(id);
+  if(!recipe)return;
+  id=recipe[0];
+  recent=[id,...recent.filter(item=>item!==id)].slice(0,40);
+  store('tfg-recent',recent);
+  forgeRevealedRecipe=id;
+  if(archivedForgePlan||selectedId!==id){
+    $('start').value=0;
+    $('target').value='';
+    $('forgeHistory').open=false;
+    for(const field of forgeHistoryFields)field.value='';
+  }
+  archivedForgePlan=null;
+  $('start').readOnly=false;
+  $('forgeSeed').hidden=$('forgeHistory').hidden=false;
+  selectedId=id;
+  store('tfg-selected',id);
+  updateTarget();
+  renderAll(scroll);
+  calc();
+}
 function toggleFavorite(id){favorites.has(id)?favorites.delete(id):favorites.add(id);store('tfg-favorites',[...favorites]);renderAll()}
 function renderSelected(){
   const box=$('selectedCard'),recipe=currentRecipe();
-  if(!recipe){
-    box.innerHTML=`<img class="bigIcon" src="${iconFor(['manual','Ручной режим','TFG',0,'Прочее','Любая заготовка',[]])}" alt=""><div><h3>Ручной режим</h3><p>Выбери рецепт в каталоге или задай позиции вручную.</p></div>`;
+  if(archivedForgePlan){
+    const archivedRecipe=getRecipeById(archivedForgePlan.recipeId);
+    const icon=archivedRecipe?forgeIconMarkup(archivedRecipe,'bigIcon'):'<img class="bigIcon" src="assets/brand/mark.svg" alt="">';
+    const subject=archivedRecipe?[forgeDisplayName(archivedRecipe),forgeMetalName(archivedRecipe[2]),
+      archivedRecipe[3]>=0?'Наковальня '+archivedRecipe[3]:''].filter(Boolean).join(' · '):'';
+    box.innerHTML=`${icon}<div><h3>${esc(archivedForgePlan.name||'Сохранённый план')}</h3>
+      ${subject?`<p class="forgeItemMeta">${esc(subject)}</p>`:''}
+      <p>Архивный расчёт · выбери рецепт в каталоге для нового плана.</p></div>`;
     return;
   }
+  if(!recipe)return;
   const [id,,material,tier,category]=recipe;
   const favorite=favorites.has(id);
   const label=favorite?'Убрать из избранного':'Добавить в избранное';
@@ -754,34 +786,10 @@ function renderSelected(){
     $('favToggle')?.focus({preventScroll:true});
   };
 }
-function applyRecipeRules(){const r=currentRecipe(); if(r){for(let i=0;i<3;i++){ $('t'+i).value=r[6][i]?.[0]||''; $('o'+i).value=r[6][i]?.[1]||'last'; }}}
-function rules(){return [0,1,2].map(i=>[$('t'+i).value,$('o'+i).value]).filter(r=>r[0])}
-function forgeRuns(plan){
-  const runs=[];
-  let position=plan.s;
-  for(const [index,action] of plan.p.entries()){
-    position+=A[action][1];
-    const run=runs.at(-1);
-    if(run?.action===action){
-      run.last=index+1;
-      run.position=position;
-    }else{
-      runs.push({action,first:index+1,last:index+1,position});
-    }
-  }
-  return runs;
-}
-function forgeStepRange(first,last){return first===last?String(first):first+'–'+last}
-function sequence(plan){
-  return forgeRuns(plan).map(({action,first,last})=>{
-    const repeat=last-first+1;
-    return `${forgeStepRange(first,last)}. ${A[action][0]}${repeat>1?' ×'+repeat:''}`;
-  }).join('\n');
-}
 function forgeActionIcon(action){
   return `<span class="forgeActionIcon" style="--forge-action:${action}" aria-hidden="true"></span>`;
 }
-let forgeCompleted=0;
+
 function renderForgeRequirements(activeRules){
   const box=$('forgeRequirements');
   box.hidden=!activeRules.length;
@@ -792,83 +800,150 @@ function renderForgeRequirements(activeRules){
     const chip=farmNode('span','forgeRequirement');
     const actionIndex=A.findIndex(row=>row[2]===action);
     if(actionIndex>=0)chip.innerHTML=forgeActionIcon(actionIndex);
-    const name=types.find(([id])=>id===action)?.[1]||action;
-    const position={last:'Последний',second:'2-й с конца',third:'3-й с конца',not:'Не последний',any:'Любой из трёх'}[order]||order;
     const label=farmNode('span','forgeRequirementText');
-    label.append(farmNode('span','',name),farmNode('small','',position));
+    label.append(farmNode('span','',types.find(([id])=>id===action)?.[1]||action),
+      farmNode('small','',orders.find(([id])=>id===order)?.[1]||order));
     chip.append(label);
     box.append(chip);
   }
 }
-function renderResult(){
-  const el=$('result'),count=$('forgeActionCount');
-  count.hidden=!current;
-  $('forgeProgress').hidden=!current;
-  renderForgeRequirements(current?.r||rules());
-  if(!current){el.textContent='Сначала рассчитай ковку.';return}
-  const total=forgeCompleted+current.p.length;
-  count.textContent='Всего действий: '+total;
-  $('forgeProgressBar').max=Math.max(1,total);
-  $('forgeProgressBar').value=total?forgeCompleted:1;
-  $('forgeProgressText').textContent=current.p.length
-    ?'Выполнено '+forgeCompleted+' из '+total+' · осталось '+current.p.length
-    :'План выполнен';
-  const next=$('forgeAdvance');
-  next.hidden=!current.p.length;
-  if(current.p.length){
-    const action=current.p[0];
-    next.innerHTML=forgeActionIcon(action)+'Отметить шаг';
-    next.setAttribute('aria-label','Отметить действие: '+A[action][0]);
-  }
-  const steps=forgeRuns(current).map(({action,first,last,position})=>{
-    const [name,delta]=A[action];
-    const repeat=last-first+1;
-    const displayNumber=n=>String(n).padStart(2,'0');
-    const range=first===last?displayNumber(forgeCompleted+first):displayNumber(forgeCompleted+first)+'–'+displayNumber(forgeCompleted+last);
-    const badge=repeat>1?`<span class="forgeRepeat">×${repeat}</span>`:'<span aria-hidden="true"></span>';
-    return `<li class="forgeStep${first===1?' forgeStepNext':''}"><span class="forgeStepRange" aria-label="Шаги ${range}">${range}</span>${forgeActionIcon(action)}<strong>${esc(name)}</strong><span class="forgeDelta ${delta>0?'pos':'neg'}">${delta>0?'+':''}${delta}</span>${badge}<span class="forgeStepEnd">→ ${position}</span></li>`;
-  }).join('');
-  el.innerHTML=steps?`<ol class="forgeSteps" role="list">${steps}</ol>`:'Цель уже достигнута.';
+
+function forgeStepLabel(step){
+  return step.number+'. '+step.name+' ('+forgeSignedDelta(step.delta)+') → '+step.position+
+    (step.required?' · обязательное действие':'');
 }
+function forgeResultPosition(step){
+  return `<span class="forgeStepEnd" data-step="${step.number}">${step.position}</span>`;
+}
+function forgeVisualStep(step){
+  const {number,action,name,delta,required}=step;
+  return `<li class="forgeTile${required?' forgeStepRequired':''}" aria-label="${esc(forgeStepLabel(step))}">
+    <span class="forgeStepRange">${number}</span>${forgeActionIcon(action)}<strong>${esc(name)}</strong>
+    <div class="forgeTileNumbers"><span class="forgeDelta ${delta>0?'pos':'neg'}">${forgeSignedDelta(delta)}</span>${forgeResultPosition(step)}</div></li>`;
+}
+function forgeCompactRun(run){
+  const first=run[0],last=run.at(-1),repeat=run.length;
+  const range=repeat===1?String(first.number):first.number+'–'+last.number;
+  const numbers=run.map(forgeResultPosition).join('<span class="forgePositionSeparator" aria-hidden="true">→</span>');
+  return `<li class="forgeStep${repeat>1?' forgeStepRepeated':''}${first.required?' forgeStepRequired':''}" aria-label="${esc(run.map(forgeStepLabel).join('; '))}">
+    <span class="forgeStepRange">${range}</span>${forgeActionIcon(first.action)}<strong>${esc(first.name)}</strong>
+    <span class="forgeDelta ${first.delta>0?'pos':'neg'}">${forgeSignedDelta(first.delta)}</span>
+    ${repeat>1?`<span class="forgeRepeat">×${repeat}</span>`:''}
+    <span class="forgeStepPositions">${numbers}</span></li>`;
+}
+
+function renderResult(message=''){
+  const output=$('result'),count=$('forgeActionCount');
+  count.hidden=!current;
+  $('forgeViews').hidden=!current?.p.length;
+  $('copyPlan').disabled=!current;
+  $('savePlan').disabled=!current||Boolean(archivedForgePlan);
+  renderForgeRequirements(current?.r||currentRecipe()?.[6]||[]);
+  if(!current){
+    output.replaceChildren(farmNode('p','empty',message||'Введи сид мира или укажи целевую позицию с игровой наковальни.'));
+    return;
+  }
+  count.textContent='Всего действий: '+current.p.length;
+  const steps=forgeInstructionSteps(current);
+  const visual=forgeView==='icons';
+  const lines=visual?steps.map(forgeVisualStep):forgeInstructionRuns(steps).map(forgeCompactRun);
+  output.innerHTML=steps.length?`<ol class="${visual?'forgeTiles':'forgeSteps'}" role="list">${lines.join('')}</ol>`:
+    '<p class="empty">Цель уже достигнута. Дополнительные действия не нужны.</p>';
+}
+
 function renderForgePositions(start,target){
   for(const [id,value] of [['green',start],['red',target]]){
-    const valid=value!==''&&Number.isInteger(Number(value))&&Number(value)>=0&&Number(value)<=FORGE_LIMIT;
+    const valid=forgePositionValid(value);
     $(id).hidden=!valid;
     if(valid)$(id).style.left=Number(value)/FORGE_LIMIT*100+'%';
-    if(id==='green')$('forgeTrackFill').style.width=valid?Number(value)/FORGE_LIMIT*100+'%':'0%';
   }
 }
-function calc(){forgeCompleted=0;$('forgeProgress').hidden=true;renderForgeRequirements(rules());$('forgeActionCount').hidden=true;renderForgePositions($('start').value,$('target').value);const s=+$('start').value,t=+$('target').value,r=rules(); let h=[0,1,2].map(i=>$('h'+i).value).filter(Boolean); while(h.length<3)h.unshift(''); if(!$('target').value){$('result').innerHTML='<div class="empty">Укажи целевую позицию или введи сид мира в настройках.</div>';current=null;return} if(!$('start').value||![s,t].every(v=>Number.isInteger(v)&&v>=0&&v<=FORGE_LIMIT)){$('result').innerHTML='<div class="empty">Введите целые значения от 0 до 150.</div>';current=null;return} let p=solve(s,t,r,h); if(!p){$('result').innerHTML='<div class="empty">Нет решения. Проверь требования рецепта, сид или историю действий.</div>'; current=null; return;} current={s,t,r,h,p}; renderResult(); }
-function updateTarget(){let seed=$('seed').value.trim(),id=selectedId;let good=/^-?\d+$/.test(seed)&&BigInt(seed)>=-(1n<<63n)&&BigInt(seed)<(1n<<63n)&&!!getRecipeById(id); $('target').readOnly=good; if(good){$('target').value=seedTarget(seed,id); $('seedStatus').textContent='Цель по сиду мира';} else $('seedStatus').textContent=seed?'Автоцель недоступна — укажи вручную.':'Без сида: введи цель вручную.'; }
-function renderSaved(){const list=$('savedList'); list.innerHTML=''; if(!saved.length){list.innerHTML='<div class="favEmpty">Пока нет сохранённых планов.</div>';return;} saved.forEach((c,i)=>{ const r=getRecipeById(c.recipeId)||null; const item=document.createElement('div'); item.className='savedItem'; item.innerHTML=`${forgeIconMarkup(r||['manual',c.name||'План','TFG',0,'Прочее','',[]],"icon")}<div class="grow"><div class="title">${esc(c.name||'План')}</div><div class="sub">${c.p.length} действий${r?' · '+esc(forgeDisplayName(r)):''}</div></div>`; const open=document.createElement('button'); open.className='btn btnGhost'; open.textContent='Загрузить'; open.onclick=()=>{ selectedId=r?.[0]||'manual';
-    store('tfg-selected',selectedId);
-    $('start').value=c.s;
-    $('target').value=c.t;
-    const planRules=r&&officialForgeIds.has(selectedId)&&!c.customRules?r[6]:c.r;
-    for(let k=0;k<3;k++){
-      $('t'+k).value=planRules[k]?.[0]||'';
-      $('o'+k).value=planRules[k]?.[1]||'last';
-      $('h'+k).value=c.h[k]||'';
-    }
-    $('target').readOnly=false;
-    $('seedStatus').textContent=c.recipeId&&canonicalForgeId(c.recipeId)!==c.recipeId
-      ?'Сохранённая цель · сверь с наковальней'
-      :'Сохранённая цель плана';
-    // Older plans used the previous catalog's ID and rule semantics.
-    if(!c.format&&r&&officialForgeIds.has(selectedId)&&/^-?\d+$/.test($('seed').value.trim())){
-      updateTarget();
-    }
-    renderAll(true);
-    const target=Number($('target').value);
-    const history=c.h.slice(-3);
-    while(history.length<3)history.unshift('');
-    forgeCompleted=0;
-    if(planReachesTarget(c.s,target,planRules,history,c.p)){
-      current={s:c.s,t:target,r:planRules,h:history,p:c.p};
-      renderForgePositions(c.s,target);
-      renderResult();
-    }else calc(); }; const del=document.createElement('button'); del.className='btn btnDanger'; del.style.padding='10px 12px'; del.textContent='✕'; del.onclick=()=>{saved.splice(i,1); store('tfg-forge-ru',saved); renderAll();}; item.append(open,del); list.append(item); }); }
-function renderActionPad(){const pad=$('actionPad'); pad.innerHTML=''; A.forEach(([n,d,t],i)=>{ const b=document.createElement('button'); b.className='actionBtn '+(d<0?'minus':'plus'); b.innerHTML=`${forgeActionIcon(i)}<span><strong>${esc(n)}</strong><span class="forgeDelta ${d>0?'pos':'neg'}"> ${d>0?'+':''}${d}</span></span>`; b.onclick=()=>{ let v=Number($('start').value)+d; if(v<0||v>FORGE_LIMIT){ alert('За пределами шкалы: значение должно оставаться от 0 до 150.'); return; } let h=[0,1,2].map(k=>$('h'+k).value).filter(Boolean); h.push(t); h=h.slice(-3); while(h.length<3)h.unshift(''); h.forEach((x,k)=>$('h'+k).value=x); $('start').value=v; calc(); }; pad.append(b); }); }
+function forgePositionValid(value){
+  const number=Number(value);
+  return value!==''&&Number.isInteger(number)&&number>=0&&number<=FORGE_LIMIT;
+}
+function forgeHistory(values){
+  const history=values.filter(Boolean).slice(-3);
+  while(history.length<3)history.unshift('');
+  return history;
+}
+function calc(){
+  if(archivedForgePlan)return;
+  const start=$('start').value,target=$('target').value;
+  renderForgePositions(start,target);
+  current=null;
+  const recipe=currentRecipe();
+  if(!recipe||target===''){renderResult();return}
+  if(![start,target].every(forgePositionValid)){renderResult('Введите целые значения от 0 до 150.');return}
+  const s=Number(start),t=Number(target),r=recipe[6];
+  const h=forgeHistory(forgeHistoryFields.map(field=>field.value));
+  const p=solve(s,t,r,h);
+  if(p)current={s,t,r,h,p};
+  renderResult('Нет решения. Проверь позиции и последние действия в Minecraft.');
+}
+function updateTarget(){
+  const seed=$('seed').value.trim(),recipe=currentRecipe();
+  const validSeed=/^-?\d+$/.test(seed)&&BigInt(seed)>=-(1n<<63n)&&BigInt(seed)<(1n<<63n);
+  const input=$('target');
+  $('seedStatus').textContent=validSeed?'Цель рассчитана по сиду мира.':seed?'Проверь числовой сид или укажи цель из игры.':'Без сида укажи цель с игровой наковальни.';
+  if(archivedForgePlan)return;
+  if(validSeed&&recipe)input.value=seedTarget(seed,recipe[0]);
+  else if(input.readOnly)input.value='';
+  input.readOnly=validSeed&&Boolean(recipe);
+}
+
+function openSavedForgePlan(plan){
+  const recipe=getRecipeById(plan.recipeId);
+  archivedForgePlan=recipe&&!plan.customRules?null:plan;
+  if(recipe)selectedId=recipe[0];
+  if(!archivedForgePlan)store('tfg-selected',selectedId);
+  const target=$('target');
+  $('start').readOnly=target.readOnly=Boolean(archivedForgePlan);
+  $('forgeSeed').hidden=$('forgeHistory').hidden=Boolean(archivedForgePlan);
+  $('start').value=plan.s;
+  target.value=plan.t;
+  const history=forgeHistory(plan.h||[]);
+  forgeHistoryFields.forEach((field,index)=>field.value=history[index]);
+  $('forgeHistory').open=history.some(Boolean);
+
+  if(!plan.format&&!archivedForgePlan&&officialForgeIds.has(selectedId)&&$('seed').value.trim())updateTarget();
+  else $('seedStatus').textContent='Цель из сохранённого плана.';
+  // An old saved custom calculation stays available as a read-only instruction.
+  const rules=archivedForgePlan?plan.r:recipe[6];
+  const t=Number(target.value);
+  current=null;
+  if(planReachesTarget(plan.s,t,rules,history,plan.p))current={s:plan.s,t,r:rules,h:history,p:plan.p};
+  renderAll(true);
+  renderForgePositions(plan.s,target.value);
+  if(!current&&!archivedForgePlan)calc();
+  else renderResult('Эту сохранённую последовательность не удалось проверить.');
+}
+function renderSaved(){
+  const list=$('savedList');
+  list.replaceChildren();
+  if(!saved.length){
+    list.append(farmNode('div','favEmpty','Пока нет сохранённых планов.'));
+    return;
+  }
+  for(const [index,plan] of saved.entries()){
+    const recipe=getRecipeById(plan.recipeId),item=farmNode('div','savedItem');
+    item.innerHTML=recipe?forgeIconMarkup(recipe,'icon'):'<img class="icon" src="assets/brand/mark.svg" alt="">';
+    const details=farmNode('div','grow');
+    details.append(farmNode('div','title',plan.name||'План'),
+      farmNode('div','sub',plan.p.length+' действий'+(recipe?' · '+forgeDisplayName(recipe):'')));
+    const open=farmNode('button','btn btnGhost','Открыть');
+    open.onclick=()=>openSavedForgePlan(plan);
+    const remove=farmNode('button','btn btnDanger','×');
+    remove.setAttribute('aria-label','Удалить '+(plan.name||'план'));
+    remove.onclick=()=>{
+      saved.splice(index,1);
+      store('tfg-forge-ru',saved);
+      renderAll();
+    };
+    item.append(details,open,remove);
+    list.append(item);
+  }
+}
 function isRow(r){return Array.isArray(r)&&r.length===7&&typeof r[0]==='string'&&typeof r[1]==='string'&&typeof r[2]==='string'&&Number.isInteger(r[3])&&typeof r[4]==='string'&&typeof r[5]==='string'&&Array.isArray(r[6])&&r[6].length<=3&&r[6].every(x=>Array.isArray(x)&&types.some(t=>t[0]===x[0]&&x[0])&&orders.some(t=>t[0]===x[1]))}
 async function importFiles(files){let rows=[],skipped=0; for(const file of files){ if(!file.name.endsWith('.json')) continue; try{ let j=JSON.parse(await file.text()); if(Array.isArray(j)){ rows.push(...j.filter(isRow)); continue; } if(j.type!=='tfc:anvil'){ skipped++; continue; } let path=file.webkitRelativePath||'',m=path.match(/(?:^|\/)data\/([^/]+)\/recipes\/(.+)\.json$/),id=m?m[1]+':'+m[2]:prompt('Введите полный ID рецепта для '+file.name,'tfc:anvil/'+file.name.replace(/\.json$/,'')); if(!id)continue; let item=j.result?.item||j.result?.stack?.item||id, rr=[id,String(item),'Импорт',j.tier??-1,'Импорт',JSON.stringify(j.input),j.rules.map(x=>{let [a,...b]=x.toLowerCase().split('_');return [a,({not_last:'not',second_last:'second',third_last:'third'})[b.join('_')]||b.join('_')]})]; if(isRow(rr))rows.push(rr); else skipped++; } catch{ skipped++; } } const custom=rows.filter(row=>!officialForgeIds.has(canonicalForgeId(row[0]))); skipped+=rows.length-custom.length; rows=custom; merge(rows); let map=new Map([...imported,...rows].map(r=>[r[0],r])); imported=[...map.values()]; store('tfg-imported',imported); initializeForgeCatalog(); renderAll(); $('importStatus').textContent=`Импортировано: ${rows.length}; пропущено: ${skipped}. Всего в каталоге: ${DB.length}.`; }
 function renderAll(scroll=false){
@@ -884,40 +959,61 @@ $('favOnly').onclick=()=>setForgeCollection({favorite:true});
 $('allTab').onclick=()=>setForgeCollection();
 $('recentTab').onclick=()=>setForgeCollection({recent:true});
 $('showAll').onclick=()=>{clearForgeFilters();$('search').focus()};
-function openSettings(){ $('settings').open=true;$('settings').scrollIntoView({behavior:'smooth',block:'start'}); }
-$('openSettings').onclick=openSettings;$('seedLink').onclick=()=>{openSettings();$('seed').focus({preventScroll:true})};$('manualMode').onclick=()=>chooseRecipe('manual',true);
+$('openSettings').onclick=()=>{
+  $('settings').open=$('savedPlans').open=true;
+  $('savedPlans').scrollIntoView({block:'start'});
+  $('savedPlans').querySelector('summary').focus({preventScroll:true});
+};
 $('search').addEventListener('input',()=>renderForgeCatalog(true));
 for(const id of ['metal','category','forgeTier'])$(id).addEventListener('change',()=>renderForgeCatalog(true));
-$('seed').value=load('tfg-seed',''); $('seed').addEventListener('change',()=>{store('tfg-seed',$('seed').value); updateTarget(); calc();});
-$('start').addEventListener('input',calc); $('target').addEventListener('input',calc); for(let i=0;i<3;i++){ $('t'+i).addEventListener('change',calc); $('o'+i).addEventListener('change',calc); $('h'+i).addEventListener('change',calc); }
-$('calc').onclick=()=>{
+$('seed').value=load('tfg-seed','');
+$('seed').addEventListener('input',()=>{
+  store('tfg-seed',$('seed').value);
+  updateTarget();
   calc();
-  if(current&&matchMedia('(max-width:760px)').matches)$('forgePlanHeading').scrollIntoView({block:'start'});
-};
-$('forgeAdvance').onclick=()=>{
-  if(!current?.p.length)return;
-  const [,delta,type]=A[current.p[0]];
-  const position=current.s+delta,history=[...current.h.slice(1),type];
-  $('start').value=position;
-  history.forEach((value,i)=>$('h'+i).value=value);
-  current={...current,s:position,h:history,p:current.p.slice(1)};
-  forgeCompleted++;
-  renderForgePositions(position,current.t);
+});
+for(const id of ['start','target'])$(id).addEventListener('input',calc);
+for(const field of forgeHistoryFields)field.addEventListener('change',calc);
+const forgeViewButtons=[...$('forgeViews').querySelectorAll('button')];
+function syncForgeView(){
+  for(const button of forgeViewButtons)button.setAttribute('aria-pressed',String(forgeView===button.dataset.forgeView));
+}
+for(const button of forgeViewButtons)button.onclick=()=>{
+  forgeView=button.dataset.forgeView;
+  store('tfg-forge-view',forgeView);
+  syncForgeView();
   renderResult();
 };
-function setForgeCompact(value){
-  $('selectedTop').dataset.steps=value?'compact':'normal';
-  $('forgeCompact').setAttribute('aria-pressed',String(value));
-  store('tfg-forge-compact',value);
-}
-setForgeCompact(load('tfg-forge-compact',false));
-$('forgeCompact').onclick=()=>setForgeCompact($('selectedTop').dataset.steps!=='compact');
-$('savePlan').onclick=()=>{ if(!current){calc(); if(!current) return;} let rec=currentRecipe(); let name=prompt('Название сохранённого плана:', rec? rec[1]+' — '+rec[2] : 'Мой план'); if(name){ saved.push({...current,name,time:Date.now(),recipeId:selectedId,format:2,customRules:rec&&JSON.stringify(current.r)!==JSON.stringify(rec[6])}); store('tfg-forge-ru',saved); renderAll(); } };
-$('copyPlan').onclick=async()=>{ if(!current){calc();} if(current){ try{ await navigator.clipboard.writeText(sequence(current)); $('copyPlan').textContent='Скопировано'; setTimeout(()=>$('copyPlan').textContent='Копировать',1400); }catch{ prompt('Скопируй шаги вручную:', sequence(current)); } } };
+syncForgeView();
+$('savePlan').onclick=()=>{
+  if(!current||archivedForgePlan)return;
+  const recipe=currentRecipe();
+  const name=prompt('Название сохранённого плана:',forgeDisplayName(recipe));
+  if(!name)return;
+  saved.push({...current,name,time:Date.now(),recipeId:selectedId,format:2});
+  store('tfg-forge-ru',saved);
+  renderAll();
+};
+let forgeCopyTimer;
+$('copyPlan').onclick=async()=>{
+  if(!current)return;
+  const title=archivedForgePlan?.name||forgeDisplayName(currentRecipe());
+  const content=forgeInstructionText(title,current);
+  try{
+    await navigator.clipboard.writeText(content);
+    $('forgeCopyStatus').textContent='Инструкция скопирована.';
+    clearTimeout(forgeCopyTimer);
+    forgeCopyTimer=setTimeout(()=>$('forgeCopyStatus').textContent='',2500);
+  }catch{
+    prompt('Скопируй инструкцию:',content);
+  }
+};
 $('clearSaved').onclick=()=>{ if(confirm('Удалить все сохранённые планы?')){ saved=[]; store('tfg-forge-ru',saved); renderAll(); } };
-$('resetWork').onclick=()=>{ $('start').value=0; for(let i=0;i<3;i++) $('h'+i).value=''; calc(); };
 $('folder').onchange=e=>importFiles(e.target.files); $('files').onchange=e=>importFiles(e.target.files); $('exportDB').onclick=()=>{ let u=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'})),a=document.createElement('a'); a.href=u; a.download='tfg-recipes.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1000); };
-renderActionPad(); if(!getRecipeById(selectedId))selectedId='manual'; applyRecipeRules(); updateTarget(); renderAll(); calc();
+if(!currentRecipe())selectedId='tfc:anvil/copper_sheet';
+updateTarget();
+renderAll();
+calc();
 
 const initialSection=load('tfg-section','home');
 try{
