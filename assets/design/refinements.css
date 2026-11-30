@@ -9,24 +9,7 @@
 .forgePositionPanel,.forgePlan { border:1px solid var(--line); }
 .forgePosition :is(input,span) { font-variant-numeric:tabular-nums; }
 .forgeTrack { position:relative; }
-#forgeTrackFill { position:absolute; inset:0 auto 0 0; width:0; background:#8bb69a58; border-radius:inherit; transition:width var(--motion) ease; }
 .forgePointer { transition:left var(--motion) ease; }
-.forgePlanHeading { padding-bottom:7px; border-bottom:1px solid var(--line); }
-.forgeProgress { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px; margin-bottom:12px; }
-.forgeProgress > div { display:grid; gap:4px; flex:1 1 175px; color:var(--muted); font-size:.8125rem; }
-.forgeProgress progress { display:block; width:100%; height:.45rem; border:0; border-radius:var(--radius); overflow:hidden; background:var(--bg); }
-.forgeProgress progress::-webkit-progress-bar { background:var(--bg); }
-.forgeProgress progress::-webkit-progress-value { background:var(--good); transition:width var(--motion) ease; }
-.forgeProgress progress::-moz-progress-bar { background:var(--good); }
-#forgeAdvance { display:flex; align-items:center; gap:7px; min-height:36px; }
-#forgeRequirements { display:flex; align-items:center; flex-wrap:wrap; gap:6px 9px; margin-bottom:10px; font-size:.8125rem; }
-#forgeRequirements strong { color:var(--muted); font-weight:600; }
-.forgeRequirement { display:flex; gap:4px; align-items:center; border-radius:var(--radius); padding:3px 6px; background:var(--bg2); }
-:is(#forgeAdvance,.forgeRequirement) .forgeActionIcon { width:19px;height:19px;background-size:152px 19px;background-position:calc(-19px * var(--forge-action)) 0; }
-.forgeStepNext { box-shadow:inset 2px 0 var(--accent); border-color:#74583b; }
-#selectedTop[data-steps=compact] .forgeSteps,:root[data-density=compact] .forgeSteps { gap:3px; }
-#selectedTop[data-steps=compact] .forgeStep,:root[data-density=compact] .forgeStep { min-height:32px; padding-block:2px; }
-#selectedTop[data-steps=compact] .forgeStep .forgeActionIcon { transform:scale(.8); }
 :root[data-density=compact] #forgeCatalog :is(.forgePick,.forgeGroup summary) { padding-block:4px; min-height:40px; }
 #emiWorkspace { --catalog-edge:var(--line); --catalog-well:var(--bg2); --catalog-accent:var(--accent2); --catalog-result:var(--good); }
 #emiWorkspace .workspace { grid-template-columns:minmax(285px,.82fr) minmax(0,1.8fr); gap:var(--layout-gap); }
@@ -104,11 +87,6 @@
 @media (max-width:530px){
   #forgeWorkspace,#emiWorkspace .workspace { gap:12px; }
   #selectedTop { padding:8px; }
-  .forgeProgress { align-items:stretch; }
-  #forgeAdvance { justify-content:center; width:100%; }
-  .forgePlanActions { flex-wrap:wrap; }
-  .forgePlanActions .btn { flex:1 1 120px; }
-  .forgeStepEnd { justify-self:end; }
   .geoY { min-width:60px; }
   .farmArticle .farmTable th,.farmArticle .farmTable td { padding:6px; font-size:.8125rem; }
   .farmTable :is(th,td) { white-space:normal; }
@@ -147,22 +125,8 @@
   .cropTable tr .crop-choice { grid-column:2; grid-row:3; text-align:start; }
   .crop-choice::before { content:"Сравнить"; margin-inline-end:5px; font-size:.75rem; color:var(--muted); }
 }
-.forgeRequirementText small { color:var(--muted); font-size:.75rem; }
-.forgeRequirementText small::before { content:" · "; }
 #globalResults .forgeAtlasBox { width:32px; height:32px; flex:none; }
 @media(max-width:530px){
-  .forgePositionFooter,.forgeProgress { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:7px; }
   .forgePositionFooter #calc { min-height:40px; padding:6px 9px; white-space:normal; }
-  #forgeAdvance { width:auto; padding-inline:8px; min-height:40px; }
-  #forgeRequirements { gap:3px; }
-  #forgeRequirements strong { flex-basis:100%; }
-  .forgeRequirement { flex:1 1 77px; padding:2px 3px; font-size:.75rem; }
-  .forgeRequirementText small { display:block; font-size:.6875rem; overflow-wrap:anywhere; }
-  .forgeRequirementText small::before { content:none; }
   #selectedTop { scroll-margin-top:63px; }
-}
-#forgePlanHeading { scroll-margin-top:70px; }
-@media(max-width:530px){
-  .forgePlanActions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
-  #forgeCompact { grid-column:1/-1; }
 }
