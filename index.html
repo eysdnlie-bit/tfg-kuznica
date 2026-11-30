@@ -1259,12 +1259,29 @@ function forgeOutputId(row){
 function forgeDisplayName(row){
   return forgeItemName(forgeOutputId(row),row[1].replace(/\s+×\s*\d+$/,''));
 }
+function forgeSearchRank({ids,names},query,words){
+  if(ids.includes(query))return 6;
+  if(names.includes(query))return 5;
+  if(names.some(name=>name.startsWith(query)))return 4;
+  if(names.some(name=>{
+    const nameWords=name.split(/[^\p{L}\p{N}×]+/u);
+    return words.every(word=>nameWords.includes(word));
+  }))return 3;
+  if(names.some(name=>words.every(word=>name.includes(word))))return 2;
+  if(ids.some(id=>words.every(word=>id.includes(word))))return 1;
+  return 0;
+}
 function initializeForgeCatalog(){
-  forgeCatalogEntries=DB.map(row=>({
-    row,key:forgeSearchText(row[1])||row[0],
-    search:forgeSearchText([...row.slice(0,6),forgeOutputId(row),forgeDisplayName(row),forgeMetalName(row[2]),forgeMetalKeys[row[2]],
-      gameLocalization.english(forgeOutputId(row)),forgeLabels.get(emiBaseId(forgeOutputId(row))),forgeEnglishLabels.get(emiBaseId(forgeOutputId(row)))].join(' '))
-  }));
+  forgeCatalogEntries=DB.map(row=>{
+    const [id,title,metal,tier,category,blank]=row;
+    const output=forgeOutputId(row),base=emiBaseId(output);
+    const ids=[id,output,base].filter(Boolean).map(forgeSearchText);
+    const names=[title,forgeDisplayName(row),gameLocalization.english(output),forgeLabels.get(base),forgeEnglishLabels.get(base)]
+      .filter(Boolean).map(forgeSearchText);
+    // A match in the blank or other metadata is searchable, but ranks below the result item.
+    const search=forgeSearchText([...ids,...names,metal,tier,category,blank,forgeMetalName(metal),forgeMetalKeys[metal]].join(' '));
+    return {row,key:forgeSearchText(title)||id,ids,names,search};
+  });
   forgeGroupTotals=new Map();
   for(const {key} of forgeCatalogEntries)forgeGroupTotals.set(key,(forgeGroupTotals.get(key)||0)+1);
   forgeCatalogEntries.sort((a,b)=>forgeCatalogOrder.compare(a.row[1],b.row[1])||
@@ -1290,13 +1307,16 @@ function forgeCatalogResults(){
       (!family||family.test(key))&&words.every(word=>search.includes(word));
   });
   if(recentOnly)entries.sort((a,b)=>recentOrder.get(a.row[0])-recentOrder.get(b.row[0]));
+  const matching=query?entries.map(entry=>({entry,rank:forgeSearchRank(entry,query,words)}))
+    .sort((a,b)=>b.rank-a.rank).map(({entry})=>entry):entries;
+  // A group takes its position from the highest-ranking matching variant.
   const groups=new Map();
-  for(const {key,row} of entries){
+  for(const {key,row} of matching){
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push(row);
   }
   const list=[...groups];
-  if(!recentOnly&&!favOnly)list.sort(([,a],[,b])=>
+  if(!query&&!recentOnly&&!favOnly)list.sort(([,a],[,b])=>
     Number(b.some(row=>favorites.has(row[0])))-Number(a.some(row=>favorites.has(row[0]))));
   return {groups:list,variants:entries.length,query,filters:[metal,category,tier].filter(Boolean).length};
 }
