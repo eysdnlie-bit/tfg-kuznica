@@ -48,7 +48,8 @@ def anvil_record(record, atlas):
         if widget["role"] not in ("input", "catalyst"):
             continue
         item = interaction_id(widget)
-        if item and re.search(r":(?:metal|rock)/anvil/", item):
+        if item and (re.search(r":(?:metal|rock)/anvil/", item) or
+                     item in {"tfg:vanadium_steel_anvil", "tfg:stainless_steel_anvil", "tfg:tungsten_anvil"}):
             anvil = anvil or atlas_id(item, atlas) or base_id(item)
         elif widget["role"] == "input":
             blanks.append(atlas_id(item, atlas) or base_id(item) if item else None)
@@ -57,6 +58,7 @@ def anvil_record(record, atlas):
         "output": icon,
         "input": blanks[0] if len(blanks) == 1 else None,
         "anvil": anvil,
+        "amount": outputs[0]["interaction"].get("amount", 1),
         "emi": record["id"],
     }
 
@@ -105,7 +107,8 @@ def output_icon_only(recipe_id, atlas):
 
 def build_index():
     atlas = json.loads((DATA / "icons/index.json").read_text())["items"]
-    database = json.loads(re.search(r"const DB=(.*?);\n", (ROOT / "index.html").read_text(), re.S)[1])
+    code = (ROOT / "assets/forge/recipes.js").read_text(encoding="utf-8")
+    database = json.loads(code.removeprefix("const forgeCatalogData = ").strip().removesuffix(";"))["rows"]
     exported = {}
     for shard in sorted((DATA / "shards").glob("*.json")):
         for path, record in json.loads(shard.read_text()).items():
@@ -146,7 +149,7 @@ def build_index():
         if row[0] not in exact_icons and by_type[item_type(row)]
     }
     return {
-        "schema": 3, "version": "0.13.18", "matched": len(matched),
+        "schema": 4, "version": "0.13.18", "matched": len(matched),
         "total": len(database), "aliases": aliases, "recipes": matched, "itemIcons": icons, "typeIcons": references,
     }
 
