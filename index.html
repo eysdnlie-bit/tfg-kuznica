@@ -1004,6 +1004,8 @@ button.recipeSlot:hover { outline: 2px solid var(--catalog-accent); }
 <details class="collapsible"><summary>Импорт и экспорт рецептов</summary><label class="label" for="folder">Папка JSON</label><input id="folder" type="file" webkitdirectory multiple class="control"><label class="label" for="files">Отдельные JSON</label><input id="files" type="file" accept=".json" multiple class="control"><p id="importStatus" class="small"></p><button id="exportDB" class="btn btnGhost">Экспорт каталога</button></details></div></div></details>
 <div hidden><span id="statRecipes"></span><span id="statMetals"></span><span id="statFavs"></span><span id="statSaved"></span><button id="toggleFavOnlyTop"></button><button id="scrollToSelected"></button></div>
 </div><footer><p class="mini">TFG 1.20.1 · Часть иконок — оригинальные текстуры TFC, остальные — условные. <a href="https://github.com/TerraFirmaCraft/TerraFirmaCraft/tree/1.20.x">Текстуры TerraFirmaCraft</a>. Каталог и автоматическую цель сверяй с JEI и своей версией сборки. <a href="https://github.com/Korben-Coffman/seed-to-steel-TerraFirmaGreg-/">Источник каталога</a>.</p></footer>
+<link rel="stylesheet" href="assets/craft-plan/style.css">
+<script src="assets/craft-plan/icons.js"></script>
 <script src="assets/localization/data.js"></script>
 <script src="assets/localization/ru.js"></script>
 <script>
@@ -1707,30 +1709,31 @@ function emiIcon(id,big=false,recipe=false){
   box.dataset.iconSize=JSON.stringify(big);
   if(recipe)box.dataset.recipeIcon='true';
   box.className='emiIconBox'+(big===true?' large':'');
+  const size=typeof big==='number'?big:big?64:40;
   const entry=emiIconEntry(id);
   const page=entry&&emiIcons.pages?.[entry.page];
   const file=page?.file||page?.src;
-  const size=typeof big==='number'?big:big?64:40;
-  if(file){
-    const url=emiUrl('icons/'+file);
-    if(url){
-      const sprite=document.createElement('span'),scale=size/(Number(emiIcons.cellSize)||32);
-      sprite.className='emiAtlas';
-      sprite.style.width=sprite.style.height=size+'px';
-      sprite.style.backgroundImage='url("'+url+'")';
-      sprite.style.backgroundSize=Number(page.width)*scale+'px '+Number(page.height)*scale+'px';
-      sprite.style.backgroundPosition=-entry.x*scale+'px '+ -entry.y*scale+'px';
-      box.append(sprite);
-      return box;
-    }
+  const url=file&&emiUrl('icons/'+file);
+  function addSprite(href,width,height,x,y,cell){
+    const sprite=document.createElement('span'),scale=size/cell;
+    sprite.className='emiAtlas';
+    sprite.style.width=sprite.style.height=size+'px';
+    sprite.style.backgroundImage='url("'+href+'")';
+    sprite.style.backgroundSize=width*scale+'px '+height*scale+'px';
+    sprite.style.backgroundPosition=-x*scale+'px '+-y*scale+'px';
+    box.append(sprite);
   }
-  box.className+=' fallback';
-  if(recipe){
-    box.classList.add('recipePlaceholder');
-    box.textContent='?';
-    box.setAttribute('aria-hidden','true');
+  if(url){
+    addSprite(url,Number(page.width),Number(page.height),entry.x,entry.y,Number(emiIcons.cellSize)||32);
     return box;
   }
+  const extra=craftExtraIcons.items[id]||craftExtraIcons.items[emiBaseId(id)];
+  if(extra){
+    addSprite('assets/craft-plan/icons.webp',craftExtraIcons.width,craftExtraIcons.height,...extra,32);
+    box.title='Текстура Minecraft · '+emiName(id);
+    return box;
+  }
+  box.className+=' fallback';
   const image=document.createElement('img');
   image.className='smartItemIcon';image.alt='';image.src=smartIconUrl(id,emiName(id));
   image.width=image.height=size;
@@ -2076,8 +2079,10 @@ async function recipeDisplayMeta(meta){
   const widgets=await Promise.all((meta.widgets||[]).map(async widget=>({...widget,interaction:await prepare(widget.interaction)})));
   return {...meta,widgets};
 }
+const blankEmiIcons=new Set(craftExtraIcons.blank);
 function emiIconEntry(id){
-  return emiIcons?.items?.[id]||emiIcons?.items?.[emiBaseId(id)];
+  const base=emiBaseId(id);
+  return (!blankEmiIcons.has(id)&&emiIcons?.items?.[id])||(!blankEmiIcons.has(base)&&emiIcons?.items?.[base]);
 }
 function tagValues(data){
   return (data?.values||[]).map(value=>typeof value==='string'?{id:value}:value).filter(value=>value?.id);
@@ -2203,7 +2208,9 @@ function isRecipeTool(widget,category){
   const item=recipeItem(widget.interaction);
   const anvil=['tfc:anvil','tfc:welding'].includes(category)&&
     (/:metal\/anvil\/|:rock\/anvil\//.test(item?.id||'')||item?.kind==='tag'&&/^tfc:.*anvils/.test(item.tag));
-  return anvil||item?.catalyst===true||item?.reusable===true||widget.catalyst===true;
+  const craftTool=['minecraft:crafting','create:automatic_shaped'].includes(category)&&
+    item?.kind==='tag'&&item.tagKind==='item'&&/^forge:tools\/(?:hammers|saws|wrenches|files|wire_cutters|screwdrivers|knives|mortars)$/.test(item.tag);
+  return anvil||craftTool||item?.catalyst===true||item?.reusable===true||widget.catalyst===true;
 }
 function recipeInputs(inputs,compact){
   if(!compact)return inputs;
@@ -2231,38 +2238,407 @@ function recipeInputs(inputs,compact){
 
 function planKey(i){
   if(!i)return '';
+  if(i.kind==='list'){
+    const options=recipeChoices(i).map(entry=>{
+      const amount=entry.amount==null&&entry.amountMb==null&&i.amount!=null?
+        planAmount({...entry,amount:i.amount}):planAmount(entry);
+      return [planKey(entry),amount];
+    });
+    return options.length&&options.every(([id,amount])=>id&&amount)?
+      'choice|'+JSON.stringify(options):'';
+  }
   if(i.kind==='tag'&&i.tag)return emiTagId(i.tag,i.tagKind);
   if(['item','fluid'].includes(i.kind)&&i.id)return i.kind+'|'+i.id;
   return '';
 }
+function planChoice(key){return key.startsWith('choice|')?JSON.parse(key.slice(7)):null}
+function planIsGroup(key){return key.startsWith('#')||key.startsWith('choice|')}
 function planId(key){return key.startsWith('#')?key:key.slice(key.indexOf('|')+1)}
-function planLabel(key){return key.startsWith('#')?'Группа: '+key:emiName(planId(key))}
-function planUnit(key){return key.startsWith('fluid|')||key.startsWith('#fluid:')?' мБ':''}
-function planAmount(i){let n=recipeQuantity(i)?.amount;return Number.isSafeInteger(n)&&n>0?n:null}
-function planParts(meta,key){if(!Array.isArray(meta?.widgets))return null;let inputs=new Map(),outputs=0,tools=new Set(),unknown=false;for(let w of meta.widgets){if(!['input','output'].includes(w.role))continue;let i=w.interaction,k=planKey(i);if(!k){unknown=true;continue}let n=planAmount(i);if(n===null){unknown=true;continue}if(w.role==='output'){if(k===key)outputs+=n;continue}if(isRecipeTool(w,meta.category)){tools.add(k);continue}inputs.set(k,(inputs.get(k)||0)+n)}if(!outputs||!inputs.size||unknown)return null;return {inputs,outputs,tools}}
-function planSafeAuto(cat){return ['minecraft:crafting','tfc:welding','tfc:anvil'].includes(cat)}
-function planOptions(data){let list=[];for(let [cat,ids] of Object.entries(data?.outputs||{})){if(!Array.isArray(ids))continue;for(let id of ids)if(typeof id==='string'&&!list.some(x=>x.id===id))list.push({id,cat})}return list.sort((a,b)=>Number(planSafeAuto(b.cat))-Number(planSafeAuto(a.cat))||a.cat.localeCompare(b.cat)||a.id.localeCompare(b.id))}
-async function buildProductionPlan({key,quantity,rootMeta,choices={},stock={},loadItem,loadRecipe,depthLimit=6,nodeLimit=100,active=()=>true}){let leaves=new Map(),used=new Map(),surplus=new Map(),inventory=new Map(),equipment=new Set(),warnings=new Set(),count=0;for(let [k,n] of Object.entries(stock))if(Number.isSafeInteger(n)&&n>0)inventory.set(k,n);
-function add(map,k,n){map.set(k,(map.get(k)||0)+n)}
-function leaf(node,reason){node.reason=reason;if(node.need)add(leaves,node.key,node.need);return node}
-async function walk(k,qty,path,depth,ancestors,forced){if(!active())throw Error('Отменено');let node={key:k,qty,need:qty,used:0,fromSurplus:0,children:[],options:[]};let available=inventory.get(k)||0,take=Math.min(available,qty);if(take){inventory.set(k,available-take);node.used=take;node.need-=take;add(used,k,take)}let spare=surplus.get(k)||0,from=Math.min(spare,node.need);if(from){surplus.set(k,spare-from);node.fromSurplus=from;node.need-=from}if(!node.need)return node;
-if(++count>nodeLimit||depth>depthLimit){warnings.add('Достигнут предел размера цепочки. Нераскрытые материалы включены в список.');return leaf(node,'Предел цепочки')}
-if(ancestors.has(k)){warnings.add('Обнаружен циклический рецепт; повторяющаяся ветка остановлена.');return leaf(node,'Цикл рецептов')}
-if(k.startsWith('#')){warnings.add('Теги — группы взаимозаменяемых ресурсов; конкретный вариант нужно выбрать в игре.');return leaf(node,'Любой предмет из группы')}
-let selected=choices[k],meta=forced||null;if(!forced){try{let data=await loadItem(planId(k));if(!active())throw Error('Отменено');node.options=planOptions(data)}catch(e){if(!active())throw e;warnings.add('Часть записей не удалось получить.');return leaf(node,'Нет данных о рецептах')}
-if(selected==='raw')return leaf(node,'Собрать / взять готовым');if(selected){if(!node.options.some(o=>o.id===selected))return leaf(node,'Выбранный рецепт недоступен');try{meta=await loadRecipe(selected)}catch(e){warnings.add('Часть рецептов не загрузилась.');return leaf(node,'Ошибка загрузки рецепта')}}else if(node.options.length===1&&planSafeAuto(node.options[0].cat)){try{meta=await loadRecipe(node.options[0].id)}catch(e){warnings.add('Часть рецептов не загрузилась.');return leaf(node,'Ошибка загрузки рецепта')}}else if(node.options.length){warnings.add('Некоторые способы изготовления ещё не выбраны.');return leaf(node,'Выбери рецепт или оставь материал готовым')}else return leaf(node,'Нет рецепта в экспорте')}
-if(!active())throw Error('Отменено');let parts=planParts(meta,k);if(!parts){warnings.add('Некоторые рецепты не содержат достаточно данных для точного расхода.');return leaf(node,'Неполные данные рецепта')}
-if(!planSafeAuto(meta.category))warnings.add('Для машинных рецептов проверь расходуемость инструментов, форм, катализаторов, вероятность выхода и энергию в EMI.');
-let batches=Math.ceil(node.need/parts.outputs);if(!Number.isSafeInteger(batches)||!Number.isSafeInteger(batches*parts.outputs)||[...parts.inputs.values()].some(n=>!Number.isSafeInteger(n*batches))){warnings.add('Слишком большое количество ресурсов.');return leaf(node,'Количество слишком велико')}
-node.recipe=meta.id;node.category=meta.category;node.batches=batches;node.produced=batches*parts.outputs;for(let tool of parts.tools)equipment.add(tool);let next=new Set(ancestors);next.add(k);for(let [child,n] of parts.inputs){node.children.push(await walk(child,n*batches,path+'/'+child,depth+1,next,null))}let extra=node.produced-node.need;if(extra>0)add(surplus,k,extra);return node}
-let tree=await walk(key,quantity,'root',0,new Set(),rootMeta);return {tree,leaves,used,surplus,equipment,warnings,count}}
-function openProductionPlanner(card,meta,outKey){let old=card.querySelector('.planPanel');if(old){old.remove();return}let panel=document.createElement('section');panel.className='planPanel';let h=document.createElement('h3');h.textContent='Расчёт ресурсов';let controls=document.createElement('div');controls.className='planControls';let label=document.createElement('label');label.textContent='Количество результата';label.className='small';let input=document.createElement('input');input.type='number';input.min='1';input.max='100000';input.step='1';input.value='1';input.className='control';label.append(input);let run=document.createElement('button');run.className='btn btnPrimary';run.textContent='Рассчитать';controls.append(label,run);let hint=document.createElement('p');hint.className='small';hint.textContent='Выбери способы изготовления промежуточных деталей. Расчёт учитывает целые партии, остатки и имеющиеся материалы. Формы, шансы и расход энергии проверяй в игре.';let status=document.createElement('div');status.className='planStatus';status.setAttribute('role','status');let body=document.createElement('div');panel.append(h,controls,hint,status,body);card.append(panel);let choices={},stock={},generation=0,last=null;let sourceGeneration=emiSourceGeneration;
-function icon(key){return emiIcon(planId(key).replace(/^#/,''))}
-function drawNode(n,root=false){let el=document.createElement('div');el.className='planNode';let line=document.createElement('div');line.className='planNodeLine';let name=document.createElement('span');name.className='planNodeName';name.textContent=planLabel(n.key);let amount=document.createElement('span');amount.className='planNodeAmount';amount.textContent='×'+n.qty+planUnit(n.key);line.append(icon(n.key),name,amount);el.append(line);let info=document.createElement('div');info.className='planNodeInfo';info.textContent=[n.used?'Со склада: '+n.used:'',n.fromSurplus?'Из остатка: '+n.fromSurplus:'',n.recipe?emiCategory(n.category)+' · '+n.batches+' операций':n.reason||''].filter(Boolean).join(' · ');if(info.textContent)el.append(info);if(!root&&n.options.length){let sel=document.createElement('select');sel.className='select';sel.setAttribute('aria-label','Способ изготовления '+planLabel(n.key));sel.append(new Option('Выбрать способ…',''),new Option('Взять готовым / собрать','raw'));for(let o of n.options)sel.append(new Option(emiCategory(o.cat)+' · '+o.id,o.id));sel.value=choices[n.key]||n.recipe||'';sel.onchange=()=>{choices[n.key]=sel.value;calculate()};el.append(sel)}if(n.children.length){let d=document.createElement('details');d.open=root||n.children.length<=3;let sum=document.createElement('summary');sum.textContent='Компоненты ('+n.children.length+')';d.append(sum);for(let c of n.children)d.append(drawNode(c));el.append(d)}return el}
-function draw(result){last=result;body.replaceChildren();let total=document.createElement('div');total.className='planTotals';let title=document.createElement('h3');title.textContent='Что нужно добыть или приготовить';total.append(title);let legend=document.createElement('div');legend.className='planTotalRow';legend.innerHTML='<span></span><span class="small">Материал</span><span class="planStock">Есть</span><span class="planStock">Не хватает</span>';total.append(legend);let keys=new Set([...result.leaves.keys(),...result.used.keys(),...Object.keys(stock).filter(k=>stock[k]>0)]);for(let k of [...keys].sort((a,b)=>planLabel(a).localeCompare(planLabel(b),'ru'))){let row=document.createElement('div');row.className='planTotalRow';let name=document.createElement('span');name.className='planResourceTitle';name.textContent=planLabel(k);let field=document.createElement('input');field.type='number';field.min='0';field.max='1000000000';field.step='1';field.className='control';field.value=stock[k]||0;field.setAttribute('aria-label','Есть '+planLabel(k));field.oninput=()=>{let n=Number(field.value);stock[k]=Number.isSafeInteger(n)&&n>=0?n:0};let val=document.createElement('strong');val.textContent=(result.leaves.get(k)||0)+planUnit(k);row.append(icon(k),name,field,val);total.append(row)}if(!keys.size){let p=document.createElement('p');p.className='small';p.textContent='Дополнительные ресурсы не требуются.';total.append(p)}body.append(total);if(result.equipment.size){let p=document.createElement('p');p.className='small';p.textContent='Оборудование (не расходуется): '+[...result.equipment].map(planLabel).join(', ');body.append(p)}if(result.warnings.size){let p=document.createElement('p');p.className='planWarning';p.textContent=[...result.warnings].join(' ');body.append(p)}let tree=document.createElement('details');tree.className='collapsible';tree.open=true;let sum=document.createElement('summary');sum.textContent='Дерево производства';tree.append(sum,drawNode(result.tree,true));body.append(tree);let foot=document.createElement('div');foot.className='planFooter';let copy=document.createElement('button');copy.className='btn btnGhost';copy.textContent='Копировать список';copy.onclick=async()=>{let t=planLabel(outKey)+' ×'+result.tree.qty+'\n'+[...result.leaves].map(([k,n])=>planLabel(k)+' ×'+n+planUnit(k)).join('\n');try{await navigator.clipboard.writeText(t);copy.textContent='Скопировано'}catch{prompt('Скопируй список:',t)}};foot.append(copy);body.append(foot)}
-async function calculate(){let qty=Number(input.value);if(!Number.isSafeInteger(qty)||qty<1||qty>100000){status.textContent='Введи целое число от 1 до 100 000.';return}let token=++generation,active=()=>token===generation&&sourceGeneration===emiSourceGeneration&&panel.isConnected;status.textContent='Рассчитываю цепочку…';run.disabled=true;try{let res=await buildProductionPlan({key:outKey,quantity:qty,rootMeta:meta,choices:{...choices},stock:{...stock},loadItem:id=>emiJson(emiItemPath(emiCatalogId(id)||id)),loadRecipe:loadCatalogRecipe,active});if(!active())return;draw(res);status.textContent='План рассчитан · '+res.count+' проверенных узлов. После изменения запасов нажми «Рассчитать».'}catch(e){if(active())status.textContent='Не удалось рассчитать: '+e.message}finally{if(active())run.disabled=false}}run.onclick=calculate;calculate()}
-function addProductionButton(card,meta){let outs=(meta.widgets||[]).filter(w=>w.role==='output'&&['item','fluid'].includes(w.interaction?.kind));let chosen=outs.find(w=>emiCatalogId(w.interaction.id)===emiSelected)||outs[0];if(!chosen)return;let k=planKey(chosen.interaction);if(!k||!planParts(meta,k))return;let b=document.createElement('button');b.className='btn btnGhost planOpen';b.textContent='Рассчитать ресурсы';b.onclick=()=>openProductionPlanner(card.closest('.emiRecipe')||card,meta,k);card.append(b)}
-
+function planLabel(key){
+  if(key.startsWith('choice|'))return 'Варианты компонента';
+  if(!key.startsWith('#'))return emiName(planId(key));
+  const {kind,tag}=emiTagParts(key);
+  const label=tagText(tag,kind);
+  return label.startsWith('#')?'Группа: '+key:label;
+}
+function planUnit(key){return key.startsWith('fluid|')||key.startsWith('#fluid:')?' мБ':' шт.'}
+function planAmount(i){let n=i?.kind==='list'?1:recipeQuantity(i)?.amount;return Number.isSafeInteger(n)&&n>0?n:null}
+function planParts(meta,key){
+  if(!Array.isArray(meta?.widgets))return null;
+  const inputs=new Map(),tools=new Set(),representatives=new Map();
+  let outputs=0;
+  for(const w of meta.widgets){
+    if(!['input','output','catalyst'].includes(w.role))continue;
+    const interaction=w.interaction,k=planKey(interaction);
+    if(w.role==='output'&&k!==key)continue;
+    if(w.role==='catalyst'||isRecipeTool(w,meta.category)){
+      if(k)tools.add(k);
+      if(k&&interaction.displayId)representatives.set(k,interaction.displayId);
+      continue;
+    }
+    const n=planAmount(interaction);
+    if(!k||n===null)return null;
+    if(w.role==='output'){
+      if(interaction.chance!=null&&interaction.chance!==1||
+         interaction.probability!=null&&interaction.probability!==1)return null;
+      outputs+=n;
+    }else{
+      inputs.set(k,(inputs.get(k)||0)+n);
+      const representative=recipeRepresentative(interaction);
+      if(representative?.displayId||representative?.id)representatives.set(k,representative.displayId||representative.id);
+    }
+  }
+  return outputs&&inputs.size?{inputs,outputs,tools,representatives}:null;
+}
+function planSafeAuto(cat){
+  return ['minecraft:crafting','tfc:welding','tfc:anvil','tfc:casting','tfc:heating',
+    'gtceu:extruder','gtceu:fluid_solidifier','gtceu:ingot_molding','gtceu:assembler',
+    'gtceu:wiremill','gtceu:bender','gtceu:cutter','gtceu:compressor','gtceu:lathe','gtceu:forming_press',
+    'gtceu:alloy_smelter','gtceu:packer',
+    'minecraft:smelting','create:automatic_shaped','greate:pressing'].includes(cat);
+}
+function planOptions(data){
+  const list=new Map();
+  for(const [cat,ids] of Object.entries(data?.outputs||{})){
+    if(!Array.isArray(ids)||/recycling|ore_processing|multiblock_info|^remi:/.test(cat))continue;
+    for(const id of ids)if(typeof id==='string'&&!list.has(id))list.set(id,{id,cat});
+  }
+  const priority=cat=>cat==='minecraft:crafting'?0:planSafeAuto(cat)?1:2;
+  return [...list.values()].sort((a,b)=>priority(a.cat)-priority(b.cat)||a.cat.localeCompare(b.cat)||
+    a.id.length-b.id.length||a.id.localeCompare(b.id));
+}
+async function planTagItems(key){
+  const {kind}=emiTagParts(key);
+  if(kind==='entity_type')return [];
+  return [...new Set(tagValues(await emiJson(emiTagPath(key))).map(value=>value.id))];
+}
+async function planGroupOptions(key){
+  const explicit=planChoice(key);
+  if(explicit)return explicit;
+  const prefix=key.startsWith('#fluid:')?'fluid|':'item|';
+  return (await planTagItems(key)).map(id=>[prefix+id,1]);
+}
+async function buildProductionPlan({key,quantity,rootMeta,choices={},stock={},tagChoices={},knownMetal=()=>false,
+    loadItem,loadRecipe,depthLimit=7,nodeLimit=120,active=()=>true}){
+  const leaves=new Map(),used=new Map(),surplus=new Map(),inventory=new Map(),equipment=new Set();
+  const warnings=new Set(),representatives=new Map();
+  let count=0;
+  const add=(map,k,n)=>map.set(k,(map.get(k)||0)+n);
+  for(const [k,n] of Object.entries(stock))if(Number.isSafeInteger(n)&&n>0)inventory.set(k,n);
+  function leaf(node,reason){
+    node.reason=reason;
+    if(node.need)add(leaves,node.key,node.need);
+    return node;
+  }
+  async function walk(k,qty,depth,ancestors,forced){
+    if(!active())throw Error('Отменено');
+    const node={key:k,qty,need:qty,used:0,fromSurplus:0,children:[],options:[]};
+    const available=inventory.get(k)||0,take=Math.min(available,qty);
+    if(take){inventory.set(k,available-take);node.used=take;node.need-=take;add(used,k,take)}
+    const spare=surplus.get(k)||0,from=Math.min(spare,node.need);
+    if(from){surplus.set(k,spare-from);node.fromSurplus=from;node.need-=from}
+    if(!node.need)return node;
+    if(++count>nodeLimit||depth>depthLimit){
+      warnings.add('Часть цепочки осталась неразвёрнутой из-за её размера.');
+      return leaf(node,'Предел цепочки');
+    }
+    if(ancestors.has(k)){
+      warnings.add('Циклическая ветка оставлена готовым компонентом.');
+      return leaf(node,'Цикл рецептов');
+    }
+    if(planIsGroup(k)){
+      const selected=tagChoices[k];
+      if(selected){
+        const [childKey,factor]=selected;
+        if(!Number.isSafeInteger(factor*node.need))return leaf(node,'Количество слишком велико');
+        const next=new Set(ancestors);next.add(k);
+        if(!planIsGroup(childKey))representatives.set(k,planId(childKey));
+        node.children.push(await walk(childKey,node.need*factor,depth+1,next,null));
+        return node;
+      }
+      return leaf(node,'Любой предмет из группы');
+    }
+    const selected=choices[k];
+    let meta=forced||null;
+    if(!meta){
+      if(selected==='raw')return leaf(node,'Взять готовым');
+      try{
+        node.options=planOptions(await loadItem(planId(k)));
+      }catch(e){
+        if(!active())throw e;
+        if(knownMetal(k))return leaf(node,'Подтверждённый объём металла');
+        return leaf(node,'Нет записи о рецептах');
+      }
+      if(!active())throw Error('Отменено');
+      if(!selected&&knownMetal(k)){
+        node.usedMetalForm=true;
+        return leaf(node,'Подтверждённый объём металла');
+      }
+      const options=selected?node.options.filter(o=>o.id===selected):node.options.filter(o=>planSafeAuto(o.cat)).slice(0,4);
+      for(const option of options){
+        try{
+          const candidate=await loadRecipe(option.id);
+          const parts=planParts(candidate,k);
+          if(parts&&![...parts.inputs.keys()].some(input=>input===k||ancestors.has(input))){
+            meta=candidate;
+            break;
+          }
+        }catch(e){
+          if(!active())throw e;
+        }
+      }
+      if(!meta){
+        if(node.options.length)warnings.add('Часть промежуточных деталей требует выбора способа или готового компонента.');
+        return leaf(node,selected?'Для выбранного способа недостаточно данных':node.options.length?
+          'Выбери способ или возьми готовым':'Нет рецепта в экспорте');
+      }
+    }
+    const parts=planParts(meta,k);
+    if(!parts){
+      warnings.add('В некоторых рецептах не указаны точные компоненты или количества.');
+      return leaf(node,'Неполные данные рецепта');
+    }
+    const batches=Math.ceil(node.need/parts.outputs);
+    if(!Number.isSafeInteger(batches*parts.outputs)||[...parts.inputs.values()].some(n=>!Number.isSafeInteger(n*batches))){
+      warnings.add('Количество слишком велико.');
+      return leaf(node,'Количество слишком велико');
+    }
+    node.recipe=meta.id;node.category=meta.category;node.batches=batches;node.produced=batches*parts.outputs;
+    for(const tool of parts.tools)equipment.add(tool);
+    for(const [tag,id] of parts.representatives)representatives.set(tag,id);
+    const next=new Set(ancestors);next.add(k);
+    for(const [child,n] of parts.inputs)node.children.push(await walk(child,n*batches,depth+1,next,null));
+    const extra=node.produced-node.need;
+    if(extra>0)add(surplus,k,extra);
+    return node;
+  }
+  const tree=await walk(key,quantity,0,new Set(),rootMeta);
+  return {tree,leaves,used,surplus,equipment,warnings,count,representatives};
+}
+let craftMetalSupport;
+function loadCraftMetalSupport(){
+  if(!craftMetalSupport){
+    craftMetalSupport=Promise.all([
+      import('./assets/craft-plan/metals.mjs'),
+      fetch('assets/craft-plan/metals.json').then(response=>{
+        if(!response.ok)throw Error('Таблица металлов недоступна');
+        return response.json();
+      })
+    ]).then(([model,data])=>({model,data})).catch(error=>{craftMetalSupport=null;throw error});
+  }
+  return craftMetalSupport;
+}
+function installItemMetalPlanner(box,id,data){
+  const key=(emiFluids.has(id)?'fluid|':'item|')+id;
+  const options=planOptions(data);
+  openProductionPlanner(box,null,key,{options,inline:true});
+}
+function openProductionPlanner(card,meta,outKey,{options=[],inline=false}={}){
+  const old=[...card.children].find(el=>el.classList.contains('planPanel'));
+  if(old){old.remove();return}
+  const panel=farmNode('section','planPanel'+(inline?' planItemPanel':''));
+  const h=farmNode('h3','',inline?'Сколько металла нужно':'Расчёт ресурсов');
+  const controls=farmNode('div','planControls');
+  const label=farmNode('label','small','Количество результата');
+  const input=farmNode('input','control');
+  input.type='number';input.min='1';input.max='100000';input.step='1';input.value='1';
+  label.append(input);
+  controls.append(label);
+  const route=farmNode('select','select');
+  let choices={},stock={},tagChoices={},generation=0,sourceGeneration=emiSourceGeneration,tagTimer;
+  let chosenMeta=meta, expanded=!inline;
+  const routes=new Map();
+  if(inline&&options.length){
+    const routeLabel=farmNode('label','small planRoute','Способ изготовления');
+    route.append(new Option('Выбрать способ…',''));
+    for(const option of options){
+      const suffix=option.id.split('/').at(-1);
+      route.append(new Option(emiCategory(option.cat)+' · '+suffix,option.id));
+    }
+    if(options.some(option=>option.id===emiSharedRecipe))route.value=emiSharedRecipe;
+    routeLabel.append(route);
+    controls.append(routeLabel);
+    route.onchange=()=>{chosenMeta=null;calculate()};
+  }
+  const run=farmNode('button','btn btnGhost',inline?'Обновить':'Рассчитать');
+  run.type='button';run.onclick=calculate;
+  controls.append(run);
+  const status=farmNode('div','planStatus');status.setAttribute('role','status');
+  const body=farmNode('div');
+  panel.append(h,controls,status,body);card.append(panel);
+  function icon(key,result){
+    const representative=result.representatives.get(key);
+    const id=representative||(key.startsWith('#')?emiTagParts(key).tag:planId(planChoice(key)?.[0]?.[0]||key));
+    return emiIcon(id,30,true);
+  }
+  function drawNode(n,result,root=false){
+    const el=farmNode('div','planNode'),line=farmNode('div','planNodeLine');
+    line.append(icon(n.key,result),farmNode('span','planNodeName',planLabel(n.key)),
+      farmNode('span','planNodeAmount','×'+catalogNumber.format(n.qty)+planUnit(n.key)));
+    el.append(line);
+    const info=[n.used?'Со склада: '+n.used:'',n.fromSurplus?'Из остатка: '+n.fromSurplus:'',
+      n.recipe?emiCategory(n.category)+' · '+n.batches+' операций':n.reason||''].filter(Boolean).join(' · ');
+    if(info)el.append(farmNode('div','planNodeInfo',info));
+    if(!root&&n.options.length){
+      const sel=farmNode('select','select');
+      sel.setAttribute('aria-label','Способ изготовления '+planLabel(n.key));
+      sel.append(new Option('Автоматически',''),new Option('Взять готовым','raw'));
+      for(const o of n.options)sel.append(new Option(emiCategory(o.cat)+' · '+o.id,o.id));
+      sel.value=choices[n.key]||(n.usedMetalForm?'':n.recipe||'');
+      sel.onchange=()=>{choices[n.key]=sel.value;calculate()};
+      el.append(sel);
+    }
+    if(planIsGroup(n.key)){
+      const detail=farmNode('details','planTagChoice');
+      detail.append(farmNode('summary','small',tagChoices[n.key]?'Выбран '+planLabel(tagChoices[n.key][0]):'Выбрать вариант группы'));
+      detail.addEventListener('toggle',async()=>{
+        if(!detail.open||detail.children.length>1)return;
+        const select=farmNode('select','select planTagChoice');
+        select.setAttribute('aria-label','Вариант '+planLabel(n.key));
+        select.append(new Option('Любой вариант',''));
+        detail.append(select);
+        try{
+          const alternatives=await planGroupOptions(n.key);
+          for(const pair of alternatives){
+            const [key,n]=pair;
+            select.append(new Option(planLabel(key)+(n===1?'':' · '+n+planUnit(key)),JSON.stringify(pair)));
+          }
+          select.value=tagChoices[n.key]?JSON.stringify(tagChoices[n.key]):'';
+          select.onchange=()=>{tagChoices[n.key]=select.value?JSON.parse(select.value):null;calculate()};
+        }catch{
+          select.disabled=true;
+          select.replaceChildren(new Option('Варианты не загрузились',''));
+        }
+      });
+      el.append(detail);
+    }
+    if(n.children.length){
+      const details=farmNode('details');
+      details.open=root||n.children.length<=3;
+      details.append(farmNode('summary','','Компоненты ('+n.children.length+')'),
+        ...n.children.map(child=>drawNode(child,result)));
+      el.append(details);
+    }
+    return el;
+  }
+  function draw(result,metal,support){
+    body.replaceChildren();
+    const totals=farmNode('section','planMetalTotals');
+    totals.append(farmNode('h4','',result.used.size?'Металлы в недостающих компонентах':chosenMeta?'Металлы по выбранному способу':'Металлы в готовой форме'));
+    for(const [id,amount] of [...metal.totals].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))){
+      const row=farmNode('div','planMetalRow');
+      row.setAttribute('data-metal',id);
+      row.title=metal.sources.get(id).map(part=>planLabel(part.key)+' · '+catalogNumber.format(part.amount)+' мБ').join('\n');
+      row.append(emiIcon(id,30,true),farmNode('span','',emiName(id)),
+        farmNode('strong','',catalogNumber.format(amount)+' мБ'));
+      const ingots=support.model.formatIngots(amount);
+      if(ingots){
+        const equivalent=farmNode('small','',ingots);
+        equivalent.title='В пересчёте на слитки по 144 мБ';
+        row.append(equivalent);
+      }
+      totals.append(row);
+    }
+    if(!metal.totals.size)totals.append(farmNode('p','small','В доступных данных подтверждённого расхода металлов нет.'));
+    if(metal.uncertain.size)totals.append(farmNode('p','small','Для точной сводки выбери варианты групп в дереве.'));
+    if(metal.totals.size)totals.append(farmNode('p','small','Учтены объёмы металла только для проверенных форм и жидкостей. Сплавы показаны отдельно.'));
+    if(result.warnings.size)totals.append(farmNode('p','small',[...result.warnings].join(' ')));
+    body.append(totals);
+    const full=farmNode('details','planFullDetails');
+    full.open=expanded;
+    full.addEventListener('toggle',()=>{expanded=full.open});
+    full.append(farmNode('summary','','Материалы, запасы и дерево производства'));
+    const total=farmNode('div','planTotals');
+    total.append(farmNode('h3','','Что нужно добыть или приготовить'));
+    const legend=farmNode('div','planTotalRow');
+    legend.innerHTML='<span></span><span class="small">Материал</span><span class="planStock">Есть</span><span class="planStock">Не хватает</span>';
+    total.append(legend);
+    const keys=new Set([...result.leaves.keys(),...result.used.keys(),...Object.keys(stock).filter(k=>stock[k]>0)]);
+    for(const key of [...keys].sort((a,b)=>planLabel(a).localeCompare(planLabel(b),'ru'))){
+      const row=farmNode('div','planTotalRow');
+      const field=farmNode('input','control');
+      field.type='number';field.min='0';field.max='1000000000';field.step='1';field.value=stock[key]||0;
+      field.setAttribute('aria-label','Есть '+planLabel(key));
+      field.oninput=()=>{const n=Number(field.value);stock[key]=Number.isSafeInteger(n)&&n>=0?n:0};
+      row.append(icon(key,result),farmNode('span','planResourceTitle',planLabel(key)),field,
+        farmNode('strong','',(result.leaves.get(key)||0)+planUnit(key)));
+      total.append(row);
+    }
+    if(!keys.size)total.append(farmNode('p','small','Дополнительные ресурсы не требуются.'));
+    full.append(total);
+    if(result.equipment.size)full.append(farmNode('p','small',
+      'Инструменты и оборудование: '+[...result.equipment].map(planLabel).join(', ')));
+    const tree=farmNode('details','collapsible');tree.open=true;
+    tree.append(farmNode('summary','','Дерево производства'),drawNode(result.tree,result,true));
+    full.append(tree);
+    const foot=farmNode('div','planFooter'),copy=farmNode('button','btn btnGhost','Копировать список');
+    copy.onclick=async()=>{
+      const text=[planLabel(outKey)+' ×'+result.tree.qty,
+        ...[...metal.totals].map(([id,n])=>emiName(id)+' '+n+' мБ'),
+        ...[...result.leaves].map(([k,n])=>planLabel(k)+' ×'+n+planUnit(k))].join('\n');
+      try{await navigator.clipboard.writeText(text);copy.textContent='Скопировано'}
+      catch{prompt('Скопируй список:',text)}
+    };
+    foot.append(copy);full.append(foot);body.append(full);
+  }
+  async function loadRoute(option){
+    if(routes.has(option.id))return routes.get(option.id);
+    const record=await loadCatalogRecipe(option.id);
+    routes.set(option.id,record);
+    return record;
+  }
+  async function calculate(){
+    const qty=Number(input.value),token=++generation;
+    const active=()=>token===generation&&sourceGeneration===emiSourceGeneration&&panel.isConnected;
+    if(!Number.isSafeInteger(qty)||qty<1||qty>100000){run.disabled=false;status.textContent='Введи целое число от 1 до 100 000.';return}
+    status.textContent='Рассчитываю…';run.disabled=true;
+    try{
+      const support=await loadCraftMetalSupport();
+      const routeOptions=route.value?options.filter(option=>option.id===route.value):options.slice(0,8);
+      if(!chosenMeta&&inline){
+        for(const option of routeOptions){
+          if(!active())return;
+          try{
+            const record=await loadRoute(option);
+            if(!active())return;
+            if(planParts(record,outKey)){chosenMeta=record;route.value=option.id;break}
+          }catch{ /* Another recorded route can still be usable. */ }
+        }
+      }
+      if(!active())return;
+      if(!chosenMeta&&!support.model.metalComponent(outKey,support.data)){
+        body.replaceChildren();
+        status.textContent=options.length?'Для выбранного способа не хватает данных о компонентах.':'В экспорте нет рецепта изготовления.';
+        return;
+      }
+      const result=await buildProductionPlan({key:outKey,quantity:qty,rootMeta:chosenMeta,
+        choices:chosenMeta?{...choices}:{[outKey]:'raw'},
+        stock:{...stock},tagChoices:{...tagChoices},knownMetal:key=>Boolean(support.model.metalComponent(key,support.data)),
+        loadItem:id=>emiJson(emiItemPath(emiCatalogId(id)||id)),loadRecipe:loadCatalogRecipe,active});
+      const metal=await support.model.sumMetals(result.leaves,support.data,planTagItems);
+      if(!active())return;
+      draw(result,metal,support);
+      const parts=['Рассчитано на '+catalogNumber.format(qty)+planUnit(outKey)];
+      if(result.tree.batches)parts.push('Партий: '+catalogNumber.format(result.tree.batches));
+      if(result.tree.produced>qty)parts.push('Выпуск: '+catalogNumber.format(result.tree.produced)+planUnit(outKey));
+      status.textContent=chosenMeta?parts.join(' · '):'Подтверждённое содержание металла в готовой форме';
+    }catch(e){
+      if(active()){body.replaceChildren();status.textContent='Не удалось рассчитать: '+e.message}
+    }finally{if(active())run.disabled=false}
+  }
+  input.oninput=()=>{clearTimeout(tagTimer);tagTimer=setTimeout(calculate,220)};
+  calculate();
+}
+function addProductionButton(card,meta){
+  const outs=(meta.widgets||[]).filter(w=>w.role==='output'&&['item','fluid'].includes(w.interaction?.kind));
+  const chosen=outs.find(w=>emiCatalogId(w.interaction.id)===emiSelected)||outs[0];
+  if(!chosen)return;
+  const key=planKey(chosen.interaction);
+  if(!key||!planParts(meta,key))return;
+  const button=farmNode('button','btn btnGhost planOpen','Рассчитать ресурсы');
+  button.onclick=()=>openProductionPlanner(card.closest('.emiRecipe')||card,meta,key);
+  card.append(button);
+}
 
 function emiRecipeCard(id,meta){
   const card=farmNode('article','emiRecipe');
@@ -2497,6 +2873,7 @@ async function emiOpen(id,push=true,view=null,reveal=false,focusControl=''){
     await emiRecipeLabelsReady;
     if(run!==emiGeneration)return;
     loading.remove();
+    installItemMetalPlanner(box,id,data);
     renderEmiTabs(box,data);
     const focus=()=>{if(focusControl)$(focusControl)?.focus({preventScroll:true})};
     const groups=data[emiMode]||{},allIds=recipeIds(groups);

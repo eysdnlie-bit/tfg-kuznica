@@ -1,0 +1,23 @@
+.planPanel.planItemPanel {
+  margin:0 0 8px; display:grid; gap:8px; min-width:0;
+  border:1px solid #4b463b; border-radius:8px; padding:12px; background:#242825;
+}
+.planItemPanel h3,.planMetalTotals h4,.planMetalTotals p { margin:0 }
+.planItemPanel .planControls { align-items:end; gap:7px }
+.planItemPanel .planControls label { display:grid; gap:4px }
+.planItemPanel .planRoute { flex:1 1 220px; min-width:0; }
+.planRoute select,.planTagChoice { width:100%; min-width:0; text-overflow:ellipsis }
+.planMetalTotals { display:grid; gap:5px; padding:8px; margin-bottom:8px; background:#1b1f1f; border-radius:6px }
+.planMetalRow { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; padding:4px 5px; background:#2b302c; border-radius:4px }
+.planMetalRow .emiIconBox { width:30px; height:30px }
+.planMetalRow strong { margin-left:auto; color:#e0c298; font-variant-numeric:tabular-nums }
+.planMetalRow small { color:#b9bfb7 }
+.planFullDetails { min-width:0 }
+.planFullDetails > summary { cursor:pointer; color:#dbc09a; font-size:.875rem }
+.planFullDetails > .planTotals { margin-top:8px }
+.planTagChoice { margin:4px 0 5px }
+@media(max-width:520px) {
+  .planItemPanel .planControls { display:flex; flex-wrap:wrap; }
+  .planItemPanel .planRoute { flex-basis:100%; }
+  .planMetalRow strong { margin-left:0 }
+}
