@@ -1,0 +1,168 @@
+/* Shared instrument surfaces and section-specific layouts. */
+#forgeWorkspace { width:100%; grid-template-columns:minmax(245px,320px) minmax(0,1fr); gap:var(--layout-gap); }
+#selectedTop { position:relative; border:1px solid var(--line); padding:var(--panel-space); border-radius:var(--radius-lg); }
+#anvilHeading { display:flex; align-items:center; gap:9px; font-size:1.03rem; }
+#anvilHeading::before { content:""; width:6px; height:15px; border-left:2px solid var(--accent); border-right:1px solid var(--line); }
+#forgeCatalog { position:sticky; top:75px; padding:var(--panel-space); }
+#forgeCatalog .cards { max-height:clamp(245px,calc(100dvh - 350px),710px); }
+.forgeSelection { border:1px solid var(--line); }
+.forgePositionPanel,.forgePlan { border:1px solid var(--line); }
+.forgePosition :is(input,span) { font-variant-numeric:tabular-nums; }
+.forgeTrack { position:relative; }
+#forgeTrackFill { position:absolute; inset:0 auto 0 0; width:0; background:#8bb69a58; border-radius:inherit; transition:width var(--motion) ease; }
+.forgePointer { transition:left var(--motion) ease; }
+.forgePlanHeading { padding-bottom:7px; border-bottom:1px solid var(--line); }
+.forgeProgress { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px; margin-bottom:12px; }
+.forgeProgress > div { display:grid; gap:4px; flex:1 1 175px; color:var(--muted); font-size:.8125rem; }
+.forgeProgress progress { display:block; width:100%; height:.45rem; border:0; border-radius:var(--radius); overflow:hidden; background:var(--bg); }
+.forgeProgress progress::-webkit-progress-bar { background:var(--bg); }
+.forgeProgress progress::-webkit-progress-value { background:var(--good); transition:width var(--motion) ease; }
+.forgeProgress progress::-moz-progress-bar { background:var(--good); }
+#forgeAdvance { display:flex; align-items:center; gap:7px; min-height:36px; }
+#forgeRequirements { display:flex; align-items:center; flex-wrap:wrap; gap:6px 9px; margin-bottom:10px; font-size:.8125rem; }
+#forgeRequirements strong { color:var(--muted); font-weight:600; }
+.forgeRequirement { display:flex; gap:4px; align-items:center; border-radius:var(--radius); padding:3px 6px; background:var(--bg2); }
+:is(#forgeAdvance,.forgeRequirement) .forgeActionIcon { width:19px;height:19px;background-size:152px 19px;background-position:calc(-19px * var(--forge-action)) 0; }
+.forgeStepNext { box-shadow:inset 2px 0 var(--accent); border-color:#74583b; }
+#selectedTop[data-steps=compact] .forgeSteps,:root[data-density=compact] .forgeSteps { gap:3px; }
+#selectedTop[data-steps=compact] .forgeStep,:root[data-density=compact] .forgeStep { min-height:32px; padding-block:2px; }
+#selectedTop[data-steps=compact] .forgeStep .forgeActionIcon { transform:scale(.8); }
+:root[data-density=compact] #forgeCatalog :is(.forgePick,.forgeGroup summary) { padding-block:4px; min-height:40px; }
+#emiWorkspace { --catalog-edge:var(--line); --catalog-well:var(--bg2); --catalog-accent:var(--accent2); --catalog-result:var(--good); }
+#emiWorkspace .workspace { grid-template-columns:minmax(285px,.82fr) minmax(0,1.8fr); gap:var(--layout-gap); }
+#emiWorkspace .workspace > section:first-child,.farmSidebar { top:75px; }
+#emiWorkspace .catalogPane,#emiDetail { background:var(--panel); border-color:var(--line); border-radius:var(--radius-lg); }
+#emiDetail { min-height: clamp(330px,58vh,680px); }
+.catalogView { gap:4px; flex-wrap:wrap; }
+.catalogView .btn+.btn { border-left:1px solid var(--line); }
+#emiList[data-view=detail] .emiEntry { margin-block:2px; border:1px solid var(--line); background:var(--bg2); border-radius:var(--radius); }
+#emiList[data-view=detail] .craftItem { min-height:74px; }
+#emiList[data-view=detail] .craftItem small { white-space:normal; overflow-wrap:anywhere; }
+#emiList[data-view=grid] .emiEntry { background:var(--bg2); border-color:var(--line); box-shadow:none; border-radius:var(--radius); }
+#emiList[data-view=grid] .emiEntry.active { border-color:var(--accent); background:var(--selected); }
+:root[data-density=compact] .emiEntry .craftItem { padding-block:3px; }
+.recipeLayout [data-role=input] { border-top:2px solid var(--accent); }
+.recipeLayout [data-role=output] { border-top:2px solid var(--good); }
+.emiRecipe > h3.recipeTitle { color:var(--text); border-color:var(--line); background:var(--card); }
+.recipeGrid { border-color:var(--line); background:var(--bg); }
+.recipeSlot { border-color:var(--line); background:var(--card); }
+.recipeSlotEmpty { background:var(--bg2); }
+.planNode[data-stage=production] { border-inline-start:2px solid var(--accent); }
+.planNode[data-stage=raw] { border-inline-start-color:var(--good); }
+.planPanel.planItemPanel .planMetalTotals { border:1px solid #6c563e; border-inline-start:3px solid var(--accent); background:var(--bg2); padding:12px; }
+.planMetalTotals h4 { color:var(--accent2); }
+.planMetalRow { background:var(--card); }
+.farmLayout { grid-template-columns:minmax(205px,.68fr) minmax(0,2fr); gap:var(--layout-gap); }
+.farmSidebar { border-top:2px solid var(--accent); }
+#farmWorkspace .farmSidebar { border-top-color:var(--good); }
+.farmSidebar nav { gap:3px; }
+.farmArticle { min-height:280px; min-width:0; }
+.farmTableWrap { max-width:100%; border-color:var(--line); border-radius:var(--radius); }
+.farmTable :is(th,td) { text-wrap:pretty; font-size:.875rem; }
+.farmTable th { color:var(--text); background:var(--card); }
+.farmTable tr:nth-child(even) { background:var(--bg2); }
+.range-cell { min-width:92px; }
+.range-value { display:grid; grid-template-columns:minmax(0,1fr); gap:4px; min-width:0; text-align:start; }
+.range-track,.alloy-ratio-track { position:relative; height:5px; background:var(--line); border-radius:5px; }
+.range-track::before,.alloy-ratio-track::before { content:""; position:absolute; left:var(--range-start); width:max(2px,var(--range-size)); height:100%; background:var(--range-color,var(--metal-color,var(--good))); border-radius:inherit; }
+.range-water { --range-color:var(--info); }
+.range-y { --range-color:var(--accent); }
+.geoY { min-width:min(100%,108px); }
+.geoVein { border-radius:var(--radius); background:var(--bg2); }
+.geoVein[open] { background:var(--card); }
+.geoVeinName strong { overflow-wrap:anywhere; }
+#cookingWorkspace { padding-top:var(--space-5); }
+.cooking-heading { padding-bottom:var(--space-3); border-bottom:1px solid var(--line); }
+.cooking-controls { padding:var(--panel-space); background:var(--bg2); border:1px solid var(--line); border-radius:var(--radius-lg); }
+.cooking-nutrient-label { display:flex; align-items:center; gap:5px; }
+.cooking-nutrient-label .icon-ui { width:16px; height:16px; color:var(--good); }
+[data-nutrient=grain] .icon-ui { color:var(--warning); }
+[data-nutrient=fruit] .icon-ui { color:var(--bad); }
+[data-nutrient=protein] .icon-ui { color:var(--accent2); }
+[data-nutrient=dairy] .icon-ui { color:var(--info); }
+#alloyWorkspace .alloy-layout { gap:var(--layout-gap); }
+#alloyWorkspace .alloy-panel { padding:var(--panel-space); border-radius:var(--radius-lg); }
+#alloyWorkspace .alloy-ratios { gap:7px; margin:9px 0; }
+#alloyWorkspace .alloy-ratio { display:grid; gap:6px; min-width:126px; background:var(--bg2); padding:5px 8px; color:var(--text); }
+#alloyWorkspace .alloy-bar { border-radius:var(--radius); }
+#alloyWorkspace .alloy-legend { row-gap:6px; }
+.multiCardHead { padding-bottom:var(--space-3); border-bottom:1px solid var(--line); margin-bottom:var(--space-3); }
+.multiLegend .multiRow { min-width:0; overflow-wrap:anywhere; white-space:normal; }
+@media (min-width:761px) and (max-width:1180px){
+  #forgeWorkspace { grid-template-columns:minmax(210px,30%) minmax(0,1fr); }
+  #emiWorkspace .workspace { grid-template-columns:minmax(220px,32%) minmax(0,1fr); }
+  .farmLayout { grid-template-columns:minmax(173px,28%) minmax(0,1fr); }
+}
+@media (max-width:1000px){
+  .geoFilters { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:900px){
+  #forgeWorkspace,#emiWorkspace .workspace,.farmLayout { grid-template-columns:minmax(0,1fr); }
+  #forgeCatalog,#emiWorkspace .workspace > section:first-child,.farmSidebar { position:static; }
+  #forgeCatalog .cards,#emiList { max-height:330px; }
+}
+@media (max-width:530px){
+  #forgeWorkspace,#emiWorkspace .workspace { gap:12px; }
+  #selectedTop { padding:8px; }
+  .forgeProgress { align-items:stretch; }
+  #forgeAdvance { justify-content:center; width:100%; }
+  .forgePlanActions { flex-wrap:wrap; }
+  .forgePlanActions .btn { flex:1 1 120px; }
+  .forgeStepEnd { justify-self:end; }
+  .geoY { min-width:60px; }
+  .farmArticle .farmTable th,.farmArticle .farmTable td { padding:6px; font-size:.8125rem; }
+  .farmTable :is(th,td) { white-space:normal; }
+}
+.planNode[data-stage=result] { border-inline-start:2px solid var(--good); }
+.geo-rock-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:7px; margin-top:12px; }
+.geo-rock { display:flex; text-align:left; align-items:center; gap:8px; min-width:0; }
+.geo-rock small { display:block; font-size:.75rem; color:var(--muted); }
+@media (min-width:901px){
+  #selectedTop { gap:10px; }
+  .forgeMaterialIcon { min-height:46px; }
+  .forgeSelection,.forgePositionPanel,.forgePlan { padding:12px 14px; }
+}
+@media (max-width:530px){
+  .cropTable { display:block; }
+  .cropTable thead { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); }
+  .cropTable tbody { display:grid; }
+  .cropTable tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:5px; }
+  .cropTable tr td { border:0; min-width:0; }
+  .cropTable tr :is(td:first-child) { grid-column:1/-1; }
+  .cropTable .farmCropBtn { width:100%; min-width:0; }
+  .cropTable .farmSpecial { color:var(--muted); }
+  .cropTable tr td:nth-child(2)::before { content:"Температура"; }
+  .cropTable tr td:nth-child(3)::before { content:"Влажность"; }
+  .cropTable tr td:is(:nth-child(2),:nth-child(3))::before { display:block; font-size:.75rem; color:var(--muted); margin-bottom:2px; }
+}
+.catalog-card-meta { display:block; margin-top:4px; color:var(--good); font-size:.75rem; }
+.cropToolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px 12px; margin-bottom:9px; }
+.cropToolbar .farmCount { margin:0; }
+.crop-choice { text-align:center; }
+.crop-choice input { accent-color:var(--good); width:17px; height:17px; cursor:pointer; }
+.alloy-legend .alloy-share-facts { display:grid; gap:1px; min-width:0; }
+.alloy-share-facts small { color:var(--muted); font-size:.75rem; }
+@media(max-width:530px){
+  .cropTable tr :is(td:nth-child(5),td[colspan]) { grid-column:1/-1; }
+  .cropTable tr .crop-choice { grid-column:2; grid-row:3; text-align:start; }
+  .crop-choice::before { content:"Сравнить"; margin-inline-end:5px; font-size:.75rem; color:var(--muted); }
+}
+.forgeRequirementText small { color:var(--muted); font-size:.75rem; }
+.forgeRequirementText small::before { content:" · "; }
+#globalResults .forgeAtlasBox { width:32px; height:32px; flex:none; }
+@media(max-width:530px){
+  .forgePositionFooter,.forgeProgress { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:7px; }
+  .forgePositionFooter #calc { min-height:40px; padding:6px 9px; white-space:normal; }
+  #forgeAdvance { width:auto; padding-inline:8px; min-height:40px; }
+  #forgeRequirements { gap:3px; }
+  #forgeRequirements strong { flex-basis:100%; }
+  .forgeRequirement { flex:1 1 77px; padding:2px 3px; font-size:.75rem; }
+  .forgeRequirementText small { display:block; font-size:.6875rem; overflow-wrap:anywhere; }
+  .forgeRequirementText small::before { content:none; }
+  #selectedTop { scroll-margin-top:63px; }
+}
+#forgePlanHeading { scroll-margin-top:70px; }
+@media(max-width:530px){
+  .forgePlanActions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #forgeCompact { grid-column:1/-1; }
+}

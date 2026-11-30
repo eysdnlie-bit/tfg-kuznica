@@ -1,0 +1,438 @@
+/* Anvil workspace */
+#forgeWorkspace{
+  max-width: 1440px;
+  margin-inline: auto;
+  grid-template-columns: minmax(280px, 350px) minmax(0, 980px);
+  gap: clamp(14px, 1.4vw, 24px);
+}
+#selectedTop{
+  --forge-bg: var(--bg);
+  --forge-card: var(--panel);
+  --forge-inset: var(--card);
+  --forge-gold: var(--accent);
+  --forge-positive: var(--good);
+  --forge-negative: var(--bad);
+  --forge-muted: var(--muted);
+  min-width: 0;
+  padding: clamp(12px, 2vw, 24px);
+  border-radius: 8px;
+  background: var(--forge-bg);
+  display: grid;
+  gap: 14px;
+}
+#anvilHeading{ margin: 0; font-size: 1.25rem; font-weight: 700; }
+#selectedTop :is(button,input,select,summary):focus-visible{
+  outline: 2px solid var(--forge-gold);
+  outline-offset: 2px;
+}
+#selectedTop .btn{ min-height: 40px; border-radius: 6px; }
+#selectedTop .btnGhost{ background: var(--forge-inset); border-color: transparent; }
+#selectedTop .btnGhost:hover{ background: #3c4541; }
+.forgeSelection,.forgePositionPanel,.forgePlan,#advanced{
+  min-width: 0;
+  padding: clamp(12px, 1.7vw, 18px);
+  background: var(--forge-card);
+  border-radius: 8px;
+}
+.selectedCard{
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 18px);
+}
+.selectedCard .bigIcon{
+  width: clamp(64px, 8vw, 106px);
+  height: clamp(64px, 8vw, 106px);
+  background: var(--forge-inset);
+  border-radius: 8px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.selectedCard > img.bigIcon{ padding: 8px; }
+.forgeSelection h3{ margin: 0; font-size: clamp(1.25rem, 2.1vw, 2rem); line-height: 1.1; overflow-wrap: anywhere; }
+.forgeSelection p{ margin: 5px 0 0; color: var(--forge-muted); font-size: .875rem; }
+.forgeSelection .forgeItemMeta{ color: var(--forge-gold); }
+#favToggle{ align-self: start; width: 40px; padding: 0; font-size: 1.3rem; }
+#favToggle[aria-pressed=true]{ color: var(--forge-gold); }
+.forgeMaterials{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(4px, 1.1vw, 12px);
+  align-items: center;
+  margin-top: 12px;
+}
+.forgeMaterial{
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  align-self: stretch;
+  gap: 4px;
+  padding: 8px 4px;
+  text-align: center;
+  background: var(--forge-inset);
+  border-radius: 6px;
+  min-width: 0;
+}
+.forgeMaterialIcon{ position: relative; display: grid; place-items: center; width: 54px; height: 54px; }
+.forgeMaterialIcon img{ width: 52px; height: 52px; object-fit: contain; image-rendering: pixelated; }
+.forgeMaterialIcon .forgeAtlasBox{ width: 52px; height: 52px; }
+.forgeMaterialRole{ color: var(--forge-gold); font-size: .75rem; font-weight: 650; }
+.forgeMaterialName{ font-size: .875rem; line-height: 1.25; overflow-wrap: anywhere; }
+.forgeMaterialArrow{ color: var(--forge-gold); font-size: .875rem; }
+.forgeYield{
+  position: absolute;
+  bottom: 0;
+  right: -6px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--forge-bg);
+  color: var(--forge-gold);
+  font: 700 .75rem/1.4 system-ui, sans-serif;
+}
+.forgePositions{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.forgePosition{
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 12px 6px;
+  background: var(--forge-inset);
+  border-radius: 7px;
+}
+.forgePositionCurrent{ color: var(--forge-positive); }
+.forgePositionTarget{ color: var(--forge-negative); }
+.forgePosition > span{ font-size: .8125rem; font-weight: 650; }
+.forgePosition .control{
+  width: 100%;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.2;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.forgePosition input::placeholder{ color: var(--forge-muted); opacity: .8; }
+.forgeScale{ margin: 14px 12px 10px; padding-top: 9px; }
+.forgeTrack{
+  position: relative;
+  height: 11px;
+  border-radius: 3px;
+  background-color: var(--forge-inset);
+  background-image: repeating-linear-gradient(90deg, #828d86 0 1px, transparent 1px calc(100% * 5 / 150));
+  background-size: 100% 5px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+}
+.forgePointer{
+  position: absolute;
+  left: 0;
+  width: 13px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: currentColor;
+}
+.forgePointerTarget{ top: -9px; color: var(--forge-negative); clip-path: polygon(0 0,100% 0,50% 100%); }
+.forgePointerCurrent{ bottom: -8px; color: var(--forge-positive); clip-path: polygon(50% 0,100% 100%,0 100%); }
+.forgeTicks{ position: relative; height: 30px; font-size: .75rem; color: var(--forge-muted); font-variant-numeric: tabular-nums; }
+.forgeTicks span{ position: absolute; top: 12px; left: var(--tick); transform: translateX(-50%); }
+.forgeTicks span::before{ content: ""; position: absolute; top: -22px; left: 50%; width: 1px; height: 8px; background: #a4afa7; }
+.forgePositionFooter,.forgeSeed,.forgePlanHeading,.forgePlanActions{
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+}
+.forgePositionFooter,.forgePlanHeading{ justify-content: space-between; }
+.forgeSeed{ color: var(--forge-muted); font-size: .8125rem; }
+#seedLink{ min-height: 34px; padding: 5px 8px; }
+#calc{ color: #201810; background: var(--forge-gold); padding-inline: 18px; border-color: transparent; }
+#calc:hover{ background: #d7b680; }
+.forgePlanHeading{ margin-bottom: 8px; }
+.forgePlanHeading h3{ margin: 0; font-size: 1.0625rem; line-height: 1.25; }
+.forgeActionCount{ color: var(--forge-gold); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.forgePlan #result{ color: var(--forge-muted); }
+.forgePlan #result .empty{ padding: 5px 0; }
+.forgeSteps{ display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.forgeStep{
+  display: grid;
+  grid-template-columns: 5.2ch 32px minmax(0, 1fr) 4.5ch 4.8ch 6.5ch;
+  align-items: center;
+  gap: clamp(4px, 1.4vw, 14px);
+  padding: 5px 9px;
+  background: var(--forge-inset);
+  border-radius: 6px;
+  min-height: 42px;
+  font-variant-numeric: tabular-nums;
+}
+.forgeStep strong{ color: var(--text); font-size: .9375rem; line-height: 1.2; overflow-wrap: anywhere; }
+.forgeStepRange,.forgeStepEnd{ white-space: nowrap; font-size: .8125rem; }
+.forgeStepEnd{ justify-self: end; color: var(--text); }
+.forgeDelta{ font-weight: 750; text-align: right; }
+.forgeDelta.pos{ color: var(--forge-positive); }
+.forgeDelta.neg{ color: var(--forge-negative); }
+.forgeRepeat{
+  justify-self: end;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--forge-gold);
+  color: #201810;
+  font-size: 1.0625rem;
+  font-weight: 850;
+  line-height: 1.2;
+}
+.forgePlanActions{ margin-top: 10px; }
+#advanced summary{ cursor: pointer; font-weight: 650; }
+.forgeAdvancedBody{ display: grid; gap: 12px; margin-top: 12px; }
+.forgeAdvancedBody fieldset{ min-width: 0; margin: 0; padding: 0; border: 0; }
+.forgeAdvancedBody legend{ margin-bottom: 6px; color: var(--forge-muted); font-size: .875rem; font-weight: 650; }
+.forgeAdvancedBody fieldset .row{ grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 5px; }
+#advanced .select{ width: 100%; min-width: 0; background: var(--forge-inset); border-radius: 6px; padding-inline: 7px; }
+#advanced .row3,#advanced .rulesGrid{ display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+#actionPad{ display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+#actionPad .actionBtn{
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 5px 6px;
+  background: var(--forge-inset);
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .15s, background .15s;
+}
+#actionPad .actionBtn:hover{ border-color: var(--forge-gold); background: #3c4541; }
+#actionPad strong{ font-size: .8125rem; }
+#actionPad .forgeDelta{ text-align: left; font-size: .75rem; }
+#resetWork{ justify-self: start; }
+/* TerraFirmaCraft 1.20.x, assets/tfc/textures/gui/anvil.png at 20a5f6449c2b6d08b5739d3d4e6503818883a156.
+   Original 32 px crops in action order. EUPL-1.2, see assets/forge/LICENSE.txt.
+   Inline so the anvil can use the textures from the cached offline shell. */
+.forgeActionIcon{
+  display: block;
+  width: 32px;
+  height: 32px;
+  background: url("data:image/png;base64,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") no-repeat;
+  background-position: calc(-32px * var(--forge-action)) 0;
+  image-rendering: pixelated;
+}
+@media (max-width: 800px) {
+#forgeWorkspace{ grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 560px) {
+#advanced .rulesGrid,#actionPad{ grid-template-columns: repeat(2,minmax(0,1fr)); }
+.forgeStep{ grid-template-columns: 4.8ch 25px minmax(0,1fr) 3.3ch 3.3ch 5ch; font-size: .875rem; padding: 5px 6px; }
+.forgeStep .forgeActionIcon{ width: 24px; height: 24px; background-size: 192px 24px; background-position: calc(-24px * var(--forge-action)) 0; }
+.forgeStep strong{ font-size: .8125rem; }
+.forgeStepEnd,.forgeStepRange{ font-size: .75rem; }
+.forgeRepeat{ padding-inline: 3px; font-size: .9375rem; }
+.forgeMaterials{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.forgeMaterial{ position: relative; }
+.forgeMaterialArrow{ display: none; }
+.forgeMaterial:not(:last-child)::after{
+    content: "→"; position: absolute; top: 25px; left: calc(100% - 1px);
+    width: 12px; color: var(--forge-gold); font-size: .75rem;
+  }
+.forgeMaterialName{ font-size: .75rem; }
+.forgePlanActions{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.forgePlanActions .btn{ padding-inline: 5px; }
+.selectedCard .forgeSprite{ transform: scale(.8); }
+}
+@media (max-width: 390px) {
+#advanced .row3{ grid-template-columns: minmax(0, 1fr); }
+#advanced .select{ font-size: .8125rem; padding-inline: 5px; }
+.forgeAdvancedBody fieldset .row{ grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.forgeStep{ grid-template-columns: 33px 24px minmax(0, 1fr) 22px 25px 32px; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+#selectedTop button{ transition: none; }
+}
+/* Forge catalog */
+#forgeCatalog{
+  --forge-list-bg: var(--bg2);
+  --forge-list-card: var(--panel);
+  --forge-list-raised: var(--card);
+  --forge-list-edge: var(--line);
+  --forge-list-gold: var(--accent);
+  min-width: 0;
+  padding: clamp(12px, 1.4vw, 18px);
+  border-color: var(--forge-list-edge);
+  border-radius: 8px;
+  background: var(--forge-list-bg);
+}
+#forgeCatalog .panelHeading{
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 1.125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#forgeCatalog .search{ min-height: 42px; font-size: 1rem; border-radius: 6px; }
+#forgeCatalog :is(button,summary,select,.cards):focus-visible{
+  outline: 2px solid var(--forge-list-gold);
+  outline-offset: -2px;
+}
+.forgeCatalogTabs{ margin: 7px 0 10px; }
+.forgeCatalogTabs button{ min-width: 0; min-height: 42px; line-height: 1.25; }
+.forgeQuickChips{ display: flex; flex-wrap: wrap; gap: 4px; }
+.forgeQuickChips button{
+  border: 1px solid var(--forge-list-edge);
+  border-radius: 5px;
+  padding: 4px 7px;
+  min-height: 32px;
+  background: var(--forge-list-card);
+  color: var(--text);
+  font: inherit;
+  font-size: .8125rem;
+  cursor: pointer;
+}
+.forgeQuickChips button:hover{ background: var(--forge-list-raised); }
+.forgeQuickChips button[aria-pressed=true]{ color: #f0d4aa; border-color: #96734e; background: #3c3328; }
+.forgeCatalogTools{ display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; margin-top: 9px; }
+#forgeFilters summary{
+  width: fit-content;
+  cursor: pointer;
+  padding: 6px 7px;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: .875rem;
+  font-weight: 650;
+}
+#forgeFilters summary:hover{ background: var(--forge-list-raised); }
+#forgeFilterCount{ color: var(--forge-list-gold); margin-left: 5px; font-variant-numeric: tabular-nums; }
+.forgeFilterFields{ display: grid; gap: 6px; margin-top: 4px; padding: 7px; border-radius: 6px; background: var(--forge-list-card); }
+.forgeFilterFields label{ min-width: 0; display: grid; gap: 2px; color: var(--muted); font-size: .8125rem; }
+.forgeFilterFields .select{ width: 100%; min-height: 36px; padding: 6px; border-radius: 5px; font-size: .875rem; text-overflow: ellipsis; }
+#showAll{ min-height: 32px; padding: 4px 8px; border-radius: 5px; }
+#showAll:disabled{ visibility: hidden; }
+.forgeCatalogCount{
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+#forgeCatalog .cards{
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 1px 5px 1px 1px;
+  max-height: clamp(310px, calc(100dvh - 430px), 1020px);
+  overflow: auto;
+  overflow-anchor: none;
+  scrollbar-color: #616d65 transparent;
+  scrollbar-width: thin;
+}
+.forgeGroup,.forgeEntry{
+  min-width: 0;
+  border: 1px solid var(--forge-list-edge);
+  border-radius: 6px;
+  background: var(--forge-list-card);
+}
+.forgeGroup[data-selected=true],.forgeEntry.selected{
+  border-color: #93734e;
+  background: #342e25;
+}
+.forgeGroup summary,.forgePick{
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  text-align: left;
+  min-width: 0;
+  width: 100%;
+  gap: 8px;
+  border: 0;
+  border-radius: 5px;
+  padding: 7px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.forgeGroup summary{ grid-template-columns: auto minmax(0, 1fr) auto; list-style: none; }
+.forgeGroup summary::-webkit-details-marker{ display: none; }
+.forgeGroup summary:hover,.forgePick:hover{ background: var(--forge-list-raised); }
+.forgeGroup summary::after{
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  margin: 0 3px 4px;
+  border: solid var(--forge-list-gold);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform .15s;
+}
+.forgeGroup[open] summary::after{ margin-bottom: 0; transform: rotate(225deg); }
+.forgeGroup .icon,.forgeEntry .icon{
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 5px;
+  background: #191d1c;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.forgeGroup img.icon,.forgeEntry img.icon{ padding: 3px; }
+.forgePreviewText{ min-width: 0; display: grid; gap: 3px; overflow-wrap: anywhere; }
+.forgePreviewHeading{ display: flex; align-items: baseline; gap: 3px 7px; flex-wrap: wrap; }
+.forgePreviewHeading strong,.forgePick strong{ font: 650 .9375rem/1.2 system-ui,sans-serif; }
+.forgeVariantsCount{ color: var(--muted); font-size: .75rem; font-weight: 500; white-space: nowrap; }
+.forgeMetals{ display: flex; flex-wrap: wrap; gap: 3px; margin: 2px 0 0; }
+.forgeMetals span{
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #333b37;
+  color: #d7dfd9;
+  font-size: .6875rem;
+  line-height: 1.35;
+  font-weight: 500;
+}
+.forgeMetals span[data-current=true]{ color: #ffe0b1; background: #54432f; }
+.forgeGroupRows{ display: grid; gap: 3px; padding: 0 5px 5px; }
+.forgeEntry{ display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.forgeGroupRows .forgeEntry{ border-color: transparent; background: #1e2321; }
+.forgeGroupRows .forgeEntry.selected{ border-color: #93734e; background: #47392a; }
+.forgeGroupRows .forgeEntry .icon{ width: 34px; height: 34px; }
+.forgeEntryMeta{ display: block; color: var(--muted); font: .75rem/1.3 system-ui,sans-serif; }
+.forgeSelectedMetal{ margin-top: 2px; color: #e8c99b; font-size: .75rem; }
+.forgeStar{
+  width: 38px;
+  min-height: 40px;
+  margin-right: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.forgeStar:hover{ background: var(--forge-list-raised); }
+.forgeStar[aria-pressed=true]{ color: #e9c28d; }
+.forgeCatalogEmpty{ border: 1px dashed var(--forge-list-edge); border-radius: 6px; padding: 11px; }
+.forgeCatalogEmpty p{ margin: 3px 0 0; color: var(--muted); font-size: .875rem; }
+@media (max-width: 800px) {
+#forgeCatalog .cards{ max-height: 330px; }
+.forgeFilterFields .select{ font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+.forgeGroup summary::after{ transition: none; }
+}
+.forgeTypeIcon{ position: relative; }
+.forgeTypeIcon .forgeSprite{ filter: grayscale(1); }
+.forgeTypeIcon::after{
+  content: "≈";
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--bg);
+  color: #e4ca9e;
+  font: 700 11px/13px system-ui, sans-serif;
+}
+.forgeMaterialIcon > img.forgeComponentSprite{ width: 52px; height: 52px; }
+.forgeMaterialIcon:has(.forgeTypeIcon) .forgeYield{ bottom: 14px; }

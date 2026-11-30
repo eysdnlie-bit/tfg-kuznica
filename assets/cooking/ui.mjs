@@ -74,29 +74,53 @@ function select(options, key, action) {
   return element;
 }
 
+export function loadCookingData() {
+  if (!loaded) loaded = fetch(new URL('./data.json', import.meta.url)).then(async response => {
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    if (data.version !== '0.13.18') throw new Error('Неверная версия кулинарной базы');
+    return data;
+  }).catch(error => { loaded = null; throw error; });
+  return loaded;
+}
+
+export function foodIcon(data, id, size = 32) {
+  if (!Object.hasOwn(data.icons, id)) {
+    const empty = getElement('span', 'cooking-icon cooking-no-icon');
+    empty.style.setProperty('--cooking-icon-size', size + 'px');
+    return empty;
+  }
+  const el = getElement('span', 'cooking-icon');
+  const index = data.icons[id];
+  el.style.setProperty('--cooking-icon-size', size + 'px');
+  el.style.setProperty('--cooking-atlas-width', data.columns * size + 'px');
+  el.style.setProperty('--cooking-icon-x', -(index % data.columns) * size + 'px');
+  el.style.setProperty('--cooking-icon-y', -Math.floor(index / data.columns) * size + 'px');
+  el.setAttribute('aria-hidden', 'true');
+  return el;
+}
+
 export async function mount(root, api) {
+  const controller = {};
   const stylesheet = new URL('./style.css', import.meta.url).href;
-  if (!document.querySelector('link[href="' + stylesheet + '"]')) {
+  if (![...document.querySelectorAll('link[rel=stylesheet]')].some(link => link.href === stylesheet)) {
     const link = getElement('link');
     link.rel = 'stylesheet';
     link.href = stylesheet;
     document.head.append(link);
   }
-  root.replaceChildren(getElement('h2', '', 'Еда и кулинария'), getElement('p', 'small', 'Загружаю каталог…'));
+  root.replaceChildren(getElement('h2', '', 'Еда и кулинария'), getElement('p', 'small skeleton skeleton-block', 'Загружаю каталог…'));
   try {
-    if (!loaded) {
-      loaded = fetch(new URL('./data.json', import.meta.url)).then(response => {
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        return response.json();
-      }).catch(error => { loaded = null; throw error; });
-    }
-    const data = await loaded;
-    if (data.version !== '0.13.18') throw new Error('Неверная версия кулинарной базы');
-    if (root.isConnected) render(root, data, api);
+    const data = await loadCookingData();
+    if (root.isConnected) return render(root, data, api);
   } catch (error) {
-    if (root.isConnected) root.append(getElement('p', 'small', error.message),
-      button('Повторить загрузку', () => mount(root, api)));
+    if (root.isConnected) root.replaceChildren(getElement('p', 'small', 'Не удалось прочитать каталог.'),
+      button('Повторить загрузку', async () => {
+        const view = await mount(root, api);
+        if (view) Object.assign(controller, view);
+      }));
   }
+  return controller;
 }
 
 function render(root, data, api) {
@@ -107,21 +131,7 @@ function render(root, data, api) {
   const equipmentName = id => EQUIPMENT[id] || api.category(id);
   if (!cachedIndex) cachedIndex = createIndex(data, name, aliases);
 
-  function icon(id, size = 32) {
-    if (!Object.hasOwn(data.icons, id)) {
-      const empty = getElement('span', 'cooking-icon cooking-no-icon');
-      empty.style.setProperty('--cooking-icon-size', size + 'px');
-      return empty;
-    }
-    const el = getElement('span', 'cooking-icon');
-    const index = data.icons[id];
-    el.style.setProperty('--cooking-icon-size', size + 'px');
-    el.style.setProperty('--cooking-atlas-width', data.columns * size + 'px');
-    el.style.setProperty('--cooking-icon-x', -(index % data.columns) * size + 'px');
-    el.style.setProperty('--cooking-icon-y', -Math.floor(index / data.columns) * size + 'px');
-    el.setAttribute('aria-hidden', 'true');
-    return el;
-  }
+  const icon = (id, size) => foodIcon(data, id, size);
   const title = getElement('header', 'cooking-heading');
   title.append(getElement('h2', '', 'Еда и кулинария'),
     getElement('p', 'small', number.format(Object.keys(data.products).length) + ' продуктов · ' +
@@ -281,7 +291,10 @@ function render(root, data, api) {
       const bar = getElement('span', 'cooking-nutrient');
       bar.dataset.nutrient = id;
       bar.style.setProperty('--nutrient-share', Math.min(100, Math.max(0, (value || 0) * 20)) + '%');
-      bar.append(getElement('span', '', label), getElement('b', '', format(value)));
+      const caption = getElement('span', 'cooking-nutrient-label', label);
+      const symbol = api.symbol?.(id);
+      if (symbol) caption.prepend(symbol);
+      bar.append(caption, getElement('b', '', format(value)));
       nutrients.append(bar);
     }
     panel.append(nutrients);
@@ -575,4 +588,17 @@ function render(root, data, api) {
     if (!grid.children.length) comparison.append(getElement('p', 'small', 'Добавь до четырёх продуктов из их карточек.'));
   }
   draw();
+  return {
+    select(id) {
+      if (!data.products[id]) return;
+      state.selected = id;
+      store.recent = [id, ...store.recent.filter(item => item !== id)].slice(0, 40);
+      saveCollections(store);
+      for (const item of list.querySelectorAll('[data-food]')) {
+        item.setAttribute('aria-current', String(item.dataset.food === id));
+      }
+      drawDetails();
+      detail.scrollIntoView({block: 'nearest'});
+    }
+  };
 }
