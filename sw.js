@@ -6,6 +6,7 @@ const INDEX=new URL('index.html',ROOT).href;
 const DATA_ROOT=new URL('emi-data/0.13.18/',ROOT).href;
 const SHELL_ASSETS=[
   'assets/localization/data.js','assets/localization/ru.js',
+  ...['data.json','icons.webp','model.mjs','style.css','ui.mjs'].map(file=>'assets/cooking/'+file),
   ...['data.json','icons.png','style.css','ui.mjs','optimizer.mjs','worker.mjs'].map(file=>'assets/alloys/'+file),
 ].map(path=>new URL(path,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
