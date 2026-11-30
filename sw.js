@@ -1,10 +1,13 @@
-/* TFG Companion: offline shell and explicitly downloaded catalog. */
+/* TFG Kuznica: offline shell and explicitly downloaded catalog. */
 const SHELL='tfg-companion-shell-v1';
 const DATA='tfg-companion-offline-0.13.18-v1';
 const ROOT=new URL('./',self.location.href);
 const INDEX=new URL('index.html',ROOT).href;
 const DATA_ROOT=new URL('emi-data/0.13.18/',ROOT).href;
 const SHELL_ASSETS=[
+  ...['tokens.css','base.css','tools.css','forge.css','layout.css','home.css','refinements.css'].map(file=>'assets/design/'+file),
+  ...['navigation.mjs','terminal.mjs','search.mjs','preferences.mjs'].map(file=>'assets/ui/'+file),
+  ...['favicon.svg','mark.svg','logo.svg','icons.svg','manifest.webmanifest','icon-192.png','icon-512.png','workshop.webp'].map(file=>'assets/brand/'+file),
   'assets/forge/recipes.js','assets/forge/model.js',
   'assets/localization/data.js','assets/localization/ru.js',
   ...['icons.js','icons.webp','metals.json','metals.mjs','style.css'].map(file=>'assets/craft-plan/'+file),

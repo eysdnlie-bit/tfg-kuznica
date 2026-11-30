@@ -38,13 +38,21 @@ function loadSaved() {
   }
 }
 
+let alloyData;
+export function loadAlloyData() {
+  if (!alloyData) alloyData = fetch(new URL('./data.json', import.meta.url)).then(async response => {
+    if (!response.ok) throw new Error('Не удалось открыть данные сплавов.');
+    const data = await response.json();
+    if (data.version !== '0.13.18') throw new Error('Версия данных сплавов не совпала со сборкой.');
+    return data;
+  }).catch(error => { alloyData = null; throw error; });
+  return alloyData;
+}
+
 export async function setupAlloys(root, localization) {
   const $ = id => root.querySelector('#' + id);
   const message = $('alloyLoad');
-  const response = await fetch(new URL('./data.json', import.meta.url));
-  if (!response.ok) throw new Error('Не удалось открыть данные сплавов.');
-  const data = await response.json();
-  if (data.version !== '0.13.18') throw new Error('Версия данных сплавов не совпала со сборкой.');
+  const data = await loadAlloyData();
 
   const {alloys, equipment, metals, ingotVolume} = data;
   const itemIndex = new Map(data.items.map(item => [item.id, item]));
@@ -54,6 +62,9 @@ export async function setupAlloys(root, localization) {
   const metalName = (id, fallback = metals[id]?.name || id) =>
     localization.resource(id, {kind: 'fluid', labels: [fallback]}) || id;
   const alloyName = alloy => metalName(alloy.result, alloy.name);
+  const knownColors = {copper: '#c9955f', tin: '#aeb8bf', zinc: '#b8c5c6', bismuth: '#aaa0c4',
+    gold: '#ddbb6c', silver: '#c3cfd5', iron: '#a8a39a', nickel: '#8fa99b', lead: '#8992a7'};
+  const metalColor = (id, index) => knownColors[id.split(':').at(-1)] || colors[index % colors.length];
   const metalOptions = Object.keys(metals).sort((a, b) => metalName(a).localeCompare(metalName(b), 'ru'));
   let recipe = alloys[0], solutions = [], selected = 0, requestWorker = null, reverse = false;
   let saved = loadSaved();
@@ -149,8 +160,16 @@ export async function setupAlloys(root, localization) {
     }
     $('alloySelectedIcon').replaceChildren(icon(recipe));
     $('alloySelected').textContent = alloyName(recipe);
-    $('alloyRatios').replaceChildren(...recipe.components.map(({metal, min, max}) =>
-      node('span', '', metalName(metal) + ' ' + decimal.format(min / 100) + '–' + percent(max / 100))));
+    $('alloyRatios').replaceChildren(...recipe.components.map(({metal, min, max}, index) => {
+      const row = node('span', 'alloy-ratio', metalName(metal) + ' ' + decimal.format(min / 100) + '–' + percent(max / 100));
+      const track = node('i', 'alloy-ratio-track');
+      track.setAttribute('aria-hidden', 'true');
+      track.style.setProperty('--metal-color', metalColor(metal, index));
+      track.style.setProperty('--range-start', min / 100 + '%');
+      track.style.setProperty('--range-size', (max - min) / 100 + '%');
+      row.append(track);
+      return row;
+    }));
     fillComponents();
     renderControls();
     renderCatalog(focus);
@@ -240,7 +259,7 @@ export async function setupAlloys(root, localization) {
     bar.setAttribute('aria-hidden', 'true');
     const legend = node('div', 'alloy-legend');
     for (const [index, [id, volume]] of values.entries()) {
-      const share = volume / total * 100, color = colors[index % colors.length];
+      const share = volume / total * 100, color = metalColor(id, index);
       const segment = node('span');
       segment.style.setProperty('--metal-share', share + '%');
       segment.style.setProperty('--metal-color', color);
@@ -248,7 +267,10 @@ export async function setupAlloys(root, localization) {
       const line = node('span');
       const dot = node('i');
       dot.style.setProperty('--metal-color', color);
-      line.append(dot, document.createTextNode(metalName(id) + ' · ' + mb(volume) + ' · ' + percent(share)));
+      const facts = node('span', 'alloy-share-facts', metalName(id) + ' · ' + mb(volume) + ' · ' + percent(share));
+      const range = recipe.components.find(component => component.metal === id);
+      if (range) facts.append(node('small', '', 'Допуск ' + decimal.format(range.min / 100) + '–' + percent(range.max / 100)));
+      line.append(dot, facts);
       legend.append(line);
     }
     wrapper.append(bar, legend);
@@ -491,7 +513,7 @@ export async function setupAlloys(root, localization) {
   $('alloySave').onclick = () => {
     const solution = solutions[selected];
     if (!solution) return;
-    const next = [{name: alloyName(recipe) + ' · ' + mb(solution.total), config: config()}, ...saved].slice(0, listLimit);
+    const next = [{name: alloyName(recipe) + ' · ' + mb(solution.total), time: Date.now(), config: config()}, ...saved].slice(0, listLimit);
     if (persist(next)) $('alloyFeedback').textContent = 'Расчёт сохранён.';
   };
   $('alloyCopy').onclick = async () => {
@@ -514,4 +536,11 @@ export async function setupAlloys(root, localization) {
   selectRecipe(recipe);
   renderMixture();
   renderSaved();
+  return {
+    select(id) {
+      const item = alloyIndex.get(id);
+      if (item) { $('alloySearch').value = ''; selectRecipe(item); }
+    },
+    restore
+  };
 }

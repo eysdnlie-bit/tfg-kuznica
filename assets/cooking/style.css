@@ -1,6 +1,6 @@
 .cooking-pane {
-  --cook-bg:#191d1d; --cook-card:#222727; --cook-inset:#2d3432;
-  --cook-border:#424b46; --cook-gold:#d6b587; --cook-muted:#b9c2bb;
+  --cook-bg:var(--bg2); --cook-card:var(--panel); --cook-inset:var(--card);
+  --cook-border:var(--line); --cook-gold:var(--accent2); --cook-muted:var(--muted);
   display:grid; gap:12px; min-width:0; overflow-wrap:anywhere;
 }
 .cooking-pane :is(h2,h3,h4,h5,p,dl) { margin:0 }

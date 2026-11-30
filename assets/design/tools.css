@@ -1,0 +1,617 @@
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.meta span{font-size:11px;padding:4px 8px;border-radius:999px;background:#0f1620;border:1px solid rgba(255,255,255,.06);color:#bdd0e6}
+.savedItem img{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.08);object-fit:cover;background:#0f1620}
+.savedItem .title{font-weight:700}
+.meta{display:none}
+.collapsible summary:hover{color:var(--accent2)}
+.toolsgrid .collapsible{margin-top:10px}
+#toggleFavOnlyTop,#statRecipes,#statMetals,#statFavs,#statSaved{display:none}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.craftHeader{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.craftList{display:grid;gap:5px;max-height:590px;overflow:auto;scrollbar-color:#4a554b transparent}
+.craftItem{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;color:var(--text);border:1px solid transparent;border-radius:10px;padding:8px;cursor:pointer;width:100%}
+.craftItem:hover,.craftItem.active{background:#302c23;border-color:#886846}
+.craftItem img,.craftIcon{width:44px;height:44px;image-rendering:pixelated;object-fit:contain;background:#111713;border:1px solid #3b463d;border-radius:9px;padding:4px;flex-shrink:0}
+.craftItem .labelMain{font-weight:650;overflow-wrap:anywhere}
+.craftItem small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.craftBreadcrumb{display:flex;align-items:center;gap:9px;margin:12px 0}
+.craftBreadcrumb .small{overflow-wrap:anywhere}
+.craftMethod{margin-top:13px;border:1px solid #3b463d;border-radius:12px;padding:14px;background:#171d19}
+.craftMethod h3{margin:0 0 6px}
+.craftGrid{display:grid;grid-template-columns:repeat(3,minmax(0,58px));gap:5px;margin:12px 0}
+.craftSlot{aspect-ratio:1;border:1px solid #475347;background:#111713;border-radius:6px;display:grid;place-items:center;padding:3px;cursor:pointer;min-width:0;color:var(--text)}
+.craftSlot:disabled{cursor:default;opacity:.5}
+.craftSlot img{width:100%;height:100%;max-width:48px;max-height:48px;object-fit:contain;image-rendering:pixelated}
+.craftSlot span{font-size:11px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.craftFlow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.craftFlowArrow{font-size:23px;color:var(--muted)}
+.craftIngredient{display:flex;align-items:center;gap:9px;width:100%;margin-top:7px;padding:8px;background:#232c25;border:1px solid #3b463d;border-radius:9px;color:var(--text);text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.craftIngredient:hover{border-color:var(--accent)}
+.craftIngredient .small{display:block}
+.craftIngredient b{font-size:13px}
+.craftIngredient .go{margin-left:auto;color:var(--accent2)}
+.craftDetailHead{display:flex;align-items:center;gap:12px}
+.craftDetailHead h2{margin:0;overflow-wrap:anywhere}
+.craftDetailHead .craftIcon{width:64px;height:64px}
+.craftImport{margin-top:16px}
+.craftTag{color:var(--accent2)}
+.craftNote{font-size:12px;color:var(--muted);margin:7px 0}
+.craftCount{margin:10px 0}
+.craftList .empty{padding:10px}
+.emiNotice{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.emiNotice p{margin:2px 0}
+.emiNotice a{font-size:13px}
+.emiStatus{font-size:12px;color:var(--muted);margin:10px 0}
+.emiStatus[data-error=true]{color:#e9a29a}
+.emiToolbar{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.emiToolbar>*{flex:1;min-width:100px}
+.emiAtlas{display:inline-block;flex:0 0 auto;width:32px;height:32px;image-rendering:pixelated;background-repeat:no-repeat}
+.emiRow{min-height:56px}
+.emiCanvas{position:relative;display:inline-block;max-width:100%;margin:12px 0;vertical-align:top}
+.emiCanvas img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:4px}
+.emiHotspot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer}
+.emiHotspot:hover,.emiHotspot:focus-visible{outline:2px solid #e1a76c;background:#e1a76c22;z-index:2}
+.emiRecipe{margin-top:12px;border:1px solid var(--line);padding:12px;border-radius:12px}
+.emiRecipe h3{margin:0}
+.emiPage{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.emiPage button:disabled{opacity:.45}
+.emiDetails{overflow-wrap:anywhere}
+.emiBadge{font-size:12px;color:var(--muted)}
+.emiIconBox{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;background:#111713;border:1px solid #3b463d;border-radius:9px}
+.emiIconBox.large{width:64px;height:64px}
+.emiIconBox{position:relative;overflow:hidden}
+.emiIconBox .emiAtlas{background-repeat:no-repeat;display:block;flex:none}
+.emiIconBox.missing{color:var(--muted);font-size:20px}
+.emiVisual{display:flex;align-items:center;gap:12px;padding:12px;background:#111713;border:1px solid var(--line);border-radius:10px;margin:12px 0;flex-wrap:wrap}
+.emiVisualGroup{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.emiVisualSlot{position:relative;background:#242d26;border:1px solid #435145;border-radius:8px;display:grid;place-items:center;min-width:48px;min-height:48px;padding:2px;color:var(--text);cursor:pointer}
+.emiVisualSlot:hover{border-color:var(--accent)}
+.emiVisualSlot .emiIconBox{border:0;background:none;width:40px;height:40px}
+.emiVisualArrow{color:var(--accent2);font-size:21px}
+.emiVisualLabel{font-size:11px;color:var(--muted);margin:0 0 5px}
+.emiRecipe{padding:16px;background:#171d19}
+.emiRecipe h3{font-size:16px;margin:0 0 12px}
+.recipeArrow{font-size:30px;font-weight:800;color:#c2b298}
+.forgeSprite{display:inline-block;background-repeat:no-repeat;image-rendering:pixelated;flex:none}
+.forgeAtlasBox{display:grid;place-items:center;overflow:hidden;padding:0!important}
+.forgeAtlasBox.icon{width:48px;height:48px;border:1px solid #3b463d;border-radius:10px;background:#111713}
+.savedItem .forgeAtlasBox{width:44px;height:44px}
+@media(max-width:480px){
+.recipeArrow{font-size:23px}
+}
+.planPanel{margin-top:14px;padding:14px;border:1px solid #67533d;border-radius:12px;background:var(--bg2)}
+.planPanel h3{margin:0 0 10px}
+.planControls{display:flex;align-items:end;gap:8px;flex-wrap:wrap}
+.planControls label{flex:1;min-width:100px}
+.planControls input{width:100%;margin-top:4px}
+.planControls button{flex:0 0 auto}
+.planStatus{font-size:12px;color:var(--muted);margin:10px 0}
+.planNode{border-left:1px solid #4a5447;margin:5px 0 5px 7px;padding:6px 0 6px 9px}
+.planNodeLine{display:flex;align-items:center;gap:8px;min-width:0}
+.planNodeLine .emiIconBox{width:36px;height:36px}
+.planNodeLine .emiIconBox .emiAtlas{transform:scale(.85)}
+.planNodeName{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;font-weight:650}
+.planNodeAmount{font-weight:750;color:var(--accent2);white-space:nowrap;font-size:13px}
+.planNodeInfo{font-size:11px;color:var(--muted);margin:3px 0}
+.planNode .select{font-size:12px;padding:6px;margin:5px 0;max-width:100%}
+.planNode details>summary{cursor:pointer;color:var(--muted);font-size:12px}
+.planTotals{margin:12px 0}
+.planTotalRow{display:grid;grid-template-columns:36px minmax(0,1fr) 68px 65px;align-items:center;gap:7px;border-bottom:1px solid var(--line);padding:7px 0;font-size:12px}
+.planTotalRow .emiIconBox{width:36px;height:36px}
+.planTotalRow .control{padding:5px;font-size:12px}
+.planTotalRow strong{color:var(--accent2);text-align:right}
+.planWarning{color:#e9b18a;font-size:12px;line-height:1.5}
+.planPanel button:disabled{opacity:.5}
+.planPanel .collapsible{margin-top:12px}
+.planPanel .small{line-height:1.5}
+.planOpen{margin-top:10px}
+.planResourceTitle{overflow-wrap:anywhere}
+.planResourceTitle small{display:block;color:var(--muted);font-size:10px}
+.planFooter{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.planStock{font-size:11px;color:var(--muted);text-align:center}
+@media(max-width:480px){
+.planPanel{padding:9px}
+.planNode{margin-left:3px;padding-left:5px}
+.planTotalRow{grid-template-columns:32px minmax(0,1fr) 53px 53px;gap:5px}
+}
+/* Wide, readable workspace */
+#emiWorkspace .workspace{grid-template-columns:clamp(320px,28vw,510px) minmax(0,1fr);gap:22px}
+#emiWorkspace .workspace>section:first-child{position:sticky;top:16px;align-self:start}
+#emiList{max-height:clamp(290px,calc(100dvh - 315px),1100px);gap:5px}
+.emiRow{min-height:67px;padding:8px 10px;gap:12px}
+.emiRow .labelMain{font-size:15px;line-height:1.35}
+.emiRow small{font-size:12px;margin-top:3px}
+.emiRow .emiIconBox{width:54px;height:54px}
+.emiNotice{padding:9px 13px;margin:0 0 16px;background:transparent;border-color:var(--line)}
+.emiNotice strong{font-size:13px}
+.emiNotice p{font-size:12px}
+.emiStatus{font-size:13px}
+.emiPage .btn{min-width:44px}
+.emiPage .small{font-size:13px}
+#emiDetail{padding:clamp(18px,1.8vw,32px);min-height:62vh}
+.craftBreadcrumb{margin:0 0 18px}
+.craftBreadcrumb .small{font-size:13px}
+#emiContent .craftDetailHead{gap:18px;margin-bottom:18px}
+.craftDetailHead h2{font-size:clamp(23px,1.7vw,34px);line-height:1.2}
+.craftDetailHead .emiIconBox.large{width:88px;height:88px;border-radius:14px}
+#emiContent>.tabs{margin:12px 0 16px;padding:5px}
+.emiRecipe{padding:clamp(15px,1.5vw,25px);margin-top:18px;border-radius:16px;background:#1a211c}
+.emiRecipe h3{font-size:21px;margin:0 0 14px;letter-spacing:-.02em}
+.recipeArrow{font-size:40px}
+.emiRecipe>details.collapsible{padding-top:10px;margin-top:12px}
+.emiRecipe>details.collapsible summary{font-size:12px}
+.planPanel{padding:20px}
+.planNodeName,.planNodeAmount,.planTotalRow{font-size:14px}
+.planNodeInfo,.planStatus{font-size:13px}
+@media(max-width:1050px){
+#emiWorkspace .workspace{grid-template-columns:minmax(260px,34%) minmax(0,1fr);gap:14px}
+#emiDetail{padding:16px}
+}
+@media(max-width:800px){
+#emiWorkspace .workspace{grid-template-columns:minmax(0,1fr)}
+#emiWorkspace .workspace>section:first-child{position:static}
+#emiList{max-height:360px}
+.craftDetailHead h2{font-size:23px}
+}
+@media(max-width:430px){
+.recipeArrow{font-size:25px}
+}
+.catalogTabs{margin:12px 0 8px}
+.catalogTabs button{font-size:13px;padding:9px 3px;white-space:nowrap}
+.catalogTools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.catalogView{display:flex;gap:4px}
+.catalogView .btn{font-size:12px;padding:7px 10px}
+.catalogView .btn[aria-pressed=true]{background:#3b3024;border-color:#96754f;color:var(--accent2)}
+.catalogPrefs{position:relative;font-size:12px;color:var(--muted)}
+.catalogPrefs summary{cursor:pointer;padding:7px 5px;font-weight:650}
+.catalogPrefsBody{padding:12px;min-width:215px;position:absolute;right:0;top:100%;z-index:20;background:#252e26;border:1px solid #495748;border-radius:12px;box-shadow:0 12px 28px #0007}
+.catalogPrefsBody label{display:block;margin-bottom:5px}
+.catalogPrefsBody select{padding:8px;margin-bottom:10px;font-size:13px}
+.catalogPrefsBody .btn{width:100%;font-size:12px;padding:8px}
+#emiList{--catalog-icon:54px;--catalog-tile:72px;display:grid;align-content:start;grid-template-columns:minmax(0,1fr)}
+#emiList[data-size=small]{--catalog-icon:42px;--catalog-tile:58px}
+#emiList[data-size=large]{--catalog-icon:70px;--catalog-tile:94px}
+.emiEntry{display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;border:1px solid transparent;border-radius:10px;min-width:0}
+.emiEntry:hover{background:#242d26;border-color:#3b473d}
+.emiEntry.active{background:#302c23;border-color:#886846}
+.emiEntry .craftItem{border:0;background:transparent;min-height:calc(var(--catalog-icon) + 12px);padding:6px;min-width:0}
+.emiEntry .craftItem:hover{background:transparent}
+.emiEntry .emiIconBox{width:var(--catalog-icon);height:var(--catalog-icon)}
+.emiEntry .craftItem>span:last-child{min-width:0}
+.emiEntry .labelMain{display:block;overflow-wrap:anywhere}
+.emiEntry .craftItem small{font-size:11px;overflow-wrap:anywhere}
+.emiStar{border:0;background:none;color:#b1b8ae;cursor:pointer;font-size:22px;width:30px;height:34px;padding:0;line-height:1;border-radius:7px}
+.emiStar:hover{background:#40392c;color:var(--accent2)}
+.emiStar[aria-pressed=true]{color:#f1c18b}
+#emiList[data-view=grid]{grid-template-columns:repeat(auto-fill,minmax(var(--catalog-tile),1fr));gap:7px;padding:5px 5px 5px 0}
+#emiList[data-view=grid] .emiEntry{position:relative;display:block;aspect-ratio:1;border:1px solid #3b473d;background:#202820;min-width:0}
+#emiList[data-view=grid] .emiEntry.active{background:#3b3024;border-color:#e1a76c;box-shadow:inset 0 0 0 1px #e1a76c}
+#emiList[data-view=grid] .craftItem{height:100%;width:100%;justify-content:center;min-height:0;padding:0}
+#emiList[data-view=grid] .craftItem>span:last-child:not(.emiIconBox){display:none}
+#emiList[data-view=grid] .emiIconBox{background:transparent;border:0}
+#emiList[data-view=grid] .emiStar{position:absolute;top:1px;right:1px;width:24px;height:24px;font-size:17px;background:#151b16b8;opacity:.5}
+#emiList[data-view=grid] .emiStar[aria-pressed=true],#emiList[data-view=grid] .emiEntry:hover .emiStar,#emiList[data-view=grid] .emiStar:focus-visible{opacity:1}
+#emiList .catalogEmpty{grid-column:1/-1;color:var(--muted);padding:18px 8px;line-height:1.55}
+.detailFav{margin-left:auto;white-space:nowrap;align-self:center}
+.detailFav[aria-pressed=true]{background:#3b3024;color:var(--accent2);border-color:#9c794e}
+.craftDetailHead h2{flex:1;min-width:0}
+@media(min-width:1051px){
+#emiWorkspace[data-catalog-width=compact] .workspace{grid-template-columns:clamp(290px,22vw,380px) minmax(0,1fr)}
+#emiWorkspace[data-catalog-width=wide] .workspace{grid-template-columns:clamp(420px,36vw,660px) minmax(0,1fr)}
+}
+@media(max-width:480px){
+.catalogTabs button{font-size:12px}
+.catalogPrefsBody{right:0}
+.detailFav{font-size:12px;padding:8px;white-space:normal}
+.craftDetailHead{flex-wrap:wrap}
+#emiList[data-view=grid] .emiStar{opacity:1}
+}
+/* Workshop: compact desktop reference, graphite and oxidised brass. */
+.sectionTitle a:hover{color:var(--accent2)}
+#emiWorkspace .workspace{gap:14px;align-items:start}
+#emiDetail{border-radius:3px;background:var(--panel);border:1px solid var(--work-border);box-shadow:none;padding:18px}
+#emiWorkspace .workspace>section:first-child{top:12px}
+.catalogTabs,#emiContent>.tabs{gap:0;background:none;border:0;border-bottom:1px solid #484e4d;border-radius:0;padding:0;margin:12px 0}
+.catalogTools{padding:0 0 5px}
+.catalogView{gap:0}
+.catalogView .btn{padding:6px 11px}
+.catalogView .btn+.btn{border-left:0}
+.catalogView .btn[aria-pressed=true]{background:#3e372a;color:#e5c794;border-color:#8e7653}
+.catalogPrefsBody{border-radius:3px;background:#2b3030;border-color:#515957;box-shadow:0 6px 18px #0006}
+.catalogPrefs summary{color:#c3c6c1}
+.emiToolbar{gap:7px}
+.emiStatus{font-size:11px;color:#aeb3ae;margin:10px 0 7px}
+.emiStatus[data-error=true]{color:#e6a39c}
+#emiList{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-height:clamp(300px,calc(100dvh - 350px),1100px);padding:0 4px 0 0}
+.emiEntry{border-radius:0;border:0;border-bottom:1px solid var(--line);background:transparent}
+.emiEntry:hover{background:#292e2e;border-color:var(--line)}
+.emiEntry.active{background:#373328;box-shadow:inset 3px 0 0 var(--accent);border-color:#484236}
+.emiEntry .craftItem{gap:10px;padding:7px 8px;min-height:calc(var(--catalog-icon) + 10px)}
+.emiEntry .labelMain{font-size:14px;font-weight:600}
+.emiEntry .craftItem small{font-family:ui-monospace,Consolas,monospace;font-size:10px;color:#9da4a1}
+.emiEntry .emiIconBox,.forgeAtlasBox.icon{border-radius:2px;border-color:var(--line);background:var(--bg2)}
+.emiStar{border-radius:2px;color:#a7aca6}
+.emiStar:hover{background:#3a382e;color:var(--accent2)}
+.emiStar[aria-pressed=true]{color:var(--accent2)}
+#emiList[data-view=grid]{gap:3px;padding:6px 4px 6px 0;border:0}
+#emiList[data-view=grid] .emiEntry{border-radius:0;background:var(--card);border:1px solid #4a5050;box-shadow:inset 1px 1px #111,inset -1px -1px #5c6261}
+#emiList[data-view=grid] .emiEntry:hover{background:#3b4140;border-color:#b2b7ad}
+#emiList[data-view=grid] .emiEntry.active{border-color:#d0ad76;background:#41392b;box-shadow:inset 0 0 0 1px var(--accent)}
+#emiList[data-view=grid] .emiStar{border-radius:0;background:#202323b8}
+.emiPage{margin:12px 0 0}
+.emiPage .small{font-variant-numeric:tabular-nums;font-size:12px}
+.emiPage .btn{min-width:36px;padding:6px 10px}
+.craftBreadcrumb{margin:0 0 16px}
+.craftBreadcrumb .small{font:11px/1.4 ui-monospace,Consolas,monospace;color:var(--muted)}
+#emiContent .craftDetailHead{margin-bottom:18px;gap:14px}
+.craftDetailHead .emiIconBox.large{border-radius:2px;border-color:#454c4b;background:var(--bg2)}
+.craftDetailHead h2{font-size:clamp(20px,1.65vw,29px);font-weight:650;letter-spacing:-.025em}
+.detailFav[aria-pressed=true]{background:#3a3328;border-color:#8c7450;color:var(--accent2)}
+.emiRecipe{margin-top:16px;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:2px}
+.emiRecipe h3.recipeTitle{background:var(--card);border-bottom:1px solid var(--line);padding:11px 16px;margin:0;font-size:16px;font-weight:650;letter-spacing:0}
+.recipeArrow{color:#bfc3bb;font-weight:500}
+.emiRecipe>details.collapsible{margin:0 18px 12px;padding-top:9px}
+.planPanel{margin:0 18px 18px;background:var(--bg2);border:1px solid #55564b;border-radius:2px}
+.planPanel h3{font-size:17px}
+.planNode{border-color:#515857}
+.planNodeInfo{color:#adb3ae}
+.recipeEmpty{display:grid;justify-items:center;align-content:center;min-height:380px;color:var(--muted);padding:24px;text-align:center}
+.recipeEmpty h2{font-size:19px;margin:18px 0 0;font-weight:600;color:#d0d4ce}
+.recipeEmpty p{margin:5px 0;font-size:13px}
+.emptySlots{display:grid;grid-template-columns:repeat(3,28px);gap:3px}
+.emptySlots i{height:28px;border:1px solid #4b5250;background:#292e2f}
+@media(max-width:1050px){
+.emiRecipe h3.recipeTitle{padding:10px 13px}
+.planPanel{margin:0 13px 13px}
+#emiDetail{padding:15px}
+}
+@media(max-width:800px){
+#emiDetail{padding:13px}
+#emiList{max-height:360px}
+.recipeEmpty{min-height:220px}
+.craftDetailHead h2{font-size:21px}
+}
+@media(max-width:430px){
+.planPanel{margin:0 10px 10px}
+}
+.recipeLoadStatus{font-size:12px;color:var(--muted);margin:10px 0}
+.recipePending{min-height:76px;margin:12px 0;padding:16px;border:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;align-items:center;gap:10px}
+.recipeFailed{color:var(--bad)}
+.recipeLoaded:empty{display:none}
+.offlineIndicator{float:right;font-weight:400;font-size:11px;color:var(--muted);margin-left:6px}
+.offlineIndicator[data-ready=true]{color:var(--good)}
+.offlineActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.offlineActions .btn{font-size:12px;padding:8px 10px}
+#offlineProgress{width:100%;height:8px;margin:9px 0 0;accent-color:var(--accent)}
+.offlineSettings p{line-height:1.55}
+.machineCategoryIcon{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 8px;background:#282c2d;border:1px solid #444a4a;image-rendering:pixelated}
+.machineCategoryIcon .emiAtlas{transform:none;display:block}
+@media(max-width:800px){
+.machineCategoryIcon{width:60px;height:60px}
+.machineCategoryIcon .emiAtlas{transform:scale(.75)}
+}
+@media(max-width:430px){
+.machineCategoryIcon{width:48px;height:48px}
+.machineCategoryIcon .emiAtlas{transform:scale(.6)}
+}
+.smartItemIcon{display:block;object-fit:contain;image-rendering:pixelated;max-width:100%;max-height:100%;flex:none}
+.emiIconBox.fallback{display:grid;place-items:center}
+.farmLayout{display:grid;grid-template-columns:clamp(235px,23vw,340px) minmax(0,1fr);gap:14px;align-items:start}
+.farmSidebar{position:sticky;top:12px}
+.farmSidebar nav{display:grid}
+.farmNavButton{display:flex;align-items:center;gap:12px;background:none;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;color:var(--text);padding:12px 9px;text-align:left;cursor:pointer;font:inherit;width:100%}
+.farmNavButton:hover{background:#292e2e}
+.farmNavButton[aria-pressed=true]{background:#373328;border-left-color:var(--accent);color:var(--accent2)}
+.farmNavButton strong{display:block;font-size:14px;font-weight:650}
+.farmNavButton small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.farmSideNote{font-size:11px;line-height:1.6;color:var(--muted);margin-top:18px}
+.farmArticle{min-height:60vh;padding:clamp(18px,2.1vw,36px)}
+.farmArticle h2{font-size:clamp(24px,2vw,32px);line-height:1.2;margin:0 0 10px}
+.farmLead{font-size:16px;line-height:1.6;max-width:85ch;color:#c5c9c4;margin:0 0 22px}
+.farmSteps{max-width:90ch}
+.farmStep{display:grid;grid-template-columns:36px 1fr;gap:14px;border-top:1px solid var(--line);padding:16px 0}
+.farmStepNum{font:600 16px/32px ui-monospace,Consolas,monospace;text-align:center;border:1px solid #55564b;color:var(--accent2);background:var(--card);height:34px}
+.farmStep h3{margin:0 0 5px;font-size:17px}
+.farmStep p{margin:0;color:#c0c6c1;font-size:14px;line-height:1.65}
+.farmTip{margin:18px 0;padding:13px 15px;border-left:3px solid var(--accent);background:#292a24;line-height:1.6;max-width:90ch;font-size:14px}
+.farmLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px;max-width:1000px}
+.farmItem{display:flex;align-items:center;gap:9px;text-align:left;background:#262b2c;color:var(--text);border:1px solid var(--line);padding:7px;cursor:pointer;font:inherit}
+.farmItem:hover{border-color:var(--accent)}
+.farmItem .emiIconBox{width:42px;height:42px;border-radius:2px}
+.farmItem span:nth-child(2){flex:1;font-size:13px}
+.farmItem small{color:var(--accent2)}
+.farmSource{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.6}
+.farmFilters{display:grid;grid-template-columns:minmax(140px,2fr) minmax(105px,1fr) minmax(105px,1fr) minmax(110px,1fr);gap:10px;margin:12px 0}
+.farmFilters label{font-size:12px;color:var(--muted)}
+.farmFilters input,.farmFilters select{width:100%;margin-top:5px}
+.farmTableWrap{overflow:auto;border:1px solid var(--line)}
+.farmTable{border-collapse:collapse;width:100%;font-size:13px;text-align:left}
+.farmTable th{font-weight:600;background:var(--card);color:#c7c9c3;padding:10px;white-space:nowrap}
+.farmTable td{padding:9px 10px;border-top:1px solid var(--line);line-height:1.4}
+.farmTable tr:nth-child(even){background:var(--bg2)}
+.farmTable td:first-child{min-width:145px}
+.farmCropBtn{display:flex;align-items:center;gap:8px;color:var(--text);background:none;border:0;text-align:left;padding:0;cursor:pointer;font:inherit}
+.farmCropBtn:hover{color:var(--accent2)}
+.farmCropBtn .emiIconBox{width:34px;height:34px;background:var(--bg2)}
+.farmNutrient{font-weight:700;font-family:ui-monospace,monospace}
+.farmNutrient.N{color:#a7cd84}
+.farmNutrient.P{color:#e6b07f}
+.farmNutrient.K{color:#a8b7e5}
+.farmCount{font-size:12px;color:var(--muted);margin:10px 0}
+.farmSpecial{font-size:12px;color:var(--muted)}
+.farmArticle a{color:var(--accent2)}
+.farmSub{margin:20px 0 9px;font-size:17px}
+.farmArticle .farmTable th,.farmArticle .farmTable td{vertical-align:middle}
+.farmArticle .farmTable .farmCropBtn{min-width:135px}
+@media(max-width:900px){
+.farmLayout{grid-template-columns:minmax(0,1fr)}
+.farmSidebar{position:static}
+.farmSidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.farmSideNote{display:none}
+.farmFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:430px){
+.farmSidebar nav{grid-template-columns:1fr 1fr}
+.farmNavButton{padding:8px 5px}
+.farmNavButton strong{font-size:12px}
+.farmArticle{padding:13px}
+.farmFilters{gap:6px}
+.farmTable th,.farmTable td{padding:7px}
+}
+.geoFilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.geoFilters label{font-size:12px;color:var(--muted)}
+.geoFilters input,.geoFilters select{width:100%;margin-top:5px}
+.geoVein{border:1px solid var(--line);margin:8px 0;background:var(--bg2)}
+.geoVein summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:11px 13px;list-style:none}
+.geoVein summary:after{content:"+";color:var(--accent2);margin-left:auto}
+.geoVein[open] summary:after{content:"−"}
+.geoVein[open] summary{border-bottom:1px solid var(--line)}
+.geoVein summary .emiIconBox{width:42px;height:42px;flex-shrink:0}
+.geoVeinName{flex:1;min-width:0}
+.geoVeinName strong{display:block;font-size:15px;overflow-wrap:anywhere}
+.geoVeinName small{color:var(--muted);font-size:11px}
+.geoY{font-family:Consolas,monospace;font-size:14px;color:var(--accent2);white-space:nowrap}
+.geoBody{padding:14px}
+.geoMetrics{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:#c5c9c4;margin-bottom:12px}
+.geoGroup{padding:10px 0;border-top:1px solid var(--line)}
+.geoGroup h4{margin:0 0 7px;font-size:13px;font-weight:650;color:var(--accent2)}
+.geoOreList{display:flex;flex-wrap:wrap;gap:6px}
+.geoOre{display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--bg2);border:1px solid var(--line);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.geoOre:hover{border-color:var(--accent)}
+.geoOre .emiIconBox{width:28px;height:28px;flex-shrink:0}
+.geoOre span:nth-child(2){font-size:12px;overflow-wrap:anywhere}
+.geoOre small{color:var(--accent2);font-size:11px}
+.geoOre[disabled]{cursor:default;color:var(--muted)}
+.geoJournalForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.geoJournalForm label{font-size:12px;color:var(--muted)}
+.geoJournalForm input,.geoJournalForm select{width:100%;margin-top:5px}
+.geoJournalForm .geoWide{grid-column:1/-1}
+.geoJournalForm textarea{width:100%;min-height:70px;margin-top:5px;resize:vertical}
+.geoNote{border-top:1px solid var(--line);padding:13px 0;display:flex;gap:10px;align-items:start}
+.geoNote div{flex:1;min-width:0}
+.geoNote p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0}
+.geoNote small{color:var(--muted)}
+.geoStatus{font-size:13px;color:var(--muted);padding:12px 0}
+.geoSource{font-size:12px;color:var(--muted);line-height:1.55}
+.geoArticle .btn{white-space:normal}
+@media(max-width:1100px){
+.geoFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+.geoJournalForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+.geoVein summary{gap:7px;padding:9px 7px}
+.geoVeinName strong{font-size:12px}
+.geoY{font-size:11px}
+.geoBody{padding:9px}
+.geoOre{padding:4px}
+}
+#multiSearch,#multiCategory{width:100%;margin:5px 0 12px;box-sizing:border-box}
+#multiNav{display:grid;gap:5px}
+.multiLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.75fr);gap:18px;align-items:start}
+.multiLegend{display:grid;gap:6px}
+.multiRow{display:flex;gap:8px;align-items:center;width:100%;text-align:left;white-space:normal}
+.multiSwatch{width:28px;height:28px;display:grid;place-items:center;flex:none;border:1px solid #717b86;border-radius:3px;color:#fff;font-weight:700}
+.multiDetails{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:210px;overflow:auto;padding:8px;border:1px solid #68727c;border-radius:4px}
+.multiMeta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.multiMeta span{padding:6px 9px;border:1px solid #68727c;border-radius:4px}
+.multiList{display:grid;gap:5px}
+.multiCount{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #68727c44}
+.multiCount strong{margin-left:auto;white-space:nowrap}
+.multiTag{font-weight:700;font-size:12px}
+.multiNotice{padding:12px;border:1px solid #9b885b;border-radius:5px;margin:10px 0}
+.multiSub{font-size:12px;opacity:.8}
+.multiArticle h3{margin-top:16px}
+@media(max-width:1000px){
+.multiLayout{grid-template-columns:1fr}
+}
+.multi3d{margin:14px 0 18px;padding:12px;border:1px solid var(--work-border);background:var(--surface-deep);min-width:0}
+.multi3d h3{margin:0 0 9px;font-size:17px}
+.multi3dTools,.multi3dCut,.multi3dSlice{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.multi3dTools .btn{min-height:36px;padding:6px 10px}
+.multi3dCut{margin:10px 0;color:var(--muted);font-size:13px}
+.multi3dSlice{cursor:pointer}
+.multi3dCut input[type="range"]{max-width:40%;accent-color:var(--accent)}
+.multi3dLayer{font-variant-numeric:tabular-nums}
+.multi3dCanvas{display:block;width:100%;height:clamp(265px,40vw,475px);touch-action:none;cursor:grab;outline-offset:-2px;background:radial-gradient(ellipse at center,#2b3235,#151819);border:1px solid var(--work-border);border-radius:3px}
+.multi3dCanvas.dragging{cursor:grabbing}
+.multi3dCanvas:focus-visible{outline:2px solid var(--accent)}
+.multi3dPick{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:8px;min-height:1.5em}
+.multi3d .multi3dSelection{margin:0;color:var(--accent2)}
+.multi3dPick .btn{padding:4px 8px}
+.multi3d p:last-child{margin:5px 0 0}
+.multi3d:fullscreen{box-sizing:border-box;display:flex;flex-direction:column;margin:0;padding:16px}
+.multi3d:fullscreen .multi3dCanvas{height:0;flex:1;min-height:0}
+.multiTextureThumb{display:inline-block;width:21px;height:21px;flex-shrink:0;background-image:var(--multi-texture-atlas);background-repeat:no-repeat;image-rendering:pixelated;vertical-align:middle}
+.multi3dAssets{font-size:12px;color:var(--muted);margin:6px 0}
+.multi3dAssets a{margin-left:8px}
+.recipeOperation{margin:0 18px 12px}
+.shareLink{font-size:12px;white-space:normal}
+.multiCardHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.multiCardHead h2{margin:0}
+/* Catalog and recipe viewer */
+#emiWorkspace{
+  --catalog-edge: var(--line);
+  --catalog-well: #1d2122;
+  --catalog-raised: #2a2f30;
+  --catalog-accent: #e1bc81;
+  --catalog-result: #adcaaf;
+}
+#emiWorkspace .workspace{ gap: clamp(12px, 1.3vw, 24px); }
+#emiWorkspace .catalogPane,#emiDetail{ border-radius: 8px; min-width: 0; }
+#emiDetail{ container-type: inline-size; scroll-margin-top: 12px; }
+#emiWorkspace .searchWrap input{ font-size: 1rem; min-height: 44px; }
+#emiWorkspace :is(button,summary,select,input):focus-visible{
+  outline: 2px solid var(--catalog-accent);
+  outline-offset: 2px;
+}
+.emiToolbar{
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 9px;
+}
+.emiToolbar label,.recipeResultsBar label{ display: grid; gap: 4px; min-width: 0; color: var(--muted); font-size: .8125rem; }
+.emiToolbar .select,.recipeResultsBar .select{ width: 100%; min-height: 42px; font-size: .875rem; text-overflow: ellipsis; }
+.catalogTabs button{ min-height: 42px; font-size: .875rem; }
+.catalogTools{ gap: 10px; }
+.catalogTools .btn,.catalogPrefs summary{ min-height: 38px; font-size: .8125rem; }
+.catalogStatus{
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 5px 8px; flex-wrap: wrap; margin: 7px 0;
+}
+.catalogStatus .emiStatus{ margin: 0; flex: 1 1 100px; font-size: .8125rem; line-height: 1.4; }
+.catalogStatus .btn{ padding: 5px 8px; min-height: 34px; font-size: .8125rem; }
+.catalogStatus .btn:disabled{ visibility: hidden; }
+#emiList[data-view=list]{ gap: 4px; border: 0; padding: 3px 4px 4px 0; }
+#emiList[data-view=list] .emiEntry{ border: 1px solid var(--catalog-edge); border-radius: 5px; background: var(--catalog-well); }
+#emiList[data-view=list] .emiEntry:hover{ background: var(--catalog-raised); }
+#emiList[data-view=list] .emiEntry.active{ background: #393229; border-color: #937951; }
+#emiList[data-view=grid]{ gap: 5px; }
+#emiList[data-view=grid] .emiEntry{ border-radius: 4px; }
+#emiList .emiEntry{ transition: background-color .15s ease, border-color .15s ease; }
+#emiList .emiEntry :is(.craftItem,.emiStar):focus-visible{ outline-offset: -3px; }
+#emiList .labelMain{ font-size: .9375rem; line-height: 1.3; }
+#emiList .emiEntry small{ font-size: .75rem; line-height: 1.3; }
+.catalogEmpty{ text-align: left; margin: 2px 0; padding: 14px; border: 1px dashed var(--catalog-edge); border-radius: 5px; }
+.catalogEmpty strong{ color: var(--text); font-size: .9375rem; }
+.catalogEmpty p{ margin: 5px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+.catalogEmpty .btn{ margin-top: 10px; }
+.craftBreadcrumb{ flex-wrap: wrap; gap: 8px 12px; }
+.recipeHistory{ display: flex; gap: 5px; }
+.recipeHistory .btn{ min-height: 40px; }
+.recipeHistory .btn:disabled{ opacity: .5; }
+#emiToCatalog{ display: none; }
+#emiCatalogTitle{ scroll-margin-top: 12px; }
+#emiTrail{ overflow-wrap: anywhere; font-size: .75rem; }
+#emiContent .craftDetailHead{ flex-wrap: wrap; gap: 10px 14px; padding-bottom: 11px; margin: 15px 0 0; }
+#emiContent .craftDetailHead h2{ font-size: clamp(1.35rem, 1.8vw, 1.9rem); line-height: 1.17; }
+#emiContent .craftDetailHead .emiIconBox{ width: 68px; height: 68px; border-radius: 6px; }
+.recipeItemTitle{ flex: 1 1 155px; min-width: 0; }
+.recipeItemTitle p{ margin: 4px 0 0; font-size: .8125rem; }
+#emiContent .recipeTabs{ margin: 2px 0 12px; }
+.recipeTabs button{ display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 44px; }
+.recipeTabCount,.recipeRoleCount{
+  padding: 1px 6px; border-radius: 4px; background: #343939; color: var(--muted); font-size: .75rem;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.recipeTabs [aria-pressed=true] .recipeTabCount{ color: var(--catalog-accent); background: #3e372a; }
+.recipeResultsBar{ display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; }
+.recipeResultsBar label{ flex: 1 1 180px; max-width: 340px; }
+.recipePagination{ justify-content: center; gap: 9px; min-height: 40px; margin-top: 0; font-size: .8125rem; color: var(--muted); }
+.recipePagination .btn{ min-width: 40px; min-height: 40px; }
+.recipePagination span{ font-variant-numeric: tabular-nums; }
+.recipeTagResults{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,255px), 1fr)); gap: 6px; margin-bottom: 12px; }
+.emiRecipe{ border-radius: 7px; margin: 12px 0 0; overflow: hidden; background: #232728; }
+.recipeCardHead{ display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 11px 14px; background: var(--card); border-bottom: 1px solid var(--catalog-edge); }
+.emiRecipe .recipeCardHead .recipeTitle{ padding: 0; margin: 0; background: none; border: 0; font-size: 1.0625rem; }
+.recipeCardHead .machineCategoryIcon{ width: 38px; height: 38px; margin: 0; flex: none; border-radius: 4px; }
+.recipeCardHead .machineCategoryIcon .emiAtlas{ transform: none; }
+.recipeLayout{ display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; padding: 12px; }
+.recipeInputs{ display: grid; gap: 10px; min-width: 0; }
+.recipeInfoGroup{ min-width: 0; overflow: hidden; border: 1px solid var(--catalog-edge); border-radius: 5px; background: var(--catalog-well); }
+.recipeInfoGroup + .recipeInfoGroup{ margin-top: 0; }
+.recipeInfoGroup[data-role=output]{ border-color: #465a4c; background: #202923; }
+.recipeInfoTitle{
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  min-height: 37px; margin: 0; padding: 7px 9px;
+  border-bottom: 1px solid var(--catalog-edge); background: var(--catalog-raised);
+  font-size: .875rem; text-transform: none; letter-spacing: 0; color: var(--catalog-accent);
+}
+[data-role=output] .recipeInfoTitle{ color: var(--catalog-result); background: #28362d; border-color: #465a4c; }
+[data-role=output] .recipeRoleCount{ background: #35473a; color: var(--catalog-result); }
+[data-role=catalyst] .recipeInfoTitle{ color: var(--text); }
+.recipeInfoRow{
+  display: flex; align-items: center; width: 100%; min-height: 49px; margin: 0; padding: 5px 8px; gap: 7px; border: 0;
+  border-bottom: 1px solid #363c3b; border-radius: 0; background: transparent;
+  font: inherit; color: var(--text); text-align: left; transition: background-color .15s ease;
+}
+.recipeTagResults .recipeInfoRow{ background: var(--catalog-well); border: 1px solid var(--catalog-edge); border-radius: 4px; }
+.recipeRoleRows > .recipeInfoRow:last-child{ border-bottom: 0; }
+.recipeMore{ margin: 8px; }
+button.recipeInfoRow{ cursor: pointer; }
+button.recipeInfoRow:hover,.recipeAlternatives summary:hover{ background: #363c3b; }
+button.recipeInfoRow:focus-visible,.recipeAlternatives summary:focus-visible{ outline-offset: -2px !important; }
+.recipeInfoRow.recipeInfoUnavailable{ cursor: default; }
+.recipeInfoRow.recipeInfoUnavailable:hover{ background: transparent; }
+.recipeInfoRow .emiIconBox,.recipeAlternatives .emiIconBox{ width: 36px; height: 36px; border-radius: 4px; }
+.recipeInfoName,.recipeAlternativeName{ flex: 1; min-width: 0; font-size: .875rem; line-height: 1.25; overflow-wrap: anywhere; }
+.recipeInfoName small,.recipeAlternativeName small{ display: block; color: var(--muted); font-size: .75rem; margin-top: 3px; }
+.recipeInfoQty{
+  flex: none; padding: 3px 5px; border: 1px solid #564b3c; background: #332c24; border-radius: 4px;
+  font: 650 .8125rem/1.3 ui-monospace, Consolas, monospace; color: var(--catalog-accent);
+}
+[data-role=output] .recipeInfoQty{ border-color: #4a6051; background: #2a392f; color: #c9e4c9; }
+.recipeInfoLink{ flex: none; color: var(--catalog-accent); font-size: 1.125rem; }
+[data-role=output] .recipeInfoLink{ color: var(--catalog-result); }
+.recipeMissing{ margin: 0; padding: 9px 10px; color: var(--muted); font-size: .875rem; line-height: 1.4; }
+.recipePlaceholder{ color: #c2c3b8; font: 650 1.0625rem/1 ui-monospace, Consolas, monospace; }
+.recipeGrid{
+  --slot: 47px;
+  display: grid; grid-template-columns: repeat(3, var(--slot)); width: max-content; margin: 9px; padding: 4px; gap: 3px; border-radius: 4px;
+  border: 1px solid #535954; background: #252928; box-shadow: none;
+}
+.recipeSlot{
+  display: grid; place-items: center; position: relative; width: var(--slot); height: var(--slot); padding: 0;
+  border: 1px solid #6a716a; border-radius: 3px; background: #414744;
+  color: var(--text); touch-action: manipulation; cursor: default;
+}
+.recipeSlotEmpty{ background: #292d2c; border-color: #484f4b; }
+button.recipeSlot{ cursor: pointer; }
+button.recipeSlot:hover{ outline: 2px solid var(--catalog-accent); }
+.recipeSlot .emiIconBox{ width: 35px; height: 35px; border: 0; background: none; }
+.recipeSlot .emiAtlas{ transform: none; }
+.recipeSlot .emiAmount{ position: absolute; bottom: 1px; right: 1px; padding: 0 2px; border-radius: 2px;
+  background: #1b1a17; color: #f2d8af; font: 650 .625rem/1.3 ui-monospace, Consolas, monospace; }
+.recipeAlternatives{ margin: 0; padding: 0; border: 0; border-bottom: 1px solid #3b423e; }
+.recipeAlternatives:last-child{ border-bottom: 0; }
+.recipeAlternatives summary{
+  display: flex; align-items: center; gap: 8px; cursor: pointer; min-height: 49px; padding: 5px 8px; color: var(--text);
+}
+.recipeAlternatives summary::marker,.recipeAlternatives summary::-webkit-details-marker{ display: none; content: ""; }
+.recipeAlternatives summary::after{ content: "+"; margin-left: auto; color: var(--catalog-accent); }
+.recipeAlternatives[open] summary::after{ content: "−"; }
+.recipeAlternativeRows{ margin: 0 7px 5px; border-left: 2px solid #6d5b40; background: #262c2b; }
+.recipeActions{ display: flex; flex-wrap: wrap; gap: 7px; padding: 0 12px 11px; }
+.recipeActions .btn{ min-height: 42px; margin: 0; }
+.emiRecipe > .recipeId,.emiRecipe > .recipeOriginal{ margin: 0 12px 10px; }
+.recipeOriginal img{ display: block; width: auto; max-width: 100%; margin-top: 6px; image-rendering: pixelated; }
+.recipeLoadStatus{ font-size: .875rem; }
+.recipeLoaded{ animation: recipe-appear .16s ease-out; }
+@keyframes recipe-appear { from { opacity: .6; } to { opacity: 1; } }
+@container (min-width: 570px) {
+.recipeLayout{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.recipeLayout > .recipeMissing{ grid-column: 1 / -1; }
+}
+@media (max-width: 800px) {
+#emiToCatalog{ display: inline-block; }
+#emiList{ max-height: 300px; }
+#emiWorkspace .search,.emiToolbar .select,.recipeResultsBar .select{ font-size: 1rem; }
+}
+@media (max-width: 430px) {
+#emiWorkspace .catalogPane,#emiDetail{ padding: 10px; }
+.emiToolbar{ gap: 6px; }
+.catalogTabs button,.recipeTabs button{ font-size: .8125rem; }
+#emiContent .craftDetailHead{ gap: 6px 8px; }
+.recipeInfoQty{ font-size: .75rem; }
+.recipeLayout{ padding: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+#emiWorkspace *,#emiWorkspace *::before,#emiWorkspace *::after{ transition: none; animation: none; }
+}
