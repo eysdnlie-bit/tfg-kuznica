@@ -5,6 +5,7 @@ const ROOT=new URL('./',self.location.href);
 const INDEX=new URL('index.html',ROOT).href;
 const DATA_ROOT=new URL('emi-data/0.13.18/',ROOT).href;
 const SHELL_ASSETS=[
+  'assets/forge/recipes.js','assets/forge/model.js',
   'assets/localization/data.js','assets/localization/ru.js',
   ...['icons.js','icons.webp','metals.json','metals.mjs','style.css'].map(file=>'assets/craft-plan/'+file),
   ...['data.json','icons.webp','model.mjs','style.css','ui.mjs'].map(file=>'assets/cooking/'+file),
