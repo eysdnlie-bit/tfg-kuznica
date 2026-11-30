@@ -6,7 +6,7 @@ import {normalizeQuery,rankEntries,moveSelection} from '../assets/ui/search.mjs'
 
 test('section routes round-trip and leave existing item and multiblock links to the legacy router',()=>{
   for(const [section] of sections)assert.equal(sectionFromHash(sectionHash(section)),section);
-  for(const hash of ['#item=gtceu%3Acopper_plate','#multi=electric_blast_furnace','#section=progression','#section=__proto__',''])assert.equal(sectionFromHash(hash),null);
+  for(const hash of ['#item=gtceu%3Acopper_plate','#multi=electric_blast_furnace','#section=development','#section=__proto__',''])assert.equal(sectionFromHash(hash),null);
   assert.equal(sectionHash('unknown'),'');
 });
 

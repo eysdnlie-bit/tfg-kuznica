@@ -6,6 +6,7 @@ export const sections = [
   ['farm','Сельское хозяйство','navFarm','Культуры, почва и условия роста','farm'],
   ['cooking','Кулинария','navCooking','Блюда, ингредиенты и питание','food'],
   ['geo','Геология','navGeo','Руды, породы и высоты генерации','geo'],
+  ['progression','Прогрессия','navProgression','Книга квестов и маршрут к цели','quests'],
   ['multi','Мультиблоки','navMulti','Слои, блоки и ведомости','multi']
 ];
 const ids=new Set(sections.map(([id])=>id));

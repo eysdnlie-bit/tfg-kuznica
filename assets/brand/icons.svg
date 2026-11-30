@@ -20,4 +20,5 @@
  <symbol id="vegetables" viewBox="0 0 24 24"><path d="M16 8c2 2 1 5-2 7L4 20l5-10c2-3 5-4 7-2zm0 0 4-4m-3 6 5-1m-8-2 1-5"/></symbol>
  <symbol id="protein" viewBox="0 0 24 24"><path d="M12 12c-2-2-1-5 1-7 2-3 6-3 8-1 2 2 2 6-1 8-2 2-5 3-7 1l-5 5v2H5v-2H3v-3h3z"/></symbol>
  <symbol id="dairy" viewBox="0 0 24 24"><path d="M7 3h10v5l3 4v8H4v-8l3-4zM7 8h10M4 12h16"/></symbol>
+ <symbol id="quests" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 10l2 2 4-4M9 15h6"/></symbol>
 </svg>

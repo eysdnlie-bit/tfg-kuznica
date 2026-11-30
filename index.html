@@ -33,6 +33,7 @@
     <button id="navFarm" data-ui-icon="farm" title="Сельское хозяйство" aria-label="Сельское хозяйство"><span>Сельское хозяйство</span></button>
     <button id="navCooking" data-ui-icon="food" title="Кулинария" aria-label="Кулинария"><span>Кулинария</span></button>
     <button id="navGeo" data-ui-icon="geo" title="Геология" aria-label="Геология"><span>Геология</span></button>
+    <button id="navProgression" data-ui-icon="quests" title="Прогрессия" aria-label="Прогрессия"><span>Прогрессия</span></button>
     <button id="navMulti" data-ui-icon="multi" title="Мультиблоки" aria-label="Мультиблоки"><span>Мультиблоки</span></button>
   </nav>
   <div class="terminal-sidebar-footer">
@@ -256,6 +257,7 @@
   <label>Тип<select id="emiType" class="select" disabled><option value="">Все типы</option><option value="item">Предметы и блоки</option><option value="fluid">Жидкости</option></select></label>
 </div><div class="tabs catalogTabs" aria-label="Коллекция"><button id="emiAll" aria-pressed="true">Все</button><button id="emiFav" aria-pressed="false">☆ Избранное</button><button id="emiRecent" aria-pressed="false">Недавние</button></div><div class="catalogTools"><div class="catalogView" aria-label="Вид каталога"><button id="emiViewList" class="btn btnGhost" aria-pressed="true" title="Список">Список</button><button id="emiViewGrid" class="btn btnGhost" aria-pressed="false" title="Сетка">Сетка</button><button id="emiViewDetail" class="btn btnGhost" aria-pressed="false" title="Подробная карточка">Карточка</button></div><details class="catalogPrefs"><summary>Вид</summary><div class="catalogPrefsBody"><label for="emiIconSize">Размер иконок</label><select id="emiIconSize" class="select"><option value="small">Маленькие</option><option value="normal">Обычные</option><option value="large">Крупные</option></select><label for="emiCatalogWidth">Ширина каталога</label><select id="emiCatalogWidth" class="select"><option value="compact">Узкий</option><option value="normal">Обычный</option><option value="wide">Широкий</option></select><label for="emiSort">Сортировка</label><select id="emiSort" class="select"><option value="auto">По запросу</option><option value="az">По названию</option><option value="za">По названию в обратном порядке</option></select><button id="emiClearRecent" class="btn btnGhost" type="button">Очистить историю</button></div></details></div><div class="catalogStatus"><div id="emiStatus" class="emiStatus" role="status">База ещё не загружена.</div><button id="emiRetry" class="btn btnGhost" hidden>Повторить загрузку</button><button id="emiReset" class="btn btnGhost" disabled>Сбросить</button></div><div id="emiList" class="craftList"></div><div class="emiPage"><button id="emiPrev" class="btn btnGhost" aria-label="Предыдущая страница каталога" disabled>‹</button><span id="emiPageText" class="small" role="status"></span><button id="emiNext" class="btn btnGhost" aria-label="Следующая страница каталога" disabled>›</button></div><details class="collapsible offlineSettings" id="offlineSettings"><summary>Офлайн-режим <span id="offlineIndicator" class="offlineIndicator">Не скачан</span></summary><p class="small">Рецепты, русский и английский каталог, геология и оригинальные иконки. Около 188 МБ на диске. После загрузки сайт можно открывать без интернета.</p><div id="offlineStatus" class="small" role="status">Проверка хранилища…</div><progress id="offlineProgress" max="1" value="0" aria-label="Загрузка базы"></progress><div class="offlineActions"><button id="offlineDownload" class="btn btnPrimary" disabled>Скачать базу</button><button id="offlineStop" class="btn btnGhost" hidden>Остановить</button><button id="offlineDelete" class="btn btnGhost" disabled>Удалить скачанное</button></div></details><details class="collapsible"><summary>Источник и локальная копия</summary><button id="emiRefresh" class="btn btnGhost">Обновить базу</button><p class="small">Скачай официальный архив 0.13.18, распакуй его полностью и выбери папку bundles/tfg-0.13.18 (в ней должны быть items-lang и recipes). Файлы читаются в браузере, не загружаются на наш сервер.</p><a href="https://github.com/TerraFirmaGreg-Team/RecipeBook-Modern/releases/tag/site-tfg-0.13.18-03b0535" target="_blank" rel="noopener">Архив 0.13.18 (1,21 ГБ)</a><input id="emiFolder" type="file" webkitdirectory multiple class="control" style="margin-top:10px"></details></section><section id="emiDetail" class="panel"><div class="craftBreadcrumb"><div class="recipeHistory"><button id="emiBack" class="btn btnGhost" disabled>Назад</button><button id="emiForward" class="btn btnGhost" disabled>Вперёд</button><button id="emiToCatalog" class="btn btnGhost">К каталогу</button></div><span id="emiTrail" class="small">Выбери предмет</span></div><div id="emiContent" class="emiDetails"><div class="recipeEmpty"><div class="emptySlots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h2>Рецепт не выбран</h2><p>Выбери предмет в каталоге, чтобы открыть его рецепты.</p></div></div></section></div></main>
 <main id="farmWorkspace" tabindex="-1" hidden><div class="intro sectionTitle"><h2>Сельское хозяйство</h2><a href="https://terrafirmagreg-team.github.io/Field-Guide-Modern/ru_ru/index.html" target="_blank" rel="noopener">Справочник TFG ↗</a></div><div class="farmLayout"><aside class="panel farmSidebar"><h2 class="panelHeading">Справочник фермы</h2><nav id="farmNav" aria-label="Темы сельского хозяйства"></nav><div class="farmSideNote">TFG Modern 0.13.18<br>Практические советы и ориентиры TFC 1.20.1</div></aside><section class="panel farmArticle" id="farmArticle" aria-live="polite"></section></div></main>
+<main id="progressionWorkspace" tabindex="-1" hidden aria-label="Прогрессия"></main>
 <main id="cookingWorkspace" tabindex="-1" hidden aria-label="Кулинария"></main>
 <main id="geoWorkspace" tabindex="-1" hidden><div class="intro sectionTitle"><h2>Геология</h2><a href="https://github.com/TerraFirmaGreg-Team/Modpack-Modern/tree/0.13.18/kubejs/data/tfg/worldgen/configured_feature" target="_blank" rel="noopener">Конфигурации генерации 0.13.18 ↗</a></div><div class="farmLayout"><aside class="panel farmSidebar"><h2 class="panelHeading">Справочник геолога</h2><nav id="geoNav" aria-label="Разделы геологии"></nav><div class="farmSideNote">TFG Modern 0.13.18<br>Высоты генерации — координаты Y, а не глубина от поверхности.</div></aside><section class="panel farmArticle" id="geoArticle"></section></div></main><main id="multiWorkspace" tabindex="-1" hidden><div class="intro sectionTitle"><h2>Мультиблочные механизмы</h2><span class="small">Атлас конструкций · TFG 0.13.18</span></div><div class="farmLayout"><aside class="panel farmSidebar"><h2 class="panelHeading">Конструкции</h2><label class="small" for="multiSearch">Поиск по названию</label><input class="control" id="multiSearch" placeholder="Печь, реактор…"><label class="small" for="multiCategory">Категория</label><select class="select" id="multiCategory"><option value="">Все категории</option></select><nav id="multiNav" aria-label="Механизмы"></nav></aside><section class="panel farmArticle" id="multiArticle"></section></div></main><details class="panel tools" id="settings" hidden><summary style="font-weight:750;cursor:pointer">Планы и каталог рецептов</summary><div class="toolsgrid">
 <div><details class="collapsible" id="savedPlans"><summary>Сохранённые планы</summary><div id="savedList" class="savedList" style="margin-top:12px"></div><button class="btn btnGhost" id="clearSaved" style="margin-top:10px">Очистить список</button></details></div>
@@ -1412,6 +1414,8 @@ function shareButton(label,params){
 }
 function openSharedLink(){
   const params=new URLSearchParams(location.hash.slice(1));
+  const quest=params.get('quest');
+  if(/^[A-F0-9]{16}$/i.test(quest||'')){showProgression(quest.toUpperCase());return true}
   const itemId=params.get('item');
   if(catalogLinkId(itemId)){
     const recipe=params.get('recipe');
@@ -1793,7 +1797,7 @@ async function planGroupOptions(key){
   const prefix=key.startsWith('#fluid:')?'fluid|':'item|';
   return (await planTagItems(key)).map(id=>[prefix+id,1]);
 }
-async function buildProductionPlan({key,quantity,rootMeta,choices={},stock={},tagChoices={},knownMetal=()=>false,
+async function buildProductionPlan({key,quantity,rootMeta,targets,choices={},stock={},tagChoices={},knownMetal=()=>false,
     loadItem,loadRecipe,depthLimit=7,nodeLimit=120,active=()=>true}){
   const leaves=new Map(),used=new Map(),surplus=new Map(),inventory=new Map(),equipment=new Set();
   const warnings=new Set(),representatives=new Map();
@@ -1887,8 +1891,11 @@ async function buildProductionPlan({key,quantity,rootMeta,choices={},stock={},ta
     if(extra>0)add(surplus,k,extra);
     return node;
   }
-  const tree=await walk(key,quantity,0,new Set(),rootMeta);
-  return {tree,leaves,used,surplus,equipment,warnings,count,representatives};
+  const trees=[];
+  for(const target of targets||[{key,quantity}]){
+    trees.push(await walk(target.key,target.quantity,0,new Set(),targets?null:rootMeta));
+  }
+  return {tree:trees[0],trees,leaves,used,surplus,equipment,warnings,count,representatives};
 }
 let craftMetalSupport;
 function loadCraftMetalSupport(){
@@ -1903,12 +1910,12 @@ function loadCraftMetalSupport(){
   }
   return craftMetalSupport;
 }
-function installItemMetalPlanner(box,id,data){
+function installItemMetalPlanner(box,id,data,quantity){
   const key=(emiFluids.has(id)?'fluid|':'item|')+id;
   const options=planOptions(data);
-  openProductionPlanner(box,null,key,{options,inline:true});
+  openProductionPlanner(box,null,key,{options,inline:true,quantity});
 }
-function openProductionPlanner(card,meta,outKey,{options=[],inline=false}={}){
+function openProductionPlanner(card,meta,outKey,{options=[],inline=false,quantity=1}={}){
   const old=[...card.children].find(el=>el.classList.contains('planPanel'));
   if(old){old.remove();return}
   const panel=farmNode('section','planPanel'+(inline?' planItemPanel':''));
@@ -1916,7 +1923,7 @@ function openProductionPlanner(card,meta,outKey,{options=[],inline=false}={}){
   const controls=farmNode('div','planControls');
   const label=farmNode('label','small','Количество результата');
   const input=farmNode('input','control');
-  input.type='number';input.min='1';input.max='100000';input.step='1';input.value='1';
+  input.type='number';input.min='1';input.max='100000';input.step='1';input.value=Math.max(1,Math.min(100000,Number(quantity)||1));
   label.append(input);
   controls.append(label);
   const route=farmNode('select','select');
@@ -2312,7 +2319,9 @@ function renderEmiTabs(box,data){
   }
   box.append(tabs);
 }
+let emiQuestQuantity;
 async function emiOpen(id,push=true,view=null,reveal=false,focusControl=''){
+  emiQuestQuantity=view?.quantity??(id===emiSelected?emiQuestQuantity:undefined);
   if(!catalogLinkId(id))return;
   const isGroup=id.startsWith('#');
   if(!isGroup)id=emiCatalogId(id)||id;
@@ -2349,7 +2358,7 @@ async function emiOpen(id,push=true,view=null,reveal=false,focusControl=''){
     await emiRecipeLabelsReady;
     if(run!==emiGeneration)return;
     loading.remove();
-    installItemMetalPlanner(box,id,data);
+    installItemMetalPlanner(box,id,data,emiQuestQuantity);
     renderEmiTabs(box,data);
     const focus=()=>{if(focusControl)$(focusControl)?.focus({preventScroll:true})};
     const groups=data[emiMode]||{},allIds=recipeIds(groups);
@@ -3128,7 +3137,7 @@ for(const symbol of symbols){
 setSymbol(multiSymbol);
 box.append(farmNode('h3','','Ведомость позиций и ограничения'));let list=farmNode('div','multiList');let lines=[];for(let [s,n] of Object.entries(counts)){let info=multiInfo(m,s);if(['any','air'].includes(info.kind))continue;let row=farmNode('div','multiCount');const material=multiTextureMaterial(m,s),recipeId=material?.id||info.id;if(material)row.append(multiTextureThumb(material));else if(info.id&&emiLabels.has(info.id))row.append(emiIcon(info.id,28));let text=farmNode('div');text.append(farmNode('div','',info.label),farmNode('div','multiSub',info.kind==='flex'?'Заменяемые позиции':info.kind==='coil'?'Выбрать совместимые катушки':info.kind==='ability'?'Специальная деталь':'Фиксированная позиция'));row.append(text,farmNode('strong','',String(n)));if(recipeId&&emiLabels.has(recipeId)){let b=farmNode('button','btn btnGhost',material?.example?'Рецепт примера ›':'Крафт ›');b.onclick=()=>farmRecipe(recipeId);row.append(b)}list.append(row);lines.push(info.label+' — '+n+' позиций'+(info.kind==='flex'?' (включая возможные замены)':''));let limits=[...info.rule.matchAll(/(?:PartAbility\.([A-Z0-9_]+)[\s\S]*?)?\.(setMinGlobalLimited|setMaxGlobalLimited|setExactLimit|setPreviewCount)\((\d+)\)/g)];if(limits.length){let sub=farmNode('p','small','Ограничения и предварительные значения см. в исходном правиле символа '+s+' (PreviewCount — не обязательное количество).');list.append(sub)}}box.append(list,farmNode('p','small','Количество позиций — не готовая минимальная комплектация: люки и шины могут заменять корпуса. Сверяй минимумы, максимумы и обязательные способности в исходнике и EMI.'));let copy=farmNode('button','btn btnGhost','Копировать ведомость');copy.onclick=async()=>{try{await navigator.clipboard.writeText(m.name+'\n'+lines.join('\n')+'\nПозиции, не минимальная комплектация.');copy.textContent='Скопировано'}catch{copy.textContent='Не удалось скопировать'}};box.append(copy);farmSource(box,m.source,m.origin==='tfg'?'KubeJS · тег 0.13.18':'GregTech · v7.5.3')}
 const sectionWorkspaces={home:'homeWorkspace',emi:'emiWorkspace',forge:'forgeWorkspace',alloys:'alloyWorkspace',
-  farm:'farmWorkspace',cooking:'cookingWorkspace',geo:'geoWorkspace',multi:'multiWorkspace'};
+  farm:'farmWorkspace',cooking:'cookingWorkspace',geo:'geoWorkspace',multi:'multiWorkspace',progression:'progressionWorkspace'};
 let terminal,terminalIcon,activeTerminalSection;
 function activateTerminalSection(id){
   if(activeTerminalSection==='multi'&&id!=='multi'){
@@ -3222,6 +3231,109 @@ $('emiToCatalog').onclick=()=>{
   heading.focus({preventScroll:true});
 };
 $('emiFolder').onchange=e=>{let files=[...e.target.files],anchor=files.find(f=>f.webkitRelativePath.endsWith('/items-lang/ru_ru.json'))||files.find(f=>f.webkitRelativePath.endsWith('/items-lang/en_us.json'));if(!anchor){emiStatus('Выбери распакованную папку, содержащую items-lang и recipes.',true);return}let prefix=anchor.webkitRelativePath.slice(0,anchor.webkitRelativePath.lastIndexOf('items-lang/'));for(let u of emiObjectUrls.values())URL.revokeObjectURL(u);emiObjectUrls.clear();emiCache.clear();emiLocal=new Map(files.filter(f=>f.webkitRelativePath.startsWith(prefix)).map(f=>[f.webkitRelativePath.slice(prefix.length),f]));emiSourceGeneration++;emiGeneration++;emiLoaded=false;emiLoading=false;emiIcons=null;emiSelected='';emiHistory=[];emiForwardHistory=[];emiRenderHistory();$('emiType').value='';$('emiTrail').textContent='Выбери предмет';$('emiContent').replaceChildren();emiLoad()};
+let progressionSetup;
+function progressionIcon(id){
+  const base=emiBaseId(id);
+  if(!id)return farmNode('span','quest-missing-icon','·');
+  if(craftExtraIcons.items?.[base])return emiIcon(id,26);
+  if(forgeAtlas?.items?.[id]||forgeAtlas?.items?.[base])return terminalSprite(id);
+  if(emiIconEntry(id))return emiIcon(id,26);
+  const placeholder=farmNode('span','quest-missing-icon','·');
+  placeholder.title='Нет игрового спрайта · '+id;
+  placeholder.setAttribute('aria-hidden','true');
+  return placeholder;
+}
+function progressionName(id,tag=false){
+  return tag?gameLocalization.lookup('tag.item.'+id.replace(/[:/]/g,'.'),{fallback:tagText(id,'item')}):gameLocalization.resource(id,{labels:[emiLabels.get(id),forgeLabels.get(id),
+    catalogAltLabels.get(id),forgeEnglishLabels.get(id)],fallback:id})||id;
+}
+function progressionCraft(id,count,kind='item'){
+  if(kind==='tag')id=emiTagId(id);
+  if(!catalogLinkId(id))return;
+  terminalOpen('emi',()=>farmRecipe(id,kind==='item'?{mode:'outputs',quantity:count}:null));
+}
+async function questMaterials(items,active){
+  if(emiLoading||!emiLoaded)await emiLoad();
+  if(!emiLoaded)throw Error('Для расчёта нужна база крафтов 0.13.18.');
+  const support=await loadCraftMetalSupport();
+  const result=await buildProductionPlan({
+    targets:items.map(({id,count})=>({key:'item|'+id,quantity:count})),
+    knownMetal:key=>Boolean(support.model.metalComponent(key,support.data)),
+    loadItem:id=>emiJson(emiItemPath(emiCatalogId(id)||id)),loadRecipe:loadCatalogRecipe,
+    nodeLimit:360,active
+  });
+  const metal=await support.model.sumMetals(result.leaves,support.data,planTagItems);
+  const intermediate=new Map();
+  function visit(node){
+    if(node.recipe)intermediate.set(node.key,(intermediate.get(node.key)||0)+node.produced);
+    node.children.forEach(visit);
+  }
+  for(const tree of result.trees)tree.children.forEach(visit);
+  const rows=entries=>[...entries].map(([key,count])=>({label:planLabel(key),count,unit:planUnit(key),link:key.startsWith('item|')?planId(key):null}));
+  return {leaves:rows(result.leaves),intermediate:rows(intermediate),equipment:[...result.equipment].map(planLabel),
+    metals:[...metal.totals].map(([id,count])=>({id,count})),uncertain:metal.uncertain.size,
+    warnings:[...result.warnings]};
+}
+function progressionTool(tool,query={}){
+  if(tool==='forge'){
+    terminal.navigate('forge');
+    if(query.id)loadForgeAtlas().then(()=>{
+      const recipe=DB.find(row=>forgeOutputId(row)===query.id);
+      if(recipe)chooseRecipe(recipe[0]);
+    });
+  }else if(tool==='alloys'){
+    terminal.navigate('alloys');
+    alloySetup?.then(api=>{
+      if(query.id)api?.select(query.id);
+      if(query.count>0){
+        $('alloyUnit').value='ingots';
+        $('alloyTarget').value=query.count;
+        $('alloyTarget').dispatchEvent(new Event('input'));
+      }
+    });
+  }else if(tool==='cooking'){
+    terminal.navigate('cooking');
+    if(query.id)cookingSetup?.then(api=>api?.select(query.id));
+  }else if(tool==='geo'){
+    terminalOpen('geo',()=>setGeoVeins(query));
+  }else if(tool==='multi'){
+    const machine=MULTI_RECORDS.find(row=>row.id===query.id);
+    if(machine)selectMultiblock(machine);
+    terminal.navigate('multi');
+  }
+}
+function showProgression(selection){
+  activateTerminalSection('progression');
+  const workspace=$('progressionWorkspace');
+  if(!progressionSetup){
+    workspace.replaceChildren(farmNode('p','skeleton skeleton-block','Загружаю книгу квестов…'));
+    if(!document.getElementById('progressionStyles')){
+      const style=document.createElement('link');
+      style.id='progressionStyles';style.rel='stylesheet';style.href='assets/progression/style.css';
+      document.head.append(style);
+    }
+    progressionSetup=Promise.all([import('./assets/progression/ui.mjs'),loadForgeAtlas()]).then(([module])=>
+      module.setupProgression(workspace,{name:progressionName,icon:progressionIcon,craft:progressionCraft,
+        materials:questMaterials,tool:progressionTool,aliases:id=>[progressionName(id),forgeLabels.get(id),
+          forgeEnglishLabels.get(id),gameLocalization.english(id)].filter(Boolean).join(' '),
+        share:id=>shareButton('Ссылка на квест',{quest:id}),
+        assets:()=>['forge-icons.json','items-lang/ru_ru.json','items-lang/en_us.json','icons/index.json',
+          ...(forgeAtlas?.pages||[]).map(page=>'icons/'+(page.file||page.src))],
+        tag:async id=>{
+          if(emiLoading||!emiLoaded)await emiLoad();
+          return planTagItems(emiTagId(id));
+        }
+      })).catch(error=>{
+        const retry=farmNode('button','btn btnGhost','Повторить загрузку');
+        retry.onclick=()=>showProgression(selection);
+        workspace.replaceChildren(farmNode('p','small','Книга квестов недоступна. '+error.message),retry);
+        progressionSetup=null;
+      });
+  }
+  if(selection)progressionSetup.then(ui=>ui?.openQuest(selection));
+  return progressionSetup;
+}
+
 function terminalOpen(section,action){
   terminal.navigate(section);
   action?.();
@@ -3269,6 +3381,14 @@ async function terminalRecipes(query){
 
 let terminalItemSource,terminalItemIndex;
 const terminalSources=[
+  {title:'Квесты TFG',entries:async query=>{
+    const helper=await import('./assets/progression/data.mjs');
+    const graph=await helper.loadGraph();
+    const matches=await helper.searchQuests(graph,query,id=>[progressionName(id),forgeEnglishLabels.get(id),gameLocalization.english(id)].join(' '));
+    return matches.slice(0,30).map(quest=>({id:quest.id,label:helper.plainTitle(quest.title),
+      aliases:[helper.plainTitle(quest.en)],context:[query],symbol:'quests',icon:()=>progressionIcon(quest.displayIcon||quest.icon),
+      open:()=>terminalOpen('progression',()=>showProgression(quest.id))}));
+  }},
   {title:'Крафты по ID рецепта',entries:terminalRecipes},
   {title:'Рецепты ковки',entries:async()=>{
     if(!forgeAtlas)await loadForgeAtlas();
@@ -3360,7 +3480,7 @@ function terminalActivity(){
 import('./assets/ui/terminal.mjs').then(({mountTerminal,uiIcon})=>{
   terminalIcon=uiIcon;
   const routes={home:()=>activateTerminalSection('home'),emi:showEmi,forge:forgeTab,alloys:showAlloys,
-    farm:showFarm,cooking:showCooking,geo:showGeo,multi:showMulti};
+    farm:showFarm,cooking:showCooking,geo:showGeo,multi:showMulti,progression:showProgression};
   terminal=mountTerminal({routes,sources:terminalSources,activity:terminalActivity,openShared:openSharedLink,
     initialSection:initialSection==='farm'&&farmTopic==='meals'?'cooking':initialSection});
   if(farmTopic==='meals'){
