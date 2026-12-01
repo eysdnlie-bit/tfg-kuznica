@@ -442,12 +442,12 @@ async function readForgeAtlas(){
     const [atlas,map]=await Promise.all([emiMirrorFetch(EMI_PAGES,'icons/index.json'),loadForgeIndex()]);
     if(!atlas?.items||!map?.recipes)throw Error('Missing forge map');
     forgeAtlas=atlas;forgeAtlasMap=map.recipes;forgeItemIcons=map.itemIcons||{};forgeTypeIcons=map.typeIcons||{};forgeIndexSchema=map.schema;
-    renderAll();
+    if(!$('forgeWorkspace').hidden)renderAll();
     const [russian,english]=await Promise.allSettled(['ru_ru','en_us'].map(locale=>emiMirrorFetch(EMI_PAGES,'items-lang/'+locale+'.json')));
     if(russian.status==='fulfilled')forgeLabels=new Map(russian.value.items.map(({id,label})=>[id,cleanMcLabel(label)]));
     if(english.status==='fulfilled')forgeEnglishLabels=new Map(english.value.items.map(({id,label})=>[id,cleanMcLabel(label)]));
     initializeForgeCatalog();
-    renderAll();
+    if(!$('forgeWorkspace').hidden)renderAll();
     if(!$('homeWorkspace').hidden)terminal?.renderActivity();
   }catch(e){
     console.warn('Forge icons not available yet',e);
@@ -1120,7 +1120,7 @@ function emiUrl(path){if(!emiLocal){if(emiMirror&&path.startsWith('recipes/')&&p
 async function emiFetch(root,path,timeout=18000){let ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);try{let resp=await fetch(root+emiEncoded(path),{signal:ctrl.signal});if(resp.status===404)throw emiMissingRecord(path);if(!resp.ok)throw Error('HTTP '+resp.status);return await resp.json()}finally{clearTimeout(timer)}}
 const EMI_CACHE_NAME='tfg-companion-emi-0.13.18-r1';
 let emiDiskCachePromise=null,emiMirrorPending=new Map();
-const OFFLINE_CACHE='tfg-companion-offline-0.13.18-v1',OFFLINE_SHELL='tfg-companion-shell-v1';
+const OFFLINE_CACHE='tfg-companion-offline-0.13.18-v1',OFFLINE_SHELL='tfg-companion-shell-v2';
 const OFFLINE_FILES=['geology.json','multiblock-textures.json','mirror.json','bundle.json','forge-icons.json','items/index.json','tags/index.json','items-lang/ru_ru.json','items-lang/en_us.json','lang/ru_ru.json','lang/en_us.json','icons/index.json','categories/index.json','categories/icons/index.json','categories/icons/atlas-000.png',...Array.from({length:7},(_,i)=>'icons/atlas-'+String(i).padStart(3,'0')+'.webp'),...Array.from({length:1024},(_,i)=>'shards/'+i.toString(16).padStart(3,'0')+'.json')];
 const OFFLINE_BYTES=186000000;
 let offlineRun=null,offlineReady=false,offlineWorker=null,offlineCachePromise=null;
@@ -3140,6 +3140,7 @@ const sectionWorkspaces={home:'homeWorkspace',emi:'emiWorkspace',forge:'forgeWor
   farm:'farmWorkspace',cooking:'cookingWorkspace',geo:'geoWorkspace',multi:'multiWorkspace',progression:'progressionWorkspace'};
 let terminal,terminalIcon,activeTerminalSection;
 function activateTerminalSection(id){
+  if(activeTerminalSection==='progression'&&id!=='progression')progressionView?.leave();
   if(activeTerminalSection==='multi'&&id!=='multi'){
     multiViewer?.dispose();
     multiViewer=null;
@@ -3184,6 +3185,7 @@ function forgeTab(show=true){
   if(!show){showEmi();return}
   activateTerminalSection('forge');
   if(forgeIndexSchema!==FORGE_INDEX_SCHEMA)loadForgeAtlas();
+  else renderAll();
 }
 let alloySetup,cookingSetup;
 function showAlloys(){
@@ -3231,7 +3233,7 @@ $('emiToCatalog').onclick=()=>{
   heading.focus({preventScroll:true});
 };
 $('emiFolder').onchange=e=>{let files=[...e.target.files],anchor=files.find(f=>f.webkitRelativePath.endsWith('/items-lang/ru_ru.json'))||files.find(f=>f.webkitRelativePath.endsWith('/items-lang/en_us.json'));if(!anchor){emiStatus('Выбери распакованную папку, содержащую items-lang и recipes.',true);return}let prefix=anchor.webkitRelativePath.slice(0,anchor.webkitRelativePath.lastIndexOf('items-lang/'));for(let u of emiObjectUrls.values())URL.revokeObjectURL(u);emiObjectUrls.clear();emiCache.clear();emiLocal=new Map(files.filter(f=>f.webkitRelativePath.startsWith(prefix)).map(f=>[f.webkitRelativePath.slice(prefix.length),f]));emiSourceGeneration++;emiGeneration++;emiLoaded=false;emiLoading=false;emiIcons=null;emiSelected='';emiHistory=[];emiForwardHistory=[];emiRenderHistory();$('emiType').value='';$('emiTrail').textContent='Выбери предмет';$('emiContent').replaceChildren();emiLoad()};
-let progressionSetup;
+let progressionSetup,progressionView;
 function progressionIcon(id){
   const base=emiBaseId(id);
   if(!id)return farmNode('span','quest-missing-icon','·');
@@ -3312,25 +3314,29 @@ function showProgression(selection){
       style.id='progressionStyles';style.rel='stylesheet';style.href='assets/progression/style.css';
       document.head.append(style);
     }
-    progressionSetup=Promise.all([import('./assets/progression/ui.mjs'),loadForgeAtlas()]).then(([module])=>
+    progressionSetup=import('./assets/progression/ui.mjs').then(module=>
       module.setupProgression(workspace,{name:progressionName,icon:progressionIcon,craft:progressionCraft,
-        materials:questMaterials,tool:progressionTool,aliases:id=>[progressionName(id),forgeLabels.get(id),
-          forgeEnglishLabels.get(id),gameLocalization.english(id)].filter(Boolean).join(' '),
+        materials:questMaterials,tool:progressionTool,
         share:id=>shareButton('Ссылка на квест',{quest:id}),
-        assets:()=>['forge-icons.json','items-lang/ru_ru.json','items-lang/en_us.json','icons/index.json',
-          ...(forgeAtlas?.pages||[]).map(page=>'icons/'+(page.file||page.src))],
         tag:async id=>{
           if(emiLoading||!emiLoaded)await emiLoad();
           return planTagItems(emiTagId(id));
         }
-      })).catch(error=>{
+      })).then(ui=>{
+        progressionView=ui;
+        if(activeTerminalSection!=='progression')ui.leave();
+        return ui;
+      }).catch(error=>{
         const retry=farmNode('button','btn btnGhost','Повторить загрузку');
         retry.onclick=()=>showProgression(selection);
         workspace.replaceChildren(farmNode('p','small','Книга квестов недоступна. '+error.message),retry);
         progressionSetup=null;
       });
   }
-  if(selection)progressionSetup.then(ui=>ui?.openQuest(selection));
+  progressionSetup.then(ui=>{
+    if(activeTerminalSection!=='progression')return;
+    ui?.enter(selection);
+  });
   return progressionSetup;
 }
 
@@ -3381,12 +3387,14 @@ async function terminalRecipes(query){
 
 let terminalItemSource,terminalItemIndex;
 const terminalSources=[
-  {title:'Квесты TFG',entries:async query=>{
+  {title:'Квесты TFG',entries:async (query,{signal})=>{
     const helper=await import('./assets/progression/data.mjs');
     const graph=await helper.loadGraph();
-    const matches=await helper.searchQuests(graph,query,id=>[progressionName(id),forgeEnglishLabels.get(id),gameLocalization.english(id)].join(' '));
+    const matches=await helper.searchQuests(graph,query,null,'',signal);
+    const sprites=await import('./assets/progression/sprites.mjs');
+    await sprites.loadSprites().catch(()=>{});
     return matches.slice(0,30).map(quest=>({id:quest.id,label:helper.plainTitle(quest.title),
-      aliases:[helper.plainTitle(quest.en)],context:[query],symbol:'quests',icon:()=>progressionIcon(quest.displayIcon||quest.icon),
+      aliases:[helper.plainTitle(quest.en)],context:[query],symbol:'quests',icon:()=>sprites.spriteElement(quest.displayIcon||quest.icon)||progressionIcon(quest.displayIcon||quest.icon),
       open:()=>terminalOpen('progression',()=>showProgression(quest.id))}));
   }},
   {title:'Крафты по ID рецепта',entries:terminalRecipes},
@@ -3492,7 +3500,7 @@ import('./assets/ui/terminal.mjs').then(({mountTerminal,uiIcon})=>{
 });
 
 navigator.serviceWorker?.addEventListener('controllerchange',()=>{
-  if(!forgeAtlas&&(activeTerminalSection==='home'||!activeTerminalSection)||forgeIndexSchema===FORGE_INDEX_SCHEMA)return;
+  if(activeTerminalSection!=='forge'||forgeIndexSchema===FORGE_INDEX_SCHEMA)return;
   if(forgeAtlasLoading)forgeRefreshOnReady=true;
   else loadForgeAtlas();
 },{once:true});

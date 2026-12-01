@@ -47,6 +47,7 @@
 
 ```sh
 python scripts/build-progression.py /path/to/source-cache
+python scripts/build-progression-presentation.py
 node --test tests/*.test.mjs
 PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests
 PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium node scripts/check-progression-browser.cjs
@@ -54,4 +55,4 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium node scripts/check-progression-
 
 Генератор использует Pillow для оптимизации изображений. Укажи `--offline`, чтобы собрать из ранее загруженного кэша. Для браузерного сценария нужен Playwright. Переменная `PROGRESSION_SCREENSHOTS` указывает каталог для записи снимков.
 
-В Chromium проверены открытие и центрирование по ID, перетаскивание, колесо, щипок, маршруты, оба режима просмотра, профили, переключение статусов, передача количества в EMI и работа без сети. Самая большая глава содержит 140 узлов и открылась примерно за 110–125 мс на локальном сервере. Время внешней сети в замер не входит.
+В Chromium проверены открытие и центрирование по ID, перетаскивание, колесо, щипок, маршруты, оба режима просмотра, профили, переключение статусов, передача количества в EMI и работа без сети. Самая большая глава содержит 140 узлов. Замеры Chromium на 4× и 6× и сценарий проверки офлайн-обновления описаны в [отчёте о производительности](performance.md).

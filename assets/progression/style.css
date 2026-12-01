@@ -31,6 +31,7 @@
 .quest-progress-part progress::-webkit-progress-value { background:var(--good); }
 .quest-chapters h4 { border-top:1px solid var(--line); color:var(--muted); padding-top:7px; margin:10px 0 5px; font-size:.6875rem; letter-spacing:.065em; text-transform:uppercase; }
 .quest-chapter-link { font-size:.75rem; padding:4px; gap:5px; }
+.quest-chapter-art { display:grid; place-items:center; width:24px; flex:none; }
 .quest-chapter-link span { min-width:0; overflow-wrap:anywhere; }
 .quest-chapter-link small { align-self:center; margin-left:auto; color:var(--muted); white-space:nowrap; }
 .quest-chapter-link[aria-current=page] { color:var(--accent2); background:var(--selected); border-color:#614b35; box-shadow:inset 2px 0 var(--accent); }
@@ -41,34 +42,15 @@
 .quest-map-actions .btn,.quest-map-footer .btn { min-height:34px; padding:4px 8px; font-size:.75rem; }
 .quest-map { height:clamp(380px,60dvh,770px); position:relative; min-width:0; overflow:hidden; isolation:isolate; border-block:1px solid var(--line); background:#101612; }
 .quest-map > p { margin:12px; }
-.quest-svg { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
-.quest-svg:active { cursor:grabbing; }
-.quest-grid-dot { fill:#425348; }
-.quest-edge { stroke:#59665d; stroke-width:1.15; opacity:.72; }
-.quest-edge[data-met=true] { stroke:var(--good); }
-.quest-edge[data-route=true] { stroke:var(--accent2); stroke-width:2.4; opacity:1; }
-.quest-node { --node-border:#56675a; --node-bg:#222c25; cursor:pointer; outline:none; }
-.quest-node[data-status=available] { --node-border:#b3b58a; --node-bg:#2e392d; }
-.quest-node[data-status=complete] { --node-border:var(--good); --node-bg:#233d31; }
-.quest-node[data-status=partial] { --node-border:var(--warning); --node-bg:#3e3426; }
-.quest-node[data-route=true] { --node-border:var(--accent2); }
-.quest-node[data-selected=true],.quest-node[data-picked=true] { --node-border:#f0d7b4; --node-bg:#50402f; }
-.quest-node[data-selected=true] .quest-frame,.quest-node:focus-visible .quest-frame { stroke-width:3; stroke:var(--accent2); }
-.quest-node:hover .quest-frame { stroke-width:2.6; }
-.quest-frame { stroke:var(--node-border); stroke-width:1.55; fill:var(--node-bg); vector-effect:non-scaling-stroke; }
-.quest-node[data-status=locked] .quest-node-icon { opacity:.63; }
-.quest-node[aria-pressed=true] .quest-node-icon { opacity:1; }
-.quest-node-icon { width:100%; height:100%; display:grid; place-items:center; pointer-events:none; }
-.quest-node-icon > * { transform:scale(.82); }
-.quest-badge,.quest-node-status { font:700 11px var(--mono); fill:var(--accent2); stroke:#111813; stroke-width:2; paint-order:stroke; }
-.quest-node-status { fill:var(--good); }
-.quest-node[data-status=locked] .quest-node-status { fill:var(--muted); }
-.quest-node[data-status=partial] .quest-node-status { fill:var(--warning); }
-.quest-decoration-frame { stroke:var(--line); stroke-width:1.2; fill:#1e282180; }
-.quest-mini { position:absolute; bottom:8px; right:8px; width:80px; height:65px; padding:3px; border:1px solid var(--line);
-  background:#161d17e6; border-radius:var(--radius); cursor:crosshair; }
-.quest-mini-node { fill:var(--muted); }
-.quest-mini-view { fill:#e8b87f30; stroke:var(--accent); stroke-width:1; vector-effect:non-scaling-stroke; }
+.quest-canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
+.quest-canvas:active { cursor:grabbing; }
+.quest-canvas:focus-visible { outline:2px solid var(--accent2); outline-offset:-2px; }
+.quest-map-tooltip { position:absolute; top:8px; left:8px; max-width:calc(100% - 16px); padding:4px 8px;
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  font-size:.75rem; pointer-events:none; overflow-wrap:anywhere; }
+.quest-minimap { position:absolute; bottom:8px; right:8px; width:80px; height:65px; border:1px solid var(--line);
+  background:#161d17e6; border-radius:var(--radius); overflow:hidden; }
+.quest-minimap canvas { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; }
 
 .quest-detail { padding:12px; max-height:72vh; overflow:auto; scrollbar-width:thin; }
 .quest-detail > p { margin:0; }
@@ -100,7 +82,6 @@
 .quest-layout :is(.forgeAtlasBox,.emiIconBox),.quest-search-results :is(.forgeAtlasBox,.emiIconBox) {
   font-size:.75rem; width:28px; height:28px; min-width:28px; flex:none; border:0; background:none;
 }
-.quest-node-icon :is(.forgeAtlasBox,.emiIconBox) { width:100%; height:100%; min-width:0; }
 .quest-chapter-link :is(.forgeAtlasBox,.emiIconBox) { width:21px; height:21px; min-width:21px; }
 .quest-chapter-link :is(.forgeSprite,.emiAtlas) { transform:scale(.72); transform-origin:top left; }
 
@@ -142,12 +123,12 @@
   .quest-profile { justify-self:start; }
   .quest-profile-controls { inset-inline:0 auto; }
   .quest-map { height:clamp(340px,52dvh,480px); }
-  .quest-mini { width:62px; height:49px; }
+  .quest-minimap { width:62px; height:49px; }
   .quest-map-header,.quest-map-footer { padding-inline:7px; }
   .quest-heading p { font-size:.75rem; }
 }
 
 .quest-original-item { width:27px; height:27px; image-rendering:pixelated; object-fit:contain; flex:none; }
-.quest-node-icon .quest-original-item { width:min(100%,36px); height:auto; transform:none; }
-.quest-chapter-link .quest-original-item { width:21px; height:21px; }
+.quest-atlas-icon { display:inline-block; background-size:432px 216px; background-repeat:no-repeat; }
+.quest-chapter-link .quest-original-item { transform:scale(.78); }
 .quest-missing-icon { color:var(--muted); font:700 .8125rem var(--mono); min-width:12px; text-align:center; }

@@ -162,3 +162,35 @@ test('multi-target EMI production reuses surplus of complete crafting batches',a
   assert.deepEqual([...batch.leaves],[['item|raw',1]]);
   assert.equal(batch.trees[1].children[0].fromSurplus,1);
 });
+
+test('viewport keeps edges crossing the map with two offscreen endpoints',async()=>{
+  const {lineInView}=await import('../assets/progression/geometry.mjs');
+  const view={left:-4,right:4,top:-3,bottom:3};
+  assert.ok(lineInView({x:-10,y:-1},{x:12,y:2},view));
+  assert.ok(lineInView({x:4,y:9},{x:4,y:-9},view));
+  assert.ok(!lineInView({x:-10,y:-5},{x:10,y:-6},view));
+  assert.ok(!lineInView({x:-10,y:2},{x:8,y:16},view));
+});
+
+test('the cancellable planner returns the same HV routes as synchronous planning',async()=>{
+  const {planGoalAsync}=await import('../assets/progression/planner.mjs');
+  const state=stateOf(graph,newProfile()),goal='hv__high_voltage';
+  assert.deepEqual(await planGoalAsync(graph,state,goal,()=>false),planGoal(graph,state,goal));
+  assert.equal(await planGoalAsync(graph,state,goal,()=>true),undefined);
+});
+
+test('the presentation layers cover the original search rows and verified atlas icons',()=>{
+  const search=readData('search-index.json'),descriptions=readData('description-index.json'),sprites=readData('sprite-index.json');
+  assert.deepEqual(Object.keys(search),Object.keys(book.quests));
+  assert.deepEqual(Object.keys(descriptions),Object.keys(readData('search.json')));
+  for(const q of graph.quests.values()){
+    const text=search[q.id];
+    assert.ok(text[1].includes(q.id.toLowerCase()));
+    if(q.displayIcon)assert.ok(sprites.items[q.displayIcon],q.displayIcon);
+  }
+  for(const [file,x,y] of Object.values(sprites.items)){
+    if(x===undefined)continue;
+    assert.ok(sprites.pages.includes(file));
+    assert.ok(x>=0&&x<512&&x%32===0&&y>=0&&y<256&&y%32===0);
+  }
+});
