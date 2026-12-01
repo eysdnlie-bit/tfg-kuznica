@@ -1,11 +1,17 @@
 /* TFG Kuznica: offline shell and explicitly downloaded catalog. */
-const SHELL='tfg-companion-shell-v1';
+const SHELL='tfg-companion-shell-v2';
 const DATA='tfg-companion-offline-0.13.18-v1';
 const QUESTS='tfg-progression-0.13.18-v1';
+const QUEST_VIEW='tfg-progression-view-v2';
 const ROOT=new URL('./',self.location.href);
 const INDEX=new URL('index.html',ROOT).href;
 const DATA_ROOT=new URL('emi-data/0.13.18/',ROOT).href;
 const QUEST_ROOT=new URL('assets/progression/',ROOT).href;
+const QUEST_DATA=QUEST_ROOT+'data/';
+const QUEST_VIEW_ASSETS=[
+  ...['data','dependencies','graph','geometry','integration','planner','priorities','progress','renderer','sprites','ui','search-index','compute','compute-worker'].map(name=>name+'.mjs'),
+  'style.css','data/sprite-index.json','data/search-index.json','data/description-index.json',
+];
 const SHELL_ASSETS=[
   ...['tokens.css','base.css','tools.css','forge.css','layout.css','home.css','refinements.css'].map(file=>'assets/design/'+file),
   ...['navigation.mjs','terminal.mjs','search.mjs','preferences.mjs'].map(file=>'assets/ui/'+file),
@@ -19,9 +25,20 @@ const SHELL_ASSETS=[
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(SHELL);
   await cache.addAll([INDEX,...SHELL_ASSETS].map(url=>new Request(url,{cache:'reload'})));
+  // Adopt the new map for clients that already have book data available offline.
+  // The downloaded chapters and EMI use their current, independent caches.
+  if(await (await caches.open(QUESTS)).match(QUEST_DATA+'book.json')){
+    const view=await caches.open(QUEST_VIEW);
+    await view.addAll(QUEST_VIEW_ASSETS.map(file=>new Request(QUEST_ROOT+file,{cache:'reload'})));
+    const spriteIndex=await (await view.match(QUEST_DATA+'sprite-index.json')).json();
+    await view.addAll(spriteIndex.pages.map(file=>new Request(QUEST_DATA+file,{cache:'reload'})));
+  }
   await self.skipWaiting();
 })()));
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  await caches.delete('tfg-companion-shell-v1');
+  await self.clients.claim();
+})()));
 self.addEventListener('fetch',event=>{
   const request=event.request,url=new URL(request.url);
   if(request.method!=='GET'||url.origin!==ROOT.origin)return;
@@ -55,10 +72,11 @@ self.addEventListener('fetch',event=>{
   }
   if(url.href.startsWith(QUEST_ROOT)){
     event.respondWith((async()=>{
-      const cache=await caches.open(QUESTS);
+      const relative=url.href.slice(QUEST_ROOT.length);
+      const viewAsset=QUEST_VIEW_ASSETS.includes(relative)||relative.startsWith('data/sprites/');
+      const cache=await caches.open(viewAsset?QUEST_VIEW:QUESTS);
       const saved=await cache.match(request);
-      const dataFile=url.pathname.includes('/assets/progression/data/');
-      if(dataFile&&saved)return saved;
+      if(relative.startsWith('data/')&&saved)return saved;
       try{
         const response=await fetch(request);
         if(response.ok){try{await cache.put(request,response.clone())}catch{}return response}

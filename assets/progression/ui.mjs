@@ -1,8 +1,9 @@
 import {loadGraph,loadChapter,plainTitle,searchQuests,cacheQuestBook} from './data.mjs';
-import {chapterProgress,stateOf} from './graph.mjs';
+import {stateOf} from './graph.mjs';
 import {dependencyState} from './dependencies.mjs';
 import {notes,requirementBatch,taskOptions} from './integration.mjs';
-import {planGoal} from './planner.mjs';
+import {compute,stopCompute} from './compute.mjs';
+import {loadSprites,spriteElement,spriteFor,spriteLabel} from './sprites.mjs';
 import {priorityLevels,recommendations} from './priorities.mjs';
 import {exportProfile,importProfile,markQuest,newProfile,readProfiles,resetChapter,saveProfiles,setTask} from './progress.mjs';
 import {mountMap} from './renderer.mjs';
@@ -53,19 +54,13 @@ export async function setupProgression(root,api){
   const graph=await loadGraph();
   const storage=localStorage,data=readProfiles(storage,graph);
   let profile=data.profiles.find(row=>row.id===data.active),state=stateOf(graph,profile);
-  let chapter=null,map=null,pending=0,detailRun=0,searchRun=0,routeIndex=0;
+  let chapter=null,map=null,pending=0,detailRun=0,searchRun=0,routeIndex=0,live=true;
   let active=null,selectedQuest=null,selecting=false;
   const picks=new Set(),choices=new Map();
   let routePlan=null,highlights=new Set(),suggestions=[];
   const image=id=>graph.book.images[id]?new URL(graph.book.images[id],cacheRoot).href:null;
-  function sprite(id){
-    const bundled=graph.book.itemSprites?.[id];
-    if(!bundled)return api.icon(id);
-    const img=element('img','quest-original-item');
-    img.src=new URL(bundled,cacheRoot);
-    img.alt='';
-    return img;
-  }
+  const sprite=id=>spriteElement(id)||api.icon(id);
+  const localName=(id,tag=false)=>tag?api.name(id,true):spriteLabel(id)||api.name(id);
   function questIcon(quest){
     const rendered=sprite(quest.displayIcon||quest.icon);
     if(quest.displayIcon)rendered.title='Предмет из условия квеста';
@@ -117,7 +112,9 @@ export async function setupProgression(root,api){
   const modes=$('.quest-modes'),profilePanel=$('.quest-profile-controls'),nav=$('.quest-chapters'),mapHost=$('.quest-map');
   const chapterSelect=$('#questChapter'),detail=$('.quest-detail'),smart=$('.quest-smart'),batch=$('.quest-batch');
   const search=$('#questSearch'),searchStatus=$('#questSearchStatus'),searchResult=$('.quest-search-results');
-  let cameraTimer,searchTimer;
+  let searchTimer,searchAbort,routeAbort,routeKey,routeStateRef,routePending=false,routeError;
+  let plansForState;
+  const cachedPlans=new Map();
   let notice=$('.quest-notice');
   const warn=message=>{notice.hidden=!message;notice.textContent=message};
   function persist(){
@@ -127,6 +124,7 @@ export async function setupProgression(root,api){
     state=stateOf(graph,profile);
     persist();
     update();
+    drawBatch();
     drawDetail();
     if(search.value||searchStatus.value)runSearch();
   }
@@ -136,6 +134,7 @@ export async function setupProgression(root,api){
     state=stateOf(graph,profile);
     picks.clear();choices.clear();routeIndex=0;
     drawProfiles();
+    drawBatch();
     openChapter(profile.chapter);
   }
   function labeled(title,control){
@@ -176,7 +175,7 @@ export async function setupProgression(root,api){
     const cache=button('Скачать книгу для офлайна',async()=>{
       cache.disabled=true;
       try{
-        await cacheQuestBook(graph,(done,total)=>{cache.textContent='Книга · '+done+'/'+total},api.assets());
+        await cacheQuestBook(graph,(done,total)=>{cache.textContent='Книга · '+done+'/'+total});
         warn('Книга сохранена для офлайна. Полный каталог крафтов скачивается отдельно.');
       }catch(error){warn(error.message)}
       finally{cache.disabled=false;cache.textContent='Скачать книгу для офлайна'}
@@ -202,39 +201,81 @@ export async function setupProgression(root,api){
     box.append(element('strong','',label),element('span','',value.complete+' / '+value.total+' · '+value.percent+'%'),bar);
     return box;
   }
-  function drawChapterNav(){
+  const chapterButtons=new Map();
+  let progressState,stats,progressChapter;
+  function buildChapterNav(){
     const grouped=[{id:'',label:'TerraFirmaGreg'},...graph.book.groups];
-    nav.replaceChildren();
-    chapterSelect.replaceChildren();
     for(const group of grouped){
       const members=[...graph.chapters.values()].filter(item=>item.group===group.id);
       if(!members.length)continue;
       nav.append(element('h4','',plainTitle(group.label)));
       const opt=document.createElement('optgroup');opt.label=plainTitle(group.label);
       for(const row of members){
-        const pct=chapterProgress(graph,state,row.id);
         const choose=button('',()=>openChapter(row.id),'quest-chapter-link');
-        choose.setAttribute('aria-current',row.id===profile.chapter?'page':'false');
-        if(row.icon)choose.append(sprite(row.icon));
-        choose.append(element('span','',plainTitle(row.title)),element('small','',pct.percent+'%'));
+        const art=element('span','quest-chapter-art'),count=element('small');
+        choose.append(art,element('span','',plainTitle(row.title)),count);
+        chapterButtons.set(row.id,{choose,art,count,icon:row.icon});
         nav.append(choose);
         opt.append(new Option(plainTitle(row.title),row.id));
       }
       chapterSelect.append(opt);
     }
-    chapterSelect.value=profile.chapter;
-    $('.quest-progress').replaceChildren(progressContent(chapterProgress(graph,state,profile.chapter),'Глава'),
-      progressContent(chapterProgress(graph,state),'Вся книга'));
   }
-
-  function routeState(){
-    routePlan=profile.mode==='smart'&&profile.goal?planGoal(graph,state,profile.goal):null;
+  function drawChapterNav(){
+    const changed=progressState!==state;
+    if(changed){
+      progressState=state;
+      stats=new Map([...graph.chapters.keys(),null].map(id=>[id,{complete:0,total:0}]));
+      for(const q of graph.quests.values()){
+        for(const id of [null,q.chapter]){
+          const row=stats.get(id);row.total++;
+          if(state.get(q.id).complete)row.complete++;
+        }
+      }
+      for(const row of stats.values())row.percent=row.total?Math.round(row.complete*100/row.total):0;
+      for(const [id,{count}] of chapterButtons)count.textContent=stats.get(id).percent+'%';
+    }
+    if(changed||progressChapter!==profile.chapter){
+      progressChapter=profile.chapter;
+      for(const [id,{choose}] of chapterButtons)choose.setAttribute('aria-current',id===profile.chapter?'page':'false');
+      chapterSelect.value=profile.chapter;
+      $('.quest-progress').replaceChildren(progressContent(stats.get(profile.chapter),'Глава'),
+        progressContent(stats.get(null),'Вся книга'));
+    }
+  }
+  function refreshGuidance(){
     if(routeIndex>= (routePlan?.routes.length||1))routeIndex=0;
-    const route=routePlan?.routes[routeIndex]||[];
+    const route=profile.mode==='smart'?routePlan?.routes[routeIndex]||[]:[];
     highlights=new Set(route.map(row=>row.id));
     if(profile.mode==='smart'&&profile.goal&&graph.quests.has(profile.goal))highlights.add(profile.goal);
     const prioritized=routePlan?{...routePlan,routes:[route,...routePlan.routes.filter((_,index)=>index!==routeIndex)]}:null;
     suggestions=profile.mode==='smart'?recommendations(graph,state,profile,profile.chapter,prioritized,notes):[];
+    drawMapState();
+    drawSmart();
+  }
+  function requestRoute(){
+    const goal=profile.mode==='smart'?profile.goal:null;
+    if(routeKey===goal&&routeStateRef===state)return;
+    routeAbort?.abort();
+    routeKey=goal;routeStateRef=state;
+    if(plansForState!==state){plansForState=state;cachedPlans.clear()}
+    routePlan=cachedPlans.get(goal)||null;
+    routeError=null;routePending=Boolean(goal&&!routePlan);
+    if(!routePending||!live)return;
+    const request=new AbortController();
+    routeAbort=request;
+    const payload={goal,profile:{done:profile.done,tasks:profile.tasks}};
+    const work=typeof Worker==='function'?compute('route',payload,request.signal):
+      import('./planner.mjs').then(({planGoal})=>planGoal(graph,state,goal));
+    work.then(plan=>{
+      if(!live||request.signal.aborted)return;
+      cachedPlans.set(goal,plan);
+      if(cachedPlans.size>8)cachedPlans.delete(cachedPlans.keys().next().value);
+      routePlan=plan;routePending=false;refreshGuidance();
+    }).catch(error=>{
+      if(!live||request.signal.aborted)return;
+      routePending=false;routeError=error.message;refreshGuidance();
+    });
   }
   function isVisible(q,entry){
     return entry.visible||(profile.mode==='smart'&&(profile.showHidden||selectedQuest===q.id||highlights.has(q.id)));
@@ -244,22 +285,24 @@ export async function setupProgression(root,api){
       priorities:new Map(suggestions.map(row=>[row.id,row.level])),picks});
   }
   function update(){
-    routeState();
+    if(!live)return;
     drawChapterNav();
-    for(const control of modes.children)control.setAttribute('aria-pressed',String(control.dataset.mode===profile.mode));
-    drawMapState();
-    drawSmart();
-    drawBatch();
+    for(const control of modes.children){
+      const pressed=String(control.dataset.mode===profile.mode);
+      if(control.getAttribute('aria-pressed')!==pressed)control.setAttribute('aria-pressed',pressed);
+    }
+    requestRoute();
+    refreshGuidance();
   }
-
-  async function openChapter(id,{quest=null,focus=false}={}){
+  async function openChapter(id,{quest=null,node=null,focus=false}={}){
     const metadata=graph.chapters.get(id);
     if(!metadata)return;
-    const run=++pending;
+    const run=++pending,owner=profile;
     profile.chapter=id;
     persist();
     active=null;selectedQuest=quest;
     mapHost.querySelector('p')?.remove();
+    delete mapHost.dataset.chapter;
     map?.dispose(); map=null;
     const heading=$('.quest-map-header h3'),subtitle=$('.quest-map-header span');
     heading.textContent=plainTitle(metadata.title);
@@ -269,22 +312,22 @@ export async function setupProgression(root,api){
     update();
     try{
       const data=await loadChapter(graph,id);
-      if(run!==pending)return;
+      if(!live||run!==pending)return;
       chapter=data;
-      const selection=chapter.nodes.find(node=>node.quest===quest);
+      const selection=(node&&chapter.nodes.find(entry=>entry.id===node))||chapter.nodes.find(entry=>entry.quest===quest);
       if(selection)active=selection.id;
       mapHost.querySelector('p')?.remove();
-      map=mountMap(mapHost,{graph,chapter,icon:sprite,image,state,visible:isVisible,selected:active,route:highlights,
+      map=mountMap(mapHost,{graph,chapter,sprite:spriteFor,image,state,visible:isVisible,selected:active,route:highlights,
         priorities:new Map(suggestions.map(row=>[row.id,row.level])),picks,camera:profile.camera[id],
         onMove:camera=>{
-          profile.camera[id]=camera;
-          clearTimeout(cameraTimer);
-          cameraTimer=setTimeout(persist,180);
+          owner.camera[id]=camera;
+          persist();
         },onSelect:position=>selectNode(position)});
+      mapHost.dataset.chapter=id;
       if(selection&&focus)map.focus(selection);
       if(selectedQuest)drawDetail();
     }catch(error){
-      if(run!==pending)return;
+      if(!live||run!==pending)return;
       mapHost.querySelector('p')?.remove();
       const errorBox=element('p','small',error.message+' ');
       errorBox.append(button('Повторить',()=>openChapter(id,{quest,focus})));
@@ -307,7 +350,7 @@ export async function setupProgression(root,api){
   async function openQuest(id){
     const q=graph.quests.get(id);
     if(!q)return;
-    if(!state.get(id).visible&&profile.mode==='book'){profile.mode='smart';persist()}
+    if(!state.get(id).visible&&profile.mode==='book'){profile.mode='smart';persist();update()}
     const local=chapter?.id===profile.chapter&&chapter.nodes.find(node=>node.quest===id);
     if(local&&map){
       active=local.id;
@@ -328,7 +371,7 @@ export async function setupProgression(root,api){
   };
 
   function labelResource(option){
-    return (option.kind==='tag'?'Группа · ':'')+api.name(option.id,option.kind==='tag');
+    return (option.kind==='tag'?'Группа · ':'')+localName(option.id,option.kind==='tag');
   }
   function taskName(task){
     const resources=taskOptions(task);
@@ -370,10 +413,10 @@ export async function setupProgression(root,api){
     content.append(element('strong','',taskName(task)),
       element('span','small',(taskLabels[task.type]||task.type)+(task.optional_task?' · необязательное':'')+
         (task.consume_items?' · расходует предметы':'')+(task.only_from_crafting?' · только из крафта':'')));
-    if(task.type==='observation')content.append(element('span','small',api.name(task.to_observe||'')+
+    if(task.type==='observation')content.append(element('span','small',localName(task.to_observe||'')+
       (task.timer?' · '+task.timer+' тиков':'')+(task.observe_type?' · '+task.observe_type:'')));
     for(const key of ['dimension','biome','entity','stage']){
-      if(task[key])content.append(element('span','small',api.name(task[key])));
+      if(task[key])content.append(element('span','small',localName(task[key])));
     }
     if(task.match_nbt||task.weak_nbt_match)content.append(element('small','small','Игра проверяет данные предмета (NBT).'));
     if(resources.length){
@@ -454,7 +497,7 @@ export async function setupProgression(root,api){
           for(const reward of d.rewards){
             const row=element('div','quest-reward');
             if(reward.itemId)row.append(sprite(reward.itemId));
-            row.append(element('span','',plainTitle(reward.label)||api.name(reward.itemId)),element('strong','','×'+reward.required));
+            row.append(element('span','',plainTitle(reward.label)||localName(reward.itemId)),element('strong','','×'+reward.required));
             content.append(row);
           }
         }
@@ -525,7 +568,9 @@ export async function setupProgression(root,api){
       goalPanel.append(element('h4','',plainTitle(target)),button('Убрать цель',()=>{
         profile.goal=null;persist();update();drawDetail();
       }));
-      if(routePlan?.routes.length){
+      if(routePending)goalPanel.append(element('p','small skeleton','Считаю маршрут…'));
+      else if(routeError)goalPanel.append(element('p','small',routeError),button('Повторить расчёт',()=>{routeStateRef=null;update()}));
+      else if(routePlan?.routes.length){
         const route=routePlan.routes[routeIndex];
         if(routePlan.routes.length>1){
           const select=element('select','select');
@@ -655,12 +700,16 @@ export async function setupProgression(root,api){
   }
 
   async function runSearch(){
+    if(!live)return;
+    searchAbort?.abort();
+    const request=new AbortController();
+    searchAbort=request;
     const run=++searchRun;
     searchResult.hidden=!search.value.trim()&&!searchStatus.value;
     if(searchResult.hidden)return;
     searchResult.replaceChildren(element('p','small skeleton','Поиск…'));
     try{
-      const matches=await searchQuests(graph,search.value,api.aliases,state,searchStatus.value);
+      const matches=await searchQuests(graph,search.value,state,searchStatus.value,request.signal);
       if(run!==searchRun)return;
       searchResult.replaceChildren();
       for(const q of matches.slice(0,18)){
@@ -675,17 +724,39 @@ export async function setupProgression(root,api){
       if(!matches.length)searchResult.append(element('p','small','Квесты не найдены.'));
       if(matches.length>18)searchResult.append(element('p','small','Найдено '+matches.length+' · уточни запрос или статус.'));
     }catch(error){
-      if(run===searchRun)searchResult.replaceChildren(element('p','small',error.message),button('Повторить',runSearch));
+      if(run===searchRun&&!request.signal.aborted)searchResult.replaceChildren(element('p','small',error.message),button('Повторить',runSearch));
     }
   }
-  search.oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,125)};
+  search.oninput=()=>{clearTimeout(searchTimer);searchAbort?.abort();searchRun++;searchTimer=setTimeout(runSearch,125)};
   searchStatus.onchange=runSearch;
   search.onkeydown=event=>{
-    if(event.key==='Escape'){searchResult.hidden=true;searchRun++}
+    if(event.key==='Escape'){searchResult.hidden=true;searchRun++;searchAbort?.abort();clearTimeout(searchTimer)}
     if(event.key==='Enter')searchResult.querySelector('button')?.click();
     if(event.key==='ArrowDown'){event.preventDefault();searchResult.querySelector('button')?.focus()}
   };
+  buildChapterNav();
   drawProfiles();
+  loadSprites().then(()=>{
+    for(const {art,icon} of chapterButtons.values())if(icon)art.replaceChildren(sprite(icon));
+    if(live){map?.refreshSprites();if(selectedQuest)drawDetail()}
+  }).catch(()=>{});
   await openChapter(profile.chapter);
-  return {openQuest};
+  return {
+    openQuest,
+    enter(selection){
+      const reopen=!live;
+      live=true;
+      if(selection)return openQuest(selection);
+      if(reopen)return openChapter(profile.chapter,{quest:selectedQuest,node:active});
+    },
+    leave(){
+      live=false;
+      pending++;detailRun++;searchRun++;
+      routeAbort?.abort();searchAbort?.abort();clearTimeout(searchTimer);
+      if(routePending)routeStateRef=null;
+      stopCompute();
+      map?.dispose();map=null;chapter=null;
+      searchResult.hidden=true;
+    }
+  };
 }

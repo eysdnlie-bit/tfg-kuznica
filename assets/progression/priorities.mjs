@@ -3,7 +3,8 @@ import {dependencyState} from './dependencies.mjs';
 export const priorityLevels=['Низкий','Средний','Высокий','Критический'];
 export function recommendations(graph,state,profile,chapter,plan,notes,limit=5){
   const route=plan?.routes[0]||[],nextRoute=new Set(route.filter(step=>step.ready).map(step=>step.id));
-  const guaranteed=new Set(route.filter(step=>plan.routes.every(candidate=>candidate.some(item=>item.id===step.id))).map(step=>step.id));
+  const alternatives=(plan?.routes||[]).map(candidate=>new Set(candidate.map(step=>step.id)));
+  const guaranteed=new Set(route.filter(step=>alternatives.every(candidate=>candidate.has(step.id))).map(step=>step.id));
   const candidates=[];
   for(const id of graph.order){
     const q=graph.quests.get(id),entry=state.get(id);

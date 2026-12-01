@@ -23,9 +23,20 @@ const server=createServer(async(req,res)=>{
   page.on('pageerror',error=>errors.push(String(error)));
   page.on('request',req=>requests.push(req.url()));
   const el=id=>page.locator('#'+id);
-  const local=(id)=>page.locator('.quest-svg [data-quest="'+id+'"]').first();
   const status=()=>page.locator('.quest-detail .quest-state');
-  const detail=page.locator('.quest-detail'),profile=page.locator('.quest-profile'),map=page.locator('.quest-svg');
+  const detail=page.locator('.quest-detail'),profile=page.locator('.quest-profile'),map=page.locator('.quest-canvas');
+  const chapter=async id=>page.locator('.quest-map[data-chapter="'+id+'"] .quest-canvas').waitFor();
+  const camera=()=>page.evaluate(()=>{
+    const data=JSON.parse(localStorage.getItem('tfg-quest-profiles-v1'));
+    const active=data?.profiles.find(p=>p.id===data.active);
+    return active?.camera[active.chapter]||null;
+  });
+  const cameraChanges=previous=>page.waitForFunction(old=>{
+    const data=JSON.parse(localStorage.getItem('tfg-quest-profiles-v1'));
+    const active=data?.profiles.find(p=>p.id===data.active);
+    const saved=active?.camera[active.chapter];
+    return saved&&JSON.stringify(saved)!==JSON.stringify(old);
+  },previous);
   const screenshot=async path=>{if(process.env.PROGRESSION_SCREENSHOTS)await page.screenshot({path:join(process.env.PROGRESSION_SCREENSHOTS,path+'.png')})};
   const goQuest=async id=>{
     await el('questSearch').fill(id);
@@ -37,21 +48,28 @@ const server=createServer(async(req,res)=>{
   assert.ok(requests.every(url=>!url.includes('/assets/progression/')));
   await el('navProgression').click();
   await map.waitFor();
-  assert.equal(await map.locator('[data-node]').count(),84);
-  assert.equal(await local('427814F6E9386772').getAttribute('data-node'),'409385C6F6640BEA');
-  assert.equal(await local('427814F6E9386772').getAttribute('data-status'),'complete');
+  await chapter('questsstoneage');
+  assert.ok(await map.evaluate(canvas=>canvas.width*canvas.height<=1002000));
+  assert.ok(await page.locator('.quest-map').evaluate(host=>host.querySelectorAll('*').length<12));
+  assert.deepEqual(requests.filter(url=>url.includes('/emi-data/')||url.includes('/description-index.json')),[]);
   assert.equal(requests.filter(url=>url.includes('/data/chapters/')).length,1);
-  const camera=await map.locator(':scope > g').getAttribute('transform');
+  const initialCamera=await camera();
   await map.hover({position:{x:200,y:145}});
   await page.mouse.wheel(0,-350);
-  await page.waitForFunction(camera=>document.querySelector('.quest-svg > g').getAttribute('transform')!==camera,camera);
-  const zoomed=await map.locator(':scope > g').getAttribute('transform');
+  await cameraChanges(initialCamera);
+  const zoomed=await camera();
   const mapBox=await map.boundingBox();
   await page.mouse.move(mapBox.x+50,mapBox.y+70);
   await page.mouse.down();
   await page.mouse.move(mapBox.x+130,mapBox.y+95,{steps:5});
   await page.mouse.up();
-  assert.notEqual(await map.locator(':scope > g').getAttribute('transform'),zoomed);
+  await cameraChanges(zoomed);
+  assert.equal((await camera()).scale,zoomed.scale);
+  assert.equal(await detail.locator('h3').count(),0);
+  await map.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  await detail.locator('h3').waitFor();
   await page.getByRole('button',{name:'Вся глава'}).click();
   await goQuest('78E3BF0BEB48635B');
   await detail.getByText('Официальные требования').waitFor();
@@ -64,11 +82,10 @@ const server=createServer(async(req,res)=>{
   await page.waitForFunction(()=>document.querySelector('.quest-detail .quest-state')?.textContent==='Доступен');
   await detail.getByRole('button',{name:'Выбрать целью'}).click();
   await page.locator('.quest-route li').first().waitFor();
-  assert.equal(await local('78E3BF0BEB48635B').getAttribute('data-route'),'true');
   await screenshot('stone-desktop');
   await page.getByRole('button',{name:'Книга квестов',exact:true}).click();
   assert.ok(await page.locator('.quest-smart').isHidden());
-  assert.equal(await local('78E3BF0BEB48635B').getAttribute('data-route'),'false');
+
   await page.getByRole('button',{name:'Умная прогрессия',exact:true}).click();
 
   await profile.locator('summary').click();
@@ -88,7 +105,7 @@ const server=createServer(async(req,res)=>{
 
   const loadStart=performance.now();
   await page.locator('.quest-chapter-link').filter({hasText:'Век металлургии'}).click();
-  await page.waitForFunction(()=>document.querySelectorAll('.quest-svg [data-node]').length===140);
+  await chapter('questsmetallurgy');
   console.log('Largest chapter (140 nodes): '+Math.round(performance.now()-loadStart)+' ms');
   await goQuest('1059288C22CB56BB');
   await detail.getByRole('button',{name:'К материалам'}).click();
@@ -111,7 +128,7 @@ const server=createServer(async(req,res)=>{
   await page.keyboard.press('Control+k');
   await el('globalQuery').fill('3C48CA0DAB4EE71B');
   await el('globalResults').locator('[data-key="Квесты TFG|3C48CA0DAB4EE71B"]').click();
-  await local('3C48CA0DAB4EE71B').waitFor();
+  await chapter('questsmetallurgy');
   await detail.getByText(/T1 Наковальня/).waitFor();
   await page.goto(root+'#quest=3C48CA0DAB4EE71B');
   await detail.getByText(/T1 Наковальня/).waitFor();
@@ -121,8 +138,7 @@ const server=createServer(async(req,res)=>{
 
   await page.setViewportSize({width:390,height:850});
   await el('questChapter').selectOption('tips__tools');
-  await map.waitFor();
-  assert.equal(await map.locator('[data-node]').count(),108);
+  await chapter('tips__tools');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.evaluate(()=>window.scrollTo(0,0));
   await screenshot('mobile-map');
@@ -136,21 +152,49 @@ const server=createServer(async(req,res)=>{
   const pts=([[x,y],[a,b]])=>[{x,y,id:1},{x:a,y:b,id:2}];
   const midX=Math.round(touchBox.x+touchBox.width/2);
   const midY=Math.round(touchBox.y+touchBox.height/2);
-  const beforePinch=await map.locator(':scope > g').getAttribute('transform');
+  const beforePinch=await camera();
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:pts([[midX-20,midY],[midX+20,midY]])});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:pts([[midX-45,midY],[midX+45,midY]])});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  assert.notEqual(await map.locator(':scope > g').getAttribute('transform'),beforePinch);
+  await cameraChanges(beforePinch);
+  assert.ok((await camera()).scale>beforePinch.scale);
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:midX,y:midY,id:1}]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+  await detail.getByText('Официальные требования').waitFor();
+  await el('menuToggle').click();
+  await el('navHome').click();
+  assert.equal(await map.count(),0);
+  await el('menuToggle').click();
+  await el('navProgression').click();
+  await detail.getByText('Официальные требования').waitFor();
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   if(!await profile.evaluate(node=>node.open))await profile.locator('summary').click();
   await profile.getByRole('button',{name:'Скачать книгу для офлайна'}).click();
   await page.getByText('Книга сохранена для офлайна.',{exact:false}).waitFor();
+  // Simulate an existing downloaded book receiving the new renderer and Worker.
+  await page.evaluate(async()=>{
+    const old=await caches.open('tfg-progression-0.13.18-v1');
+    await old.put('./assets/progression/renderer.mjs',new Response('obsolete renderer'));
+    const recipes=await caches.open('tfg-companion-offline-0.13.18-v1');
+    await recipes.put('./emi-data/0.13.18/test-saved-recipe.json',new Response('saved recipe'));
+    await caches.delete('tfg-progression-view-v2');
+    await navigator.serviceWorker.register('./sw.js?upgrade-test');
+  });
+  await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('?upgrade-test'));
+  assert.equal(await page.evaluate(async()=>{
+    const cache=await caches.open('tfg-companion-offline-0.13.18-v1');
+    return (await cache.match('./emi-data/0.13.18/test-saved-recipe.json')).text();
+  }),'saved recipe');
   await context.setOffline(true);
   await page.reload();
   await map.waitFor();
   await el('questChapter').selectOption('hv__high_voltage');
-  await page.waitForFunction(()=>document.querySelectorAll('.quest-svg [data-node]').length===86);
+  await chapter('hv__high_voltage');
+  await el('questSearch').fill('металлическая пила');
+  await page.locator('.quest-search-results button').first().waitFor();
+  await page.getByRole('button',{name:'Текущая глава — цель'}).click();
+  await page.locator('.quest-route li').first().waitFor();
   assert.deepEqual(errors,[]);
   console.log('Progression browser: all source layers, pan and zoom, profiles, links, quantity handoff, multi-quest metals, mobile pinch and offline');
  }finally{await browser.close();server.closeAllConnections();server.close()}

@@ -42,7 +42,7 @@ export function moveSelection(index,length,delta) {
 }
 
 export function bindSearch({dialog,input,results,status,sources,openers,icon}) {
-  let buttons=[],active=-1,timer,revision=0,opener=null,restoreFocus=true,userSelection=false;
+  let buttons=[],active=-1,timer,request,revision=0,opener=null,restoreFocus=true,userSelection=false;
   const select=index=>{
     active=index;
     buttons.forEach((button,i)=>button.setAttribute('aria-selected',String(index===i)));
@@ -83,12 +83,15 @@ export function bindSearch({dialog,input,results,status,sources,openers,icon}) {
     select(previous>=0?previous:buttons.length?0:-1);
   };
   const search=async(query,run)=>{
+    request?.abort();
+    request=new AbortController();
+    const {signal}=request;
     status.textContent='Поиск…';
     status.classList.add('skeleton','skeleton-block');
     const available=[];
     const isCurrent=()=>run===revision&&dialog.open;
     const groups=await Promise.allSettled(sources.map(async ({title,entries},index)=>{
-      available[index]={title,entries:rankEntries(query,await entries(query))};
+      available[index]={title,entries:rankEntries(query,await entries(query,{signal}))};
       if(isCurrent()){
         const ordered=available.filter(group=>group?.entries.length).sort((a,b)=>
           searchRank(query,b.entries[0])-searchRank(query,a.entries[0]));
@@ -111,6 +114,7 @@ export function bindSearch({dialog,input,results,status,sources,openers,icon}) {
     }
   };
   function queue(){
+    request?.abort();
     clearTimeout(timer);
     const run=++revision,query=normalizeQuery(input.value);
     userSelection=false;
@@ -152,6 +156,7 @@ export function bindSearch({dialog,input,results,status,sources,openers,icon}) {
     }
   };
   dialog.addEventListener('close',()=>{
+    request?.abort();
     clearTimeout(timer);
     revision++;
     if(restoreFocus)opener?.focus({preventScroll:true});
