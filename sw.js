@@ -1,9 +1,11 @@
 /* TFG Kuznica: offline shell and explicitly downloaded catalog. */
 const SHELL='tfg-companion-shell-v1';
 const DATA='tfg-companion-offline-0.13.18-v1';
+const QUESTS='tfg-progression-0.13.18-v1';
 const ROOT=new URL('./',self.location.href);
 const INDEX=new URL('index.html',ROOT).href;
 const DATA_ROOT=new URL('emi-data/0.13.18/',ROOT).href;
+const QUEST_ROOT=new URL('assets/progression/',ROOT).href;
 const SHELL_ASSETS=[
   ...['tokens.css','base.css','tools.css','forge.css','layout.css','home.css','refinements.css'].map(file=>'assets/design/'+file),
   ...['navigation.mjs','terminal.mjs','search.mjs','preferences.mjs'].map(file=>'assets/ui/'+file),
@@ -51,11 +53,27 @@ self.addEventListener('fetch',event=>{
       }
     })());return;
   }
+  if(url.href.startsWith(QUEST_ROOT)){
+    event.respondWith((async()=>{
+      const cache=await caches.open(QUESTS);
+      const saved=await cache.match(request);
+      const dataFile=url.pathname.includes('/assets/progression/data/');
+      if(dataFile&&saved)return saved;
+      try{
+        const response=await fetch(request);
+        if(response.ok){try{await cache.put(request,response.clone())}catch{}return response}
+        return saved||response;
+      }catch(error){if(saved)return saved;throw error}
+    })());return;
+  }
   if(url.href.startsWith(DATA_ROOT)){
     if(url.href===DATA_ROOT+'forge-icons.json'&&request.cache==='reload')return;
     event.respondWith((async()=>{
       const cache=await caches.open(DATA);
-      return (await cache.match(request,{ignoreSearch:true}))||fetch(request);
+      const saved=await cache.match(request,{ignoreSearch:true});
+      if(saved)return saved;
+      const questSprites=await (await caches.open(QUESTS)).match(request,{ignoreSearch:true});
+      return questSprites||fetch(request);
     })());
   }
 });

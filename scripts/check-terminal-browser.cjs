@@ -25,7 +25,7 @@ const server=createServer(async(req,res)=>{
   const el=id=>page.locator('#'+id);
   await page.goto(root);
   await el('homeTools').locator('button').first().waitFor();
-  assert.equal(await el('homeTools').locator('button').count(),7);
+  assert.equal(await el('homeTools').locator('button').count(),8);
   assert.equal(requests.filter(url=>/\/(?:shards|items-lang)\//.test(url)).length,0);
   assert.equal(await el('navHome').getAttribute('aria-current'),'page');
   await el('sidebarToggle').click();
